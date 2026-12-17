@@ -1,0 +1,12 @@
+# 每行一个词条：单词, 释义
+# 也支持 Tab、竖线、冒号等分隔方式
+give up,放弃
+look after,照顾
+take part in,参加
+run out of,用完
+look forward to,期待
+put off,推迟
+come true,实现
+take care of,照料
+in the end,最后
+at once,立刻

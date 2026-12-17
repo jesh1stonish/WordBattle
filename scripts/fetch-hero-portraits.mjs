@@ -1,0 +1,225 @@
+#!/usr/bin/env node
+/*
+ * 批量导出王者荣耀英雄默认立绘（原皮大图）
+ *
+ * 用法：
+ *   node scripts/fetch-hero-portraits.mjs
+ *   node scripts/fetch-hero-portraits.mjs --out assets/heroes --concurrency 8 --force
+ *
+ * 依赖：Node.js 18+（推荐 22+），无需安装第三方包。
+ */
+import { createWriteStream } from 'node:fs';
+import { mkdir, writeFile, stat, rename, unlink } from 'node:fs/promises';
+import { pipeline } from 'node:stream/promises';
+import { Readable } from 'node:stream';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+const HERO_LIST_URL = 'https://pvp.qq.com/web201605/js/herolist.json';
+const SKIN_BASE = 'https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info';
+const HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+  'Referer': 'https://pvp.qq.com/',
+  'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8'
+};
+
+// ---------- 参数解析 ----------
+const argv = process.argv.slice(2);
+function getArg(name, fallback) {
+  const i = argv.indexOf(name);
+  return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : fallback;
+}
+const OUT_DIR = path.resolve(ROOT, getArg('--out', 'assets/heroes'));
+const CONCURRENCY = Math.max(1, Number(getArg('--concurrency', 6)) || 6);
+const FORCE = argv.includes('--force');
+const TIMEOUT_MS = 30000;
+const MAX_RETRY = 3;
+const MIN_VALID_BYTES = 1024;
+
+// ---------- 工具 ----------
+async function fetchWithTimeout(url, opts = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), opts.timeout || TIMEOUT_MS);
+  try {
+    return await fetch(url, {
+      ...opts,
+      headers: { ...HEADERS, ...(opts.headers || {}) },
+      signal: controller.signal
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fileExistsAndValid(p) {
+  try {
+    const st = await stat(p);
+    return st.size >= MIN_VALID_BYTES;
+  } catch {
+    return false;
+  }
+}
+
+async function loadHeroList() {
+  const res = await fetchWithTimeout(HERO_LIST_URL);
+  if (!res.ok) throw new Error(`herolist.json 请求失败: HTTP ${res.status}`);
+  const text = await res.text();
+  const cleaned = text.replace(/^\uFEFF/, '');
+  let list;
+  try {
+    list = JSON.parse(cleaned);
+  } catch (err) {
+    throw new Error(`herolist.json 解析失败: ${err.message}`);
+  }
+  if (!Array.isArray(list)) throw new Error('herolist.json 格式异常：不是数组');
+  return list.filter((h) => h && h.ename != null && h.cname);
+}
+
+function portraitUrl(ename) {
+  return `${SKIN_BASE}/${ename}/${ename}-bigskin-1.jpg`;
+}
+
+// ---------- 下载 ----------
+async function downloadOne(hero) {
+  const ename = String(hero.ename);
+  const file = path.join(OUT_DIR, `${ename}.jpg`);
+  const url = portraitUrl(ename);
+
+  if (!FORCE && await fileExistsAndValid(file)) {
+    return { ok: true, skipped: true, hero, url };
+  }
+
+  let lastErr = null;
+  for (let attempt = 1; attempt <= MAX_RETRY; attempt += 1) {
+    try {
+      const res = await fetchWithTimeout(url);
+      if (res.status === 404 || res.status === 403) {
+        return { ok: false, status: res.status, hero, url };
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      const ct = res.headers.get('content-type') || '';
+      if (!/image/i.test(ct)) throw new Error(`返回内容不是图片: ${ct || '未知类型'}`);
+
+      const tmp = `${file}.part`;
+      await pipeline(Readable.fromWeb(res.body), createWriteStream(tmp));
+
+      const st = await stat(tmp);
+      if (st.size < MIN_VALID_BYTES) {
+        await unlink(tmp).catch(() => {});
+        throw new Error(`文件过小 (${st.size} B)，可能不是有效图片`);
+      }
+      await rename(tmp, file);
+      return { ok: true, hero, url };
+    } catch (err) {
+      lastErr = err;
+      await unlink(`${file}.part`).catch(() => {});
+      if (attempt < MAX_RETRY) {
+        await new Promise((r) => setTimeout(r, 400 * attempt));
+      }
+    }
+  }
+  return { ok: false, error: lastErr ? lastErr.message : '未知错误', hero, url };
+}
+
+// ---------- 并发池 ----------
+async function runPool(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  async function next() {
+    while (true) {
+      const i = cursor;
+      cursor += 1;
+      if (i >= items.length) return;
+      results[i] = await worker(items[i], i);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, next));
+  return results;
+}
+
+// ---------- 主流程 ----------
+async function main() {
+  console.log('📥 拉取英雄列表...');
+  const heroes = await loadHeroList();
+  console.log(`✅ 共 ${heroes.length} 位英雄`);
+
+  await mkdir(OUT_DIR, { recursive: true });
+  console.log(`📁 输出目录: ${OUT_DIR}`);
+  console.log(`⚙️  并发 ${CONCURRENCY} · 重试 ${MAX_RETRY} · ${FORCE ? '强制覆盖' : '跳过已有'}\n`);
+
+  let done = 0;
+  let ok = 0;
+  let skipped = 0;
+  const failedList = [];
+
+  const results = await runPool(heroes, CONCURRENCY, async (hero) => {
+    const r = await downloadOne(hero);
+    done += 1;
+    if (r.ok && r.skipped) {
+      skipped += 1;
+      console.log(`[${String(done).padStart(3)}/${heroes.length}] ⏭  ${hero.cname} (${hero.ename})`);
+    } else if (r.ok) {
+      ok += 1;
+      console.log(`[${String(done).padStart(3)}/${heroes.length}] ✓  ${hero.cname} (${hero.ename})`);
+    } else {
+      failedList.push({ hero, reason: r.status || r.error });
+      console.log(`[${String(done).padStart(3)}/${heroes.length}] ✗  ${hero.cname} (${hero.ename}) — ${r.status || r.error}`);
+    }
+    return r;
+  });
+
+  // 生成清单
+  const byName = {};
+  const byEname = {};
+  for (const r of results) {
+    if (!r || !r.ok) continue;
+    const rel = path.relative(ROOT, path.join(OUT_DIR, `${r.hero.ename}.jpg`)).split(path.sep).join('/');
+    byName[r.hero.cname] = rel;
+    byEname[String(r.hero.ename)] = {
+      cname: r.hero.cname,
+      skin_name: r.hero.skin_name || '',
+      portrait: rel,
+      source: r.url
+    };
+  }
+
+  const meta = {
+    generatedAt: new Date().toISOString(),
+    source: HERO_LIST_URL,
+    total: heroes.length,
+    downloaded: ok,
+    skipped,
+    failed: failedList.length,
+    byName,
+    byEname
+  };
+
+  const jsonPath = path.join(OUT_DIR, 'portraits.json');
+  const jsPath = path.join(OUT_DIR, 'portraits.js');
+  await writeFile(jsonPath, JSON.stringify(meta, null, 2));
+  await writeFile(
+    jsPath,
+    `/* 自动生成，请勿手动修改。运行 node scripts/fetch-hero-portraits.mjs 重新生成。 */\n` +
+    `window.WordDuelPortraits = ${JSON.stringify(byName, null, 2)};\n`
+  );
+
+  console.log('\n──────── 结果 ────────');
+  console.log(`下载 ${ok} · 跳过 ${skipped} · 失败 ${failedList.length}`);
+  console.log(`清单 JSON: ${jsonPath}`);
+  console.log(`清单 JS  : ${jsPath}`);
+  if (failedList.length) {
+    console.log('\n失败列表:');
+    for (const f of failedList) {
+      console.log(`  - ${f.hero.cname} (${f.hero.ename}): ${f.reason}`);
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error('\n❌ 脚本执行失败:', err);
+  process.exit(1);
+});

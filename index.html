@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="单词对决：双人同屏单词抢答小游戏。3 秒限时，5 题决胜，答对即攻击对手，支持导入自定义词库。">
+  <title>单词对决 · 双人单词抢答</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101528'/%3E%3Cpath d='M35 8 15 36h13l-3 20 22-30H34l1-18Z' fill='%23ff9b62'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora aurora--one" aria-hidden="true"></div>
+  <div class="aurora aurora--two" aria-hidden="true"></div>
+
+  <!-- 图标库 -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="M13.2 2 4 13.6h6.2L9 22l9.4-12.1h-6.1L13.2 2Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2Z"/><path d="M12 6v14"/>
+    </symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.3-1.5 2.5"/><path d="M12 17h.01"/>
+    </symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24">
+      <path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>
+    </symbol>
+    <symbol id="icon-volume-off" viewBox="0 0 24 24">
+      <path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>
+    </symbol>
+    <symbol id="icon-swap" viewBox="0 0 24 24">
+      <path d="M4 8h15"/><path d="m16 5 3 3-3 3"/><path d="M20 16H5"/><path d="m8 13-3 3 3 3"/>
+    </symbol>
+    <symbol id="icon-crown" viewBox="0 0 24 24">
+      <path d="m3 8 4.5 3L12 4l4.5 7L21 8l-2 11H5L3 8Z"/><path d="M5 19h14"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" aria-label="单词对决">
+        <span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"></use></svg></span>
+        <span class="brand__text">
+          <span class="brand__name">单词对决</span>
+          <span class="brand__sub">WORD DUEL</span>
+        </span>
+      </div>
+      <div class="topbar__meta" aria-hidden="true"><span class="meta-dot"></span>3 秒抢答 · 5 题决胜 · 连对放技能</div>
+      <div class="topbar__actions">
+        <button type="button" class="tool-btn tool-btn--icon" id="rules-btn" aria-label="玩法说明" title="玩法说明">
+          <svg class="icon" aria-hidden="true"><use href="#icon-help"></use></svg>
+        </button>
+        <button type="button" class="tool-btn tool-btn--primary" id="import-btn" title="导入或更换词库">
+          <svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+          <span class="tool-btn__label">导入单词</span>
+          <span class="tool-btn__count" id="bank-count" aria-label="当前单词数量">45</span>
+        </button>
+        <button type="button" class="tool-btn tool-btn--icon" id="sound-btn" aria-label="关闭音效" aria-pressed="true" title="音效：开">
+          <svg class="icon icon-sound-on" aria-hidden="true"><use href="#icon-volume"></use></svg>
+          <svg class="icon icon-sound-off" aria-hidden="true"><use href="#icon-volume-off"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="arena" id="arena">
+      <!-- 玩家 1 -->
+      <section class="fighter fighter--p1" id="fighter-p1" aria-label="玩家 1 后羿">
+        <span class="fighter__watermark" aria-hidden="true">羿</span>
+        <div class="fighter__portrait" aria-hidden="true"></div>
+        <div class="fighter__head">
+          <div class="fighter__avatar" aria-hidden="true">羿</div>
+          <div class="fighter__identity">
+            <span class="fighter__tag">玩家 1</span>
+            <h2 class="fighter__name">后羿</h2>
+            <button type="button" class="fighter__pick" id="p1-pick-hero" hidden aria-label="为玩家 1 更换英雄" title="更换英雄">
+              <svg class="icon" aria-hidden="true"><use href="#icon-swap"></use></svg>
+              <span class="fighter__pick-long">更换英雄</span><span class="fighter__pick-short">换</span>
+            </button>
+          </div>
+          <div class="fighter__hp" aria-label="玩家 1 生命值"><b id="p1-hp">100</b><small>HP</small></div>
+        </div>
+        <div class="hp__track" aria-hidden="true"><div class="hp__fill" id="p1-hp-fill"></div></div>
+        <div class="fighter__status" id="p1-status"><span class="status-dot" aria-hidden="true"></span><span class="status-text">准备就绪</span></div>
+        <div class="fighter__stats">
+          <div class="stat-chip"><span>命中</span><b id="p1-hits">0</b></div>
+          <div class="stat-chip"><span>失误</span><b id="p1-misses">0</b></div>
+        </div>
+        <div class="fighter__keys" aria-hidden="true">
+          <span class="fighter__keys-label">按键</span>
+          <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd>
+        </div>
+      </section>
+
+      <!-- 中央对战区 -->
+      <section class="stage" id="stage" aria-label="对战区域">
+        <div class="screen screen--idle" id="screen-idle">
+          <div class="idle-emblem" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"></use></svg></div>
+          <p class="eyebrow">双人同屏 · 单词抢答</p>
+          <h1 class="idle-title">3 秒抢答<br><span class="gradient-text">答对就出击</span></h1>
+          <p class="idle-desc">共 5 道题，每题限时 3 秒。双方以所选英雄出战，答对攻击对手并<strong>扣除其 20 HP</strong>；连续答对 2 题起释放英雄技能。</p>
+          <button type="button" class="btn btn--primary btn--xl" id="start-btn">
+            <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+            <span>开始对战</span>
+            <span class="enter-hint">Enter</span>
+          </button>
+          <div class="controls-preview" aria-label="按键说明">
+            <div><span class="dot dot--p1" aria-hidden="true"></span><span>玩家 1</span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd></div>
+            <div><span class="dot dot--p2" aria-hidden="true"></span><span>玩家 2</span><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd></div>
+          </div>
+          <p class="touch-hint">触屏：点按选项左右两边的色块，左侧玩家 1，右侧玩家 2。</p>
+          <div class="idle-bank">
+            <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+            <span>当前词库</span><b id="idle-bank-info">内置词库 · 45 个单词</b>
+          </div>
+        </div>
+
+        <div class="screen screen--intro" id="screen-intro" hidden>
+          <div class="intro-badge" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"></use></svg></div>
+          <p class="eyebrow" id="intro-kicker">ROUND 1 / 5</p>
+          <h1 class="intro-title" id="intro-title">第 1 题</h1>
+          <p class="intro-desc">准备抢答，手放到按键上！</p>
+          <div class="intro-keys" aria-hidden="true">
+            <span class="intro-key-group"><span class="dot dot--p1"></span>玩家 1 <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd></span>
+            <span class="intro-key-group"><span class="dot dot--p2"></span>玩家 2 <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd></span>
+          </div>
+        </div>
+
+        <div class="screen screen--play" id="screen-play" hidden>
+          <div class="play-head">
+            <span class="play-round">第 <b id="round-current">1</b> / 5 题</span>
+            <div class="round-pips" id="round-pips" aria-hidden="true"></div>
+          </div>
+          <div class="word-card">
+            <div class="timer" id="timer" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <circle class="timer__track" cx="24" cy="24" r="20"></circle>
+                <circle class="timer__bar" id="timer-progress" cx="24" cy="24" r="20"></circle>
+              </svg>
+              <span class="timer__num" id="timer-num">3.0</span>
+            </div>
+            <span class="word-card__label">选出正确释义</span>
+            <div class="word" id="word">apple</div>
+          </div>
+          <div class="options" id="options" aria-label="释义选项"></div>
+          <div class="play-foot" id="play-foot" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 玩家 2 -->
+      <section class="fighter fighter--p2" id="fighter-p2" aria-label="玩家 2 王昭君">
+        <span class="fighter__watermark" aria-hidden="true">昭</span>
+        <div class="fighter__portrait" aria-hidden="true"></div>
+        <div class="fighter__head">
+          <div class="fighter__avatar" aria-hidden="true">昭</div>
+          <div class="fighter__identity">
+            <span class="fighter__tag">玩家 2</span>
+            <h2 class="fighter__name">王昭君</h2>
+            <button type="button" class="fighter__pick" id="p2-pick-hero" hidden aria-label="为玩家 2 更换英雄" title="更换英雄">
+              <svg class="icon" aria-hidden="true"><use href="#icon-swap"></use></svg>
+              <span class="fighter__pick-long">更换英雄</span><span class="fighter__pick-short">换</span>
+            </button>
+          </div>
+          <div class="fighter__hp" aria-label="玩家 2 生命值"><b id="p2-hp">100</b><small>HP</small></div>
+        </div>
+        <div class="hp__track" aria-hidden="true"><div class="hp__fill" id="p2-hp-fill"></div></div>
+        <div class="fighter__status" id="p2-status"><span class="status-dot" aria-hidden="true"></span><span class="status-text">准备就绪</span></div>
+        <div class="fighter__stats">
+          <div class="stat-chip"><span>命中</span><b id="p2-hits">0</b></div>
+          <div class="stat-chip"><span>失误</span><b id="p2-misses">0</b></div>
+        </div>
+        <div class="fighter__keys" aria-hidden="true">
+          <span class="fighter__keys-label">按键</span>
+          <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 结算层 -->
+  <div class="overlay" id="result-overlay" hidden>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <section class="result-card" id="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-reason" data-winner="draw">
+      <div class="result-crest" id="result-crest" aria-hidden="true">和</div>
+      <p class="eyebrow">对战结束</p>
+      <h2 class="result-title" id="result-title">势均力敌</h2>
+      <p class="result-reason" id="result-reason"></p>
+      <div class="result-duel">
+        <div class="result-player result-player--p1" id="res-player-p1">
+          <span class="result-player__avatar" id="res-avatar-p1" aria-hidden="true">羿</span>
+          <span class="result-player__name" id="res-name-p1">后羿</span>
+          <strong class="result-player__hp" id="res-hp-p1">100</strong>
+          <span class="result-player__unit">HP</span>
+        </div>
+        <span class="result-duel__vs" aria-hidden="true">VS</span>
+        <div class="result-player result-player--p2" id="res-player-p2">
+          <span class="result-player__avatar" id="res-avatar-p2" aria-hidden="true">昭</span>
+          <span class="result-player__name" id="res-name-p2">王昭君</span>
+          <strong class="result-player__hp" id="res-hp-p2">100</strong>
+          <span class="result-player__unit">HP</span>
+        </div>
+      </div>
+      <table class="result-table">
+        <thead>
+          <tr><th scope="col">本局数据</th><th scope="col" class="col-p1" id="res-head-p1">后羿</th><th scope="col" class="col-p2" id="res-head-p2">王昭君</th></tr>
+        </thead>
+        <tbody id="result-stats"></tbody>
+      </table>
+      <div class="result-actions">
+        <button type="button" class="btn btn--primary" id="play-again-btn">
+          <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+          <span>再来一局</span>
+          <span class="enter-hint">Enter</span>
+        </button>
+        <button type="button" class="btn btn--ghost" id="result-hero-btn">
+          <svg class="icon" aria-hidden="true"><use href="#icon-crown"></use></svg>
+          <span>更换英雄</span>
+        </button>
+        <button type="button" class="btn btn--ghost" id="result-import-btn">
+          <svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+          <span>更换词库</span>
+        </button>
+      </div>
+      <p class="result-footnote" id="result-bank"></p>
+    </section>
+  </div>
+
+  <!-- 导入词库 -->
+  <div class="modal-layer" id="import-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <header class="modal__head">
+        <div>
+          <p class="modal__eyebrow">WORD BANK</p>
+          <h2 class="modal__title" id="import-title">导入单词</h2>
+          <p class="modal__current" id="import-current-bank">当前词库：内置词库 · 45 个单词</p>
+        </div>
+        <button type="button" class="icon-btn" id="import-close-btn" aria-label="关闭导入窗口">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <span class="dropzone__icon" aria-hidden="true"><svg class="icon"><use href="#icon-file"></use></svg></span>
+          <span class="dropzone__title">拖拽文件到这里，或 <span class="link">选择文件</span></span>
+          <span class="dropzone__sub">支持 TXT / CSV / JSON，最大 2 MB</span>
+          <span class="dropzone__file" id="file-name" aria-live="polite"></span>
+          <input class="sr-only" type="file" id="file-input" aria-label="选择词库文件" accept=".txt,.csv,.tsv,.json,text/plain,text/csv,application/json">
+        </label>
+        <div class="divider"><span>或者直接粘贴</span></div>
+        <div class="import-field">
+          <label class="import-label" for="import-text">词条列表</label>
+          <textarea id="import-text" class="import-textarea" spellcheck="false" autocomplete="off" placeholder="apple,苹果&#10;banana,香蕉&#10;look after,照顾"></textarea>
+        </div>
+        <p class="import-hint">每行一个词条：<code>单词, 释义</code>，也支持 Tab、<code>|</code>、冒号分隔，或用 <code>#</code> 写注释。<br>JSON 支持 <code>[{"word":"apple","meaning":"苹果"}]</code> 或 <code>{"apple":"苹果"}</code>。</p>
+        <div class="import-feedback is-neutral" id="import-feedback" role="status" aria-live="polite">
+          <span class="feedback-dot" aria-hidden="true"></span>
+          <span id="import-feedback-text">输入或上传词库后，这里会显示识别结果。</span>
+        </div>
+      </div>
+      <footer class="modal__foot">
+        <button type="button" class="btn btn--ghost btn--small" id="restore-default-btn">使用内置词库</button>
+        <span class="modal__spacer"></span>
+        <button type="button" class="btn btn--ghost" id="cancel-import-btn">取消</button>
+        <button type="button" class="btn btn--primary" id="confirm-import-btn" disabled>导入并应用</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 英雄选择 -->
+  <div class="modal-layer" id="hero-modal" hidden>
+    <div class="modal modal--heroes" role="dialog" aria-modal="true" aria-labelledby="hero-title" aria-describedby="hero-desc">
+      <header class="modal__head">
+        <div>
+          <p class="modal__eyebrow">HERO SELECT</p>
+          <h2 class="modal__title" id="hero-title">选择英雄</h2>
+          <p class="modal__current" id="hero-desc">点击英雄即可为当前玩家更换角色，双方不能选择同一英雄。</p>
+        </div>
+        <button type="button" class="icon-btn" id="hero-close-x" aria-label="关闭英雄选择">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+      <div class="modal__body modal__body--heroes">
+        <div class="hero-tabs" id="hero-tabs" role="group" aria-label="选择要更换英雄的玩家"></div>
+        <div class="hero-grid" id="hero-grid" role="group" aria-label="可选英雄"></div>
+        <p class="hero-disclaimer">角色与技能名称仅用于同人玩法展示，非官方授权或出品。</p>
+      </div>
+      <footer class="modal__foot">
+        <button type="button" class="btn btn--ghost btn--small" id="hero-random-btn">随机分配</button>
+        <span class="modal__spacer"></span>
+        <button type="button" class="btn btn--primary" id="hero-done-btn">完成</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 玩法说明 -->
+  <div class="modal-layer" id="rules-modal" hidden>
+    <div class="modal modal--rules" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <header class="modal__head">
+        <div>
+          <p class="modal__eyebrow">HOW TO PLAY</p>
+          <h2 class="modal__title" id="rules-title">玩法说明</h2>
+        </div>
+        <button type="button" class="icon-btn" id="rules-close-x" aria-label="关闭玩法说明">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <ol class="rules-list">
+          <li><strong>5 题对决</strong><span>每局从词库随机抽取 5 道题，每题限时 3 秒。</span></li>
+          <li><strong>选择英雄</strong><span>开始前点击玩家卡片上的「更换英雄」，为双方选择不同角色。英雄拥有专属配色、攻击方式和技能名称。</span></li>
+          <li><strong>双人抢答</strong><span>玩家 1 按 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>，玩家 2 按 <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>，分别对应从上到下的四个释义选项。</span></li>
+          <li><strong>答对即攻击</strong><span>先答对的一方用当前英雄攻击对手，对手扣除 20 HP，本题结束。连续答对 2 题起，下一次命中会释放英雄技能，演出更炫酷，伤害仍为 20 HP。</span></li>
+          <li><strong>答错锁定</strong><span>答错的一方本题不能再作答，但对手仍可继续抢答。答错、超时或双方都答错都会中断连对。</span></li>
+          <li><strong>胜负判定</strong><span>5 题结束后 HP 高者获胜；HP 相同则抢答总用时更短者获胜；双方都未命中则平局。</span></li>
+        </ol>
+        <p class="rules-tip">触屏设备可以直接点击每个选项左右两侧的彩色按键区。词库不足 4 个单词时，选项会自动减少为 2–3 个；至少需要 2 个不同释义才能开始。角色与技能名称仅用于同人玩法展示。</p>
+      </div>
+      <footer class="modal__foot">
+        <span class="modal__spacer"></span>
+        <button type="button" class="btn btn--primary" id="rules-close-btn">知道了</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">需要启用 JavaScript 才能游玩「单词对决」。</div>
+  </noscript>
+
+  <script src="game-core.js"></script>
+  <script src="heroes.js"></script>
+  <script src="assets/heroes/portraits.js"></script>
+  <script src="assets/heroes/manifest.js"></script>
+  <script src="assets/audio/global-audio.js"></script>
+  <script src="hero-assets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
