@@ -157,6 +157,10 @@
             </div>
             <span class="word-card__label">选出正确释义</span>
             <div class="word" id="word">apple</div>
+            <div class="word-meta" id="word-meta" hidden>
+              <span class="word-meta__phonetic" id="word-phonetic"></span>
+              <span class="word-meta__pos" id="word-pos"></span>
+            </div>
           </div>
           <div class="options" id="options" aria-label="释义选项"></div>
           <div class="play-foot" id="play-foot" role="status" aria-live="polite"></div>
@@ -247,7 +251,7 @@
       <header class="modal__head">
         <div>
           <p class="modal__eyebrow">WORD BANK</p>
-          <h2 class="modal__title" id="import-title">导入单词</h2>
+          <h2 class="modal__title" id="import-title">选择词库</h2>
           <p class="modal__current" id="import-current-bank">当前词库：内置词库 · 45 个单词</p>
         </div>
         <button type="button" class="icon-btn" id="import-close-btn" aria-label="关闭导入窗口">
@@ -255,6 +259,38 @@
         </button>
       </header>
       <div class="modal__body">
+        <div class="bank-tabs" id="bank-tabs" role="tablist" aria-label="词库来源">
+          <button type="button" class="bank-tab is-active" id="bank-tab-textbook" role="tab" aria-selected="true" aria-controls="bank-panel-textbook" data-tab="textbook">
+            <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+            <span>按教材选择</span>
+          </button>
+          <button type="button" class="bank-tab" id="bank-tab-custom" role="tab" aria-selected="false" aria-controls="bank-panel-custom" data-tab="custom" tabindex="-1">
+            <svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            <span>自定义导入</span>
+          </button>
+        </div>
+
+        <div class="bank-panel" id="bank-panel-textbook" role="tabpanel" aria-labelledby="bank-tab-textbook">
+          <div class="textbook-picker">
+            <label class="picker-field" for="tb-grade">
+              <span class="picker-field__label">年级</span>
+              <select class="picker-select" id="tb-grade"></select>
+            </label>
+            <label class="picker-field" for="tb-term">
+              <span class="picker-field__label">学期</span>
+              <select class="picker-select" id="tb-term"></select>
+            </label>
+          </div>
+          <div class="unit-head">
+            <span class="import-label">选择单元 <small>可多选</small></span>
+            <button type="button" class="unit-toggle-all" id="tb-toggle-all">全选</button>
+          </div>
+          <div class="unit-grid" id="tb-units" role="group" aria-label="教材单元"></div>
+          <div class="textbook-summary" id="tb-summary" role="status" aria-live="polite"></div>
+          <ul class="textbook-preview" id="tb-preview" aria-label="词库预览"></ul>
+        </div>
+
+        <div class="bank-panel" id="bank-panel-custom" role="tabpanel" aria-labelledby="bank-tab-custom" hidden>
         <label class="dropzone" id="dropzone" for="file-input">
           <span class="dropzone__icon" aria-hidden="true"><svg class="icon"><use href="#icon-file"></use></svg></span>
           <span class="dropzone__title">拖拽文件到这里，或 <span class="link">选择文件</span></span>
@@ -271,6 +307,7 @@
         <div class="import-feedback is-neutral" id="import-feedback" role="status" aria-live="polite">
           <span class="feedback-dot" aria-hidden="true"></span>
           <span id="import-feedback-text">输入或上传词库后，这里会显示识别结果。</span>
+        </div>
         </div>
       </div>
       <footer class="modal__foot">
@@ -322,7 +359,7 @@
       </header>
       <div class="modal__body">
         <ol class="rules-list">
-          <li><strong>5 题对决</strong><span>每局从词库随机抽取 5 道题，每题限时 3 秒。</span></li>
+          <li><strong>5 题对决</strong><span>每局从词库随机抽取 5 道题，每题限时 3 秒。题目会展示单词的音标与词性；可在「导入单词」里按教材年级、学期、单元选择本局词库，也可以粘贴或上传自定义词库。</span></li>
           <li><strong>选择英雄</strong><span>开始前点击玩家卡片上的「更换英雄」，为双方选择不同角色。英雄拥有专属配色、攻击方式和技能名称。</span></li>
           <li><strong>双人抢答</strong><span>玩家 1 按 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>，玩家 2 按 <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>，分别对应从上到下的四个释义选项。</span></li>
           <li><strong>答对即攻击</strong><span>先答对的一方用当前英雄攻击对手，对手扣除 20 HP，本题结束。连续答对 2 题起，下一次命中会释放英雄技能，演出更炫酷，伤害仍为 20 HP。</span></li>
@@ -345,6 +382,7 @@
   </noscript>
 
   <script src="game-core.js"></script>
+  <script src="assets/wordbank/textbook.js"></script>
   <script src="heroes.js"></script>
   <script src="assets/heroes/portraits.js"></script>
   <script src="assets/heroes/manifest.js"></script>

@@ -19,53 +19,55 @@
   const MAX_WORD_LENGTH = 80;
   const MAX_MEANING_LENGTH = 160;
   const MAX_OPTIONS = 4;
+  const MAX_PHONETIC_LENGTH = 60;
+  const MAX_POS_LENGTH = 24;
 
   const DEFAULT_BANK = Object.freeze([
-    { word: 'abandon', meaning: '放弃' },
-    { word: 'ability', meaning: '能力' },
-    { word: 'absorb', meaning: '吸收' },
-    { word: 'accurate', meaning: '准确的' },
-    { word: 'achieve', meaning: '实现' },
-    { word: 'adapt', meaning: '适应' },
-    { word: 'admire', meaning: '钦佩' },
-    { word: 'ancient', meaning: '古代的' },
-    { word: 'anxious', meaning: '焦虑的' },
-    { word: 'apologize', meaning: '道歉' },
-    { word: 'approach', meaning: '接近' },
-    { word: 'argue', meaning: '争论' },
-    { word: 'assume', meaning: '假定' },
-    { word: 'attitude', meaning: '态度' },
-    { word: 'benefit', meaning: '益处' },
-    { word: 'brave', meaning: '勇敢的' },
-    { word: 'celebrate', meaning: '庆祝' },
-    { word: 'challenge', meaning: '挑战' },
-    { word: 'curious', meaning: '好奇的' },
-    { word: 'decide', meaning: '决定' },
-    { word: 'deliver', meaning: '递送' },
-    { word: 'describe', meaning: '描述' },
-    { word: 'discover', meaning: '发现' },
-    { word: 'effort', meaning: '努力' },
-    { word: 'encourage', meaning: '鼓励' },
-    { word: 'familiar', meaning: '熟悉的' },
-    { word: 'generous', meaning: '慷慨的' },
-    { word: 'honest', meaning: '诚实的' },
-    { word: 'improve', meaning: '改善' },
-    { word: 'ignore', meaning: '忽视' },
-    { word: 'imagine', meaning: '想象' },
-    { word: 'invent', meaning: '发明' },
-    { word: 'journey', meaning: '旅程' },
-    { word: 'protect', meaning: '保护' },
-    { word: 'realize', meaning: '意识到' },
-    { word: 'respect', meaning: '尊重' },
-    { word: 'satisfy', meaning: '使满意' },
-    { word: 'suggest', meaning: '建议' },
-    { word: 'survive', meaning: '幸存' },
-    { word: 'valuable', meaning: '宝贵的' },
-    { word: 'look after', meaning: '照顾' },
-    { word: 'take part in', meaning: '参加' },
-    { word: 'run out of', meaning: '用完' },
-    { word: 'look forward to', meaning: '期待' },
-    { word: 'put off', meaning: '推迟' }
+    { word: 'abandon', meaning: '放弃', phonetic: '/əˈbændən/', pos: 'v.' },
+    { word: 'ability', meaning: '能力', phonetic: '/əˈbɪləti/', pos: 'n.' },
+    { word: 'absorb', meaning: '吸收', phonetic: '/əbˈzɔːb/', pos: 'v.' },
+    { word: 'accurate', meaning: '准确的', phonetic: '/ˈækjərət/', pos: 'adj.' },
+    { word: 'achieve', meaning: '实现', phonetic: '/əˈtʃiːv/', pos: 'v.' },
+    { word: 'adapt', meaning: '适应', phonetic: '/əˈdæpt/', pos: 'v.' },
+    { word: 'admire', meaning: '钦佩', phonetic: '/ədˈmaɪə(r)/', pos: 'v.' },
+    { word: 'ancient', meaning: '古代的', phonetic: '/ˈeɪnʃənt/', pos: 'adj.' },
+    { word: 'anxious', meaning: '焦虑的', phonetic: '/ˈæŋkʃəs/', pos: 'adj.' },
+    { word: 'apologize', meaning: '道歉', phonetic: '/əˈpɒlədʒaɪz/', pos: 'v.' },
+    { word: 'approach', meaning: '接近', phonetic: '/əˈprəʊtʃ/', pos: 'v.' },
+    { word: 'argue', meaning: '争论', phonetic: '/ˈɑːɡjuː/', pos: 'v.' },
+    { word: 'assume', meaning: '假定', phonetic: '/əˈsjuːm/', pos: 'v.' },
+    { word: 'attitude', meaning: '态度', phonetic: '/ˈætɪtjuːd/', pos: 'n.' },
+    { word: 'benefit', meaning: '益处', phonetic: '/ˈbenɪfɪt/', pos: 'n.' },
+    { word: 'brave', meaning: '勇敢的', phonetic: '/breɪv/', pos: 'adj.' },
+    { word: 'celebrate', meaning: '庆祝', phonetic: '/ˈselɪbreɪt/', pos: 'v.' },
+    { word: 'challenge', meaning: '挑战', phonetic: '/ˈtʃælɪndʒ/', pos: 'n.' },
+    { word: 'curious', meaning: '好奇的', phonetic: '/ˈkjʊəriəs/', pos: 'adj.' },
+    { word: 'decide', meaning: '决定', phonetic: '/dɪˈsaɪd/', pos: 'v.' },
+    { word: 'deliver', meaning: '递送', phonetic: '/dɪˈlɪvə(r)/', pos: 'v.' },
+    { word: 'describe', meaning: '描述', phonetic: '/dɪˈskraɪb/', pos: 'v.' },
+    { word: 'discover', meaning: '发现', phonetic: '/dɪˈskʌvə(r)/', pos: 'v.' },
+    { word: 'effort', meaning: '努力', phonetic: '/ˈefət/', pos: 'n.' },
+    { word: 'encourage', meaning: '鼓励', phonetic: '/ɪnˈkʌrɪdʒ/', pos: 'v.' },
+    { word: 'familiar', meaning: '熟悉的', phonetic: '/fəˈmɪliə(r)/', pos: 'adj.' },
+    { word: 'generous', meaning: '慷慨的', phonetic: '/ˈdʒenərəs/', pos: 'adj.' },
+    { word: 'honest', meaning: '诚实的', phonetic: '/ˈɒnɪst/', pos: 'adj.' },
+    { word: 'improve', meaning: '改善', phonetic: '/ɪmˈpruːv/', pos: 'v.' },
+    { word: 'ignore', meaning: '忽视', phonetic: '/ɪɡˈnɔː(r)/', pos: 'v.' },
+    { word: 'imagine', meaning: '想象', phonetic: '/ɪˈmædʒɪn/', pos: 'v.' },
+    { word: 'invent', meaning: '发明', phonetic: '/ɪnˈvent/', pos: 'v.' },
+    { word: 'journey', meaning: '旅程', phonetic: '/ˈdʒɜːni/', pos: 'n.' },
+    { word: 'protect', meaning: '保护', phonetic: '/prəˈtekt/', pos: 'v.' },
+    { word: 'realize', meaning: '意识到', phonetic: '/ˈriːəlaɪz/', pos: 'v.' },
+    { word: 'respect', meaning: '尊重', phonetic: '/rɪˈspekt/', pos: 'v.' },
+    { word: 'satisfy', meaning: '使满意', phonetic: '/ˈsætɪsfaɪ/', pos: 'v.' },
+    { word: 'suggest', meaning: '建议', phonetic: '/səˈdʒest/', pos: 'v.' },
+    { word: 'survive', meaning: '幸存', phonetic: '/səˈvaɪv/', pos: 'v.' },
+    { word: 'valuable', meaning: '宝贵的', phonetic: '/ˈvæljuəbl/', pos: 'adj.' },
+    { word: 'look after', meaning: '照顾', phonetic: '/lʊk ˈɑːftə(r)/', pos: 'phr.' },
+    { word: 'take part in', meaning: '参加', phonetic: '/teɪk pɑːt ɪn/', pos: 'phr.' },
+    { word: 'run out of', meaning: '用完', phonetic: '/rʌn aʊt əv/', pos: 'phr.' },
+    { word: 'look forward to', meaning: '期待', phonetic: '/lʊk ˈfɔːwəd tuː/', pos: 'phr.' },
+    { word: 'put off', meaning: '推迟', phonetic: '/pʊt ɒf/', pos: 'phr.' }
   ]);
 
   /* ------------------------------------------------------------------ */
@@ -96,7 +98,19 @@
     return String(meaning == null ? '' : meaning).trim().toLowerCase();
   }
 
-  function validateFields(word, meaning) {
+  function normalizePhonetic(value) {
+    let text = String(value == null ? '' : value).trim().replace(/／/g, '/').replace(/\s+/g, ' ');
+    if (!text) return '';
+    if (text[0] !== '/') text = '/' + text;
+    if (text[text.length - 1] !== '/') text += '/';
+    return text;
+  }
+
+  function normalizePos(value) {
+    return String(value == null ? '' : value).trim().replace(/\s+/g, ' ');
+  }
+
+  function validateFields(word, meaning, phonetic, pos) {
     const cleanWord = String(word == null ? '' : word).trim();
     const cleanMeaning = String(meaning == null ? '' : meaning).trim();
     if (!cleanWord || !cleanMeaning) {
@@ -108,7 +122,22 @@
     if (cleanMeaning.length > MAX_MEANING_LENGTH) {
       return { error: '释义过长（最多 ' + MAX_MEANING_LENGTH + ' 个字符）' };
     }
-    return { word: cleanWord, meaning: cleanMeaning };
+    const cleanPhonetic = normalizePhonetic(phonetic);
+    const cleanPos = normalizePos(pos);
+    if (cleanPhonetic.length > MAX_PHONETIC_LENGTH) {
+      return { error: '音标过长（最多 ' + MAX_PHONETIC_LENGTH + ' 个字符）' };
+    }
+    if (cleanPos.length > MAX_POS_LENGTH) {
+      return { error: '词性过长（最多 ' + MAX_POS_LENGTH + ' 个字符）' };
+    }
+    return { word: cleanWord, meaning: cleanMeaning, phonetic: cleanPhonetic, pos: cleanPos };
+  }
+
+  function buildEntry(fields) {
+    const entry = { word: fields.word, meaning: fields.meaning };
+    if (fields.phonetic) entry.phonetic = fields.phonetic;
+    if (fields.pos) entry.pos = fields.pos;
+    return entry;
   }
 
   /* ------------------------------------------------------------------ */
@@ -122,6 +151,8 @@
   ]);
   const WORD_KEYS = ['word', 'term', 'english', 'en', '单词', '英文'];
   const MEANING_KEYS = ['meaning', 'definition', 'translation', 'explanation', 'zh', 'cn', '释义', '意思', '中文', '翻译'];
+  const PHONETIC_KEYS = ['phonetic', 'phonetics', 'ipa', '音标'];
+  const POS_KEYS = ['pos', 'partOfSpeech', 'part_of_speech', '词性'];
   const MEANING_SPLIT = /[,，;；|｜\t]/;
 
   /**
@@ -194,7 +225,12 @@
         return;
       }
       seen.add(key);
-      entries.push({ word: word, meaning: meaning });
+      entries.push(buildEntry({
+        word: word,
+        meaning: meaning,
+        phonetic: normalizePhonetic(item.phonetic),
+        pos: normalizePos(item.pos)
+      }));
     });
     return { entries: entries, duplicates: duplicates };
   }
@@ -240,7 +276,7 @@
         result.errors.push({ line: i + 1, message: checked.error });
         continue;
       }
-      rawEntries.push({ word: checked.word, meaning: checked.meaning });
+      rawEntries.push(buildEntry(checked));
     }
 
     const deduped = dedupeEntries(rawEntries);
@@ -272,7 +308,12 @@
         if (nested !== undefined) meaning = nested;
       }
       if (Array.isArray(meaning)) meaning = meaning.join('；');
-      return { word: item[0] == null ? '' : String(item[0]), meaning: meaning == null ? '' : String(meaning) };
+      return {
+        word: item[0] == null ? '' : String(item[0]),
+        meaning: meaning == null ? '' : String(meaning),
+        phonetic: item[2] == null ? '' : String(item[2]),
+        pos: item[3] == null ? '' : String(item[3])
+      };
     }
     if (item && typeof item === 'object') {
       const word = pickFirst(item, WORD_KEYS);
@@ -281,7 +322,14 @@
       if (word === undefined || meaning === undefined) {
         return { error: '缺少 word 或 meaning 字段' };
       }
-      return { word: String(word), meaning: String(meaning) };
+      const phonetic = pickFirst(item, PHONETIC_KEYS);
+      const pos = pickFirst(item, POS_KEYS);
+      return {
+        word: String(word),
+        meaning: String(meaning),
+        phonetic: phonetic === undefined ? '' : String(phonetic),
+        pos: pos === undefined ? '' : String(pos)
+      };
     }
     return { error: '每个条目需要是对象或 [单词, 释义] 数组' };
   }
@@ -326,12 +374,12 @@
         return;
       }
       if (index === 0 && isHeader({ word: parsed.word, meaning: parsed.meaning })) return;
-      const checked = validateFields(parsed.word, parsed.meaning);
+      const checked = validateFields(parsed.word, parsed.meaning, parsed.phonetic, parsed.pos);
       if (checked.error) {
         result.errors.push({ line: index + 1, message: '第 ' + (index + 1) + ' 项：' + checked.error });
         return;
       }
-      rawEntries.push({ word: checked.word, meaning: checked.meaning });
+      rawEntries.push(buildEntry(checked));
     });
 
     const deduped = dedupeEntries(rawEntries);
@@ -391,7 +439,12 @@
       const key = normalizeWordKey(word);
       if (!word || !meaning || seenWords.has(key)) return;
       seenWords.add(key);
-      cleaned.push({ word: word, meaning: meaning });
+      cleaned.push({
+        word: word,
+        meaning: meaning,
+        phonetic: normalizePhonetic(item.phonetic),
+        pos: normalizePos(item.pos)
+      });
     });
 
     if (cleaned.length < 2) return [];
@@ -421,6 +474,8 @@
       return {
         word: entry.word,
         meaning: entry.meaning,
+        phonetic: entry.phonetic,
+        pos: entry.pos,
         options: optionObjects.map(function (option) { return option.text; }),
         answerIndex: optionObjects.findIndex(function (option) { return option.correct; })
       };
@@ -454,6 +509,8 @@
     MAX_WORD_LENGTH: MAX_WORD_LENGTH,
     MAX_MEANING_LENGTH: MAX_MEANING_LENGTH,
     MAX_OPTIONS: MAX_OPTIONS,
+    MAX_PHONETIC_LENGTH: MAX_PHONETIC_LENGTH,
+    MAX_POS_LENGTH: MAX_POS_LENGTH,
     DEFAULT_BANK: DEFAULT_BANK,
     shuffle: shuffle,
     dedupeEntries: dedupeEntries,
