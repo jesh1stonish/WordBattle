@@ -93,6 +93,13 @@ function heroPortrait(hero) {
   var STORE_BANK_KEY = 'wordduel.bank.v1';
   var STORE_SOUND_KEY = 'wordduel.sound.v1';
   var STORE_HERO_KEY = 'wordduel.heroes.v1';
+  // 连击播报：连对 2/3/4/5 题分别播放对应全局音效
+  var COMBO_SOUNDS = {
+    2: 'double_kill',
+    3: 'triple_blood',
+    4: 'quadra_kill',
+    5: 'penta_kill'
+  };
 
   var PLAYERS = [
     {
@@ -137,6 +144,9 @@ function heroPortrait(hero) {
     roundCurrent: byId('round-current'),
     roundPips: byId('round-pips'),
     word: byId('word'),
+    wordMeta: byId('word-meta'),
+    wordPhonetic: byId('word-phonetic'),
+    wordPos: byId('word-pos'),
     timer: byId('timer'),
     timerNum: byId('timer-num'),
     timerProgress: byId('timer-progress'),
@@ -177,6 +187,17 @@ function heroPortrait(hero) {
       feedback: byId('import-feedback'),
       feedbackText: byId('import-feedback-text'),
       currentBank: byId('import-current-bank'),
+      tabs: byId('bank-tabs'),
+      tabTextbook: byId('bank-tab-textbook'),
+      tabCustom: byId('bank-tab-custom'),
+      panelTextbook: byId('bank-panel-textbook'),
+      panelCustom: byId('bank-panel-custom'),
+      tbGrade: byId('tb-grade'),
+      tbTerm: byId('tb-term'),
+      tbUnits: byId('tb-units'),
+      tbToggleAll: byId('tb-toggle-all'),
+      tbSummary: byId('tb-summary'),
+      tbPreview: byId('tb-preview'),
       restoreBtn: byId('restore-default-btn'),
       cancelBtn: byId('cancel-import-btn'),
       confirmBtn: byId('confirm-import-btn')
@@ -232,6 +253,7 @@ function heroPortrait(hero) {
   var state = {
     bank: [],
     bankLabel: '内置词库',
+    bankSource: null,
     soundOn: true,
     phase: 'idle',
     heroes: [],
@@ -251,13 +273,23 @@ function heroPortrait(hero) {
   var toastTimer = null;
   var heroPickerTarget = 0;
   var importDraft = { entries: [], errors: [], duplicates: 0, format: 'lines', valid: false };
+  var bankTab = 'textbook';
+  var textbookDraft = { gradeId: '', termId: '', units: [] };
+  var TEXTBOOK = window.WordDuelTextbook && Array.isArray(window.WordDuelTextbook.grades)
+    ? window.WordDuelTextbook
+    : { grades: [] };
 
   /* ------------------------------------------------------------------ */
   /* 基础工具                                                            */
   /* ------------------------------------------------------------------ */
 
+  function playerName(index) {
+    var hero = state.heroes[index];
+    return hero && hero.name ? hero.name : '玩家 ' + (index + 1);
+  }
+
   function createPlayerState() {
-    return { hp: MAX_HP, correct: 0, wrong: 0, totalTime: 0, streak: 0, bestStreak: 0 };
+    return { hp: MAX_HP, correct: 0, wrong: 0, totalTime: 0, streak: 0, combo: 0, bestStreak: 0 };
   }
 
   function isGameActive() {
@@ -418,6 +450,18 @@ function heroPortrait(hero) {
     audio.src = url;
     heroAudioCache[url] = audio;
     return audio;
+  }
+
+  // 选中角色时预加载该角色的语音与技能贴图，保证首次点击/释放技能即时有素材
+  function preloadHeroAssets(hero) {
+    if (!hero) return;
+    if (window.WordDuelAssets) {
+      window.WordDuelAssets.preload(hero);
+      ['select', 'skill', 'hit', 'win'].forEach(function (event) {
+        var url = window.WordDuelAssets.audio(hero, event);
+        if (url) getHeroAudio(url);
+      });
+    }
   }
 
   function playHeroSound(hero, event, fallbackName) {
@@ -750,6 +794,22 @@ function heroPortrait(hero) {
     if (word.length > 12) return ' is-long';
     return '';
   }
+
+  function renderWordMeta(question) {
+    var phonetic = String(question && question.phonetic || '').trim();
+    var pos = String(question && question.pos || '').trim();
+    dom.wordPhonetic.textContent = phonetic;
+    dom.wordPos.textContent = pos;
+    dom.wordPhonetic.hidden = !phonetic;
+    dom.wordPos.hidden = !pos;
+    if (!phonetic && !pos) {
+      dom.wordMeta.hidden = true;
+      dom.wordMeta.className = 'word-meta';
+      return;
+    }
+    dom.wordMeta.hidden = false;
+    dom.wordMeta.className = 'word-meta is-enter';
+  }
   /* ------------------------------------------------------------------ */
   /* 英雄立绘与英雄选择                                                  */
   /* ------------------------------------------------------------------ */
@@ -957,7 +1017,11 @@ function heroPortrait(hero) {
       showToast('双方不能选择同一英雄。');
       return;
     }
-    if (state.heroes[playerIndex] && state.heroes[playerIndex].id === heroId) return;
+    preloadHeroAssets(hero);
+    if (state.heroes[playerIndex] && state.heroes[playerIndex].id === heroId) {
+      playHeroSound(hero, 'select', 'start');
+      return;
+    }
     state.heroes[playerIndex] = hero;
     applyHeroToFighter(playerIndex, hero);
     saveHeroSelection();
@@ -973,10 +1037,13 @@ function heroPortrait(hero) {
       second = HEROES[Math.floor(Math.random() * HEROES.length)];
     } while (second.id === first.id);
     state.heroes = [first, second];
+    preloadHeroAssets(first);
+    preloadHeroAssets(second);
     applyHeroesToUI();
     saveHeroSelection();
     renderHeroTabs();
     renderHeroGrid();
+    playHeroSound(state.heroes[heroPickerTarget] || first, 'select', 'start');
   }
 
   /* ------------------------------------------------------------------ */
@@ -998,6 +1065,7 @@ function heroPortrait(hero) {
       icon.alt = '';
       icon.src = iconUrl;
       icon.addEventListener('error', function () { icon.remove(); });
+      callout.classList.add('has-icon');
       callout.append(icon);
     }
     var name = document.createElement('span');
@@ -1103,12 +1171,7 @@ function heroPortrait(hero) {
         els.fighter.classList.remove('is-resetting');
       });
     });
-    state.heroes.forEach(function (hero) {
-      ['hit', 'skill', 'select', 'win'].forEach(function (event) {
-        var url = window.WordDuelAssets ? window.WordDuelAssets.audio(hero, event) : '';
-        if (url) getHeroAudio(url);
-      });
-    });
+    state.heroes.forEach(preloadHeroAssets);
     playGlobalSound('start', 'start');
     beginRound(0);
   }
@@ -1165,6 +1228,7 @@ function heroPortrait(hero) {
 
     dom.word.className = 'word' + wordSizeClass(question.word) + ' is-enter';
     dom.word.textContent = question.word;
+    renderWordMeta(question);
     renderOptions(question);
 
     dom.timer.classList.remove('is-urgent');
@@ -1224,6 +1288,7 @@ function heroPortrait(hero) {
     round.picked[playerIndex] = optionIndex;
     state.players[playerIndex].wrong += 1;
     state.players[playerIndex].streak = 0;
+    state.players[playerIndex].combo = 0;
     playerEls[playerIndex].misses.textContent = String(state.players[playerIndex].wrong);
     markWrongChoice(playerIndex, optionIndex, question);
     playSound('wrong');
@@ -1237,7 +1302,7 @@ function heroPortrait(hero) {
     playerEls[playerIndex].fighter.classList.remove('is-live');
     playerEls[playerIndex].fighter.classList.add('is-out');
     setStatus(playerIndex, '答错了 · 本题锁定');
-    setFoot('none', PLAYERS[playerIndex].name + ' 答错了！', PLAYERS[other].name + ' 继续抢答');
+    setFoot('none', playerName(playerIndex) + ' 答错了！', playerName(other) + ' 继续抢答');
   }
 
   function spawnDamage(targetIndex, isSkill) {
@@ -1320,8 +1385,10 @@ function heroPortrait(hero) {
       attackerState.correct += 1;
       attackerState.totalTime += elapsed;
       attackerState.streak += 1;
+      attackerState.combo += 1;
       attackerState.bestStreak = Math.max(attackerState.bestStreak, attackerState.streak);
       defenderState.streak = 0;
+      defenderState.combo = 0;
 
       var useSkill = attackerState.streak >= 2;
       if (useSkill) {
@@ -1357,15 +1424,22 @@ function heroPortrait(hero) {
         setStatus(attacker, '释放技能！');
         setStatus(defender, '受到技能攻击');
         if (hero) {
-          setHeroFoot('p' + (attacker + 1), hero, hero.name + ' 释放技能！', hero.skillName + ' · ' + PLAYERS[defender].name + ' −' + DAMAGE_PER_HIT + ' HP');
+          setHeroFoot('p' + (attacker + 1), hero, hero.name + ' 释放技能！', hero.skillName + ' · ' + playerName(defender) + ' −' + DAMAGE_PER_HIT + ' HP');
         }
         triggerSkill(attacker, defender);
        playHeroSound(state.heroes[attacker], 'skill', 'skill');
       } else {
         setStatus(attacker, '命中！攻击对手');
         setStatus(defender, '受到攻击');
-        setFoot('p' + (attacker + 1), PLAYERS[attacker].name + ' 命中！', PLAYERS[defender].name + ' −' + DAMAGE_PER_HIT + ' HP');
+        setFoot('p' + (attacker + 1), playerName(attacker) + ' 命中！', playerName(defender) + ' −' + DAMAGE_PER_HIT + ' HP');
              playHeroSound(state.heroes[attacker], 'hit', 'attack');
+      }
+        // ↓ 连对 2/3/4/5 题播放连击播报音效
+      var comboEvent = COMBO_SOUNDS[Math.min(5, attackerState.combo)];
+      if (comboEvent) {
+        window.setTimeout(function () {
+          playGlobalSound(comboEvent, 'attack');
+        }, 260);
       }
        // ↓ 本局第一次答对，额外播放一血播报
       if (!state.firstBloodPlayed) {
@@ -1400,6 +1474,8 @@ function heroPortrait(hero) {
     } else {
       state.players[0].streak = 0;
       state.players[1].streak = 0;
+      state.players[0].combo = 0;
+      state.players[1].combo = 0;
       playerEls.forEach(function (els) {
         els.fighter.classList.remove('is-live', 'is-out');
       });
@@ -1497,6 +1573,7 @@ function heroPortrait(hero) {
 
     dom.resultCrest.classList.remove('has-art');
     dom.resultCrest.style.backgroundImage = '';
+    dom.resultCard.dataset.winner = outcome.winner === null ? 'draw' : 'p' + (outcome.winner + 1);
 
     if (outcome.winner === null) {
       dom.resultCrest.textContent = '和';
@@ -1557,22 +1634,44 @@ function heroPortrait(hero) {
   /* 词库持久化                                                          */
   /* ------------------------------------------------------------------ */
 
+  function cleanBankEntry(item) {
+    var entry = {
+      word: String(item && item.word != null ? item.word : '').trim(),
+      meaning: String(item && item.meaning != null ? item.meaning : '').trim()
+    };
+    var phonetic = String(item && item.phonetic != null ? item.phonetic : '').trim();
+    var pos = String(item && item.pos != null ? item.pos : '').trim();
+    if (phonetic) entry.phonetic = phonetic;
+    if (pos) entry.pos = pos;
+    return entry;
+  }
+
+  function cleanBankSource(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    if (raw.type === 'custom') return { type: 'custom' };
+    if (raw.type === 'textbook' && typeof raw.gradeId === 'string' && typeof raw.termId === 'string' && Array.isArray(raw.units)) {
+      return {
+        type: 'textbook',
+        gradeId: raw.gradeId,
+        termId: raw.termId,
+        units: raw.units.map(function (id) { return String(id); })
+      };
+    }
+    return null;
+  }
+
   function loadInitialBank() {
     var fallback = {
-      entries: DEFAULT_BANK.map(function (item) { return { word: item.word, meaning: item.meaning }; }),
-      label: '内置词库'
+      entries: DEFAULT_BANK.map(cleanBankEntry),
+      label: '内置词库',
+      source: null
     };
     try {
       var raw = window.localStorage.getItem(STORE_BANK_KEY);
       if (!raw) return fallback;
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.entries) || parsed.entries.length > MAX_ENTRIES) return fallback;
-      var cleaned = parsed.entries.map(function (item) {
-        return {
-          word: String(item && item.word != null ? item.word : '').trim(),
-          meaning: String(item && item.meaning != null ? item.meaning : '').trim()
-        };
-      }).filter(function (item) {
+      var cleaned = parsed.entries.map(cleanBankEntry).filter(function (item) {
         return item.word && item.meaning;
       });
       if (!isUsableBank(cleaned)) return fallback;
@@ -1580,7 +1679,8 @@ function heroPortrait(hero) {
       if (!isUsableBank(deduped)) return fallback;
       return {
         entries: deduped,
-        label: typeof parsed.label === 'string' && parsed.label.trim() ? shorten(parsed.label.trim(), 40) : '自定义词库'
+        label: typeof parsed.label === 'string' && parsed.label.trim() ? shorten(parsed.label.trim(), 40) : '自定义词库',
+        source: cleanBankSource(parsed.source)
       };
     } catch (error) {
       return fallback;
@@ -1589,10 +1689,12 @@ function heroPortrait(hero) {
 
   function saveBank() {
     try {
-      window.localStorage.setItem(STORE_BANK_KEY, JSON.stringify({
-        entries: state.bank.map(function (item) { return { word: item.word, meaning: item.meaning }; }),
+      var payload = {
+        entries: state.bank.map(cleanBankEntry),
         label: state.bankLabel
-      }));
+      };
+      if (state.bankSource) payload.source = state.bankSource;
+      window.localStorage.setItem(STORE_BANK_KEY, JSON.stringify(payload));
       return true;
     } catch (error) {
       return false;
@@ -1621,15 +1723,14 @@ function heroPortrait(hero) {
     dom.soundBtn.title = state.soundOn ? '音效：开' : '音效：关';
   }
 
-  function applyBank(entries, label, toastMessage) {
+  function applyBank(entries, label, toastMessage, source) {
     if (!isUsableBank(entries)) {
       showToast('词库至少需要 2 个不同释义的单词。');
       return false;
     }
-    state.bank = entries.map(function (item) {
-      return { word: item.word, meaning: item.meaning };
-    });
+    state.bank = entries.map(cleanBankEntry);
     state.bankLabel = label;
+    state.bankSource = cleanBankSource(source);
     var saved = saveBank();
     resetToIdle();
     if (activeModal) closeModal();
@@ -1642,10 +1743,22 @@ function heroPortrait(hero) {
   /* 词库导入                                                            */
   /* ------------------------------------------------------------------ */
 
-  function setImportFeedback(tone, text, canImport) {
+  function setImportFeedback(tone, text) {
     dom.importModal.feedback.className = 'import-feedback is-' + tone;
     dom.importModal.feedbackText.textContent = text;
-    dom.importModal.confirmBtn.disabled = !canImport;
+    updateImportAction();
+  }
+
+  function updateImportAction() {
+    var modal = dom.importModal;
+    if (bankTab === 'textbook') {
+      var data = collectTextbookSelection(textbookDraft);
+      modal.confirmBtn.textContent = '应用为比赛词库';
+      modal.confirmBtn.disabled = !(textbookGrades().length > 0 && isUsableBank(data.entries));
+    } else {
+      modal.confirmBtn.textContent = '导入并应用';
+      modal.confirmBtn.disabled = !importDraft.valid;
+    }
   }
 
   function describeImportError(error, format) {
@@ -1747,8 +1860,11 @@ function heroPortrait(hero) {
 
   function openImportModal() {
     if (activeModal || isGameActive()) return;
-    updateImportPreview();
-    openModal('import', dom.importModal.text);
+    syncTextbookDraftFromState();
+    var startTab = state.bankSource && state.bankSource.type === 'custom' ? 'custom' : 'textbook';
+    if (startTab === 'custom') updateImportPreview();
+    setBankTab(startTab);
+    openModal('import', startTab === 'custom' ? dom.importModal.text : dom.importModal.tabTextbook);
   }
 
   function openRulesModal() {
@@ -1757,24 +1873,254 @@ function heroPortrait(hero) {
   }
 
   function handleConfirmImport() {
+    if (bankTab === 'textbook') {
+      handleConfirmTextbook();
+      return;
+    }
     updateImportPreview();
     if (!importDraft.valid) return;
-    var entries = importDraft.entries.map(function (item) {
-      return { word: item.word, meaning: item.meaning };
-    });
+    var entries = importDraft.entries.map(cleanBankEntry);
     var count = entries.length;
-    if (applyBank(entries, '自定义词库', '已导入 ' + count + ' 个单词，开始对战吧！')) {
+    if (applyBank(entries, '自定义词库', '已导入 ' + count + ' 个单词，开始对战吧！', { type: 'custom' })) {
       clearImportDraft();
     }
   }
 
   function handleRestoreDefault() {
-    var entries = DEFAULT_BANK.map(function (item) {
-      return { word: item.word, meaning: item.meaning };
-    });
-    if (applyBank(entries, '内置词库', '已恢复内置词库（' + entries.length + ' 个单词）')) {
+    var entries = DEFAULT_BANK.map(cleanBankEntry);
+    if (applyBank(entries, '内置词库', '已恢复内置词库（' + entries.length + ' 个单词）', null)) {
       clearImportDraft();
     }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 教材词库选择（年级 / 学期 / 单元）                                   */
+  /* ------------------------------------------------------------------ */
+
+  function textbookGrades() {
+    return TEXTBOOK && Array.isArray(TEXTBOOK.grades) ? TEXTBOOK.grades : [];
+  }
+
+  function findGrade(gradeId) {
+    return textbookGrades().filter(function (grade) { return grade.id === gradeId; })[0] || null;
+  }
+
+  function findTerm(grade, termId) {
+    if (!grade || !Array.isArray(grade.terms)) return null;
+    return grade.terms.filter(function (term) { return term.id === termId; })[0] || null;
+  }
+
+  function textbookUnitEntries(unit) {
+    var rows = unit && Array.isArray(unit.words) ? unit.words : [];
+    var entries = [];
+    rows.forEach(function (row) {
+      if (!Array.isArray(row)) return;
+      var entry = cleanBankEntry({ word: row[0], phonetic: row[1], pos: row[2], meaning: row[3] });
+      if (entry.word && entry.meaning) entries.push(entry);
+    });
+    return entries;
+  }
+
+  function collectTextbookSelection(selection) {
+    var grade = findGrade(selection && selection.gradeId);
+    var term = findTerm(grade, selection && selection.termId);
+    if (!term) return { entries: [], grade: null, term: null, units: [] };
+    var wanted = Array.isArray(selection.units) ? selection.units : [];
+    var chosen = (term.units || []).filter(function (unit) { return wanted.indexOf(unit.id) >= 0; });
+    var entries = [];
+    var seen = {};
+    chosen.forEach(function (unit) {
+      textbookUnitEntries(unit).forEach(function (entry) {
+        var key = entry.word.toLowerCase();
+        if (seen[key]) return;
+        seen[key] = true;
+        entries.push(entry);
+      });
+    });
+    return { entries: entries, grade: grade, term: term, units: chosen };
+  }
+
+  function buildTextbookLabel(grade, term, chosen) {
+    var unitText;
+    if (chosen.length === (term.units || []).length && chosen.length > 0) unitText = '全部单元';
+    else if (chosen.length === 0) unitText = '未选单元';
+    else unitText = chosen.map(function (unit) { return unit.name; }).join('、');
+    return '人教版 ' + grade.name + term.name + ' · ' + unitText;
+  }
+
+  function ensureTextbookDraft() {
+    var grades = textbookGrades();
+    if (!grades.length) return;
+    var grade = findGrade(textbookDraft.gradeId) || grades[0];
+    var term = findTerm(grade, textbookDraft.termId) || (grade.terms && grade.terms[0]);
+    if (!term) return;
+    if (grade.id !== textbookDraft.gradeId || term.id !== textbookDraft.termId || textbookDraft.units.length === 0) {
+      textbookDraft.gradeId = grade.id;
+      textbookDraft.termId = term.id;
+      textbookDraft.units = term.units && term.units.length ? [term.units[0].id] : [];
+    }
+  }
+
+  function syncTextbookDraftFromState() {
+    var source = state.bankSource;
+    var grades = textbookGrades();
+    if (!grades.length) return;
+    if (source && source.type === 'textbook') {
+      var grade = findGrade(source.gradeId);
+      var term = findTerm(grade, source.termId);
+      if (grade && term) {
+        var validIds = (term.units || []).map(function (unit) { return unit.id; });
+        var units = (Array.isArray(source.units) ? source.units : []).filter(function (id) {
+          return validIds.indexOf(id) >= 0;
+        });
+        textbookDraft = {
+          gradeId: grade.id,
+          termId: term.id,
+          units: units.length ? units : (validIds.length ? [validIds[0]] : [])
+        };
+        return;
+      }
+    }
+    ensureTextbookDraft();
+  }
+
+  function renderTextbookPicker() {
+    var modal = dom.importModal;
+    var grades = textbookGrades();
+    if (!grades.length) {
+      modal.tbGrade.disabled = true;
+      modal.tbTerm.disabled = true;
+      modal.tbToggleAll.hidden = true;
+      modal.tbGrade.replaceChildren();
+      modal.tbTerm.replaceChildren();
+      modal.tbUnits.replaceChildren();
+      modal.tbSummary.textContent = '教材词库数据未加载，请使用自定义导入。';
+      modal.tbSummary.className = 'textbook-summary is-empty';
+      modal.tbPreview.replaceChildren();
+      updateImportAction();
+      return;
+    }
+    modal.tbGrade.disabled = false;
+    modal.tbTerm.disabled = false;
+    modal.tbToggleAll.hidden = false;
+
+    modal.tbGrade.replaceChildren();
+    grades.forEach(function (grade) {
+      var option = document.createElement('option');
+      option.value = grade.id;
+      option.textContent = grade.name;
+      modal.tbGrade.append(option);
+    });
+    modal.tbGrade.value = textbookDraft.gradeId;
+
+    var grade = findGrade(textbookDraft.gradeId);
+    var terms = grade && Array.isArray(grade.terms) ? grade.terms : [];
+    modal.tbTerm.replaceChildren();
+    terms.forEach(function (term) {
+      var option = document.createElement('option');
+      option.value = term.id;
+      option.textContent = term.name;
+      modal.tbTerm.append(option);
+    });
+    modal.tbTerm.value = textbookDraft.termId;
+
+    var term = findTerm(grade, textbookDraft.termId);
+    var units = term && Array.isArray(term.units) ? term.units : [];
+
+    modal.tbUnits.replaceChildren();
+    units.forEach(function (unit) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'unit-chip';
+      chip.dataset.unit = unit.id;
+      var active = textbookDraft.units.indexOf(unit.id) >= 0;
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-pressed', String(active));
+      var name = document.createElement('span');
+      name.textContent = unit.name;
+      var count = document.createElement('small');
+      count.textContent = (unit.words ? unit.words.length : 0) + ' 词';
+      chip.append(name, count);
+      modal.tbUnits.append(chip);
+    });
+
+    var allSelected = units.length > 0 && units.every(function (unit) {
+      return textbookDraft.units.indexOf(unit.id) >= 0;
+    });
+    modal.tbToggleAll.textContent = allSelected ? '清空' : '全选';
+
+    var data = collectTextbookSelection(textbookDraft);
+    modal.tbSummary.replaceChildren();
+    if (!data.entries.length) {
+      modal.tbSummary.textContent = '请至少选择一个单元。';
+      modal.tbSummary.className = 'textbook-summary is-empty';
+    } else {
+      modal.tbSummary.className = 'textbook-summary';
+      modal.tbSummary.append('已选 ' + data.units.length + ' 个单元 · 共 ');
+      var strong = document.createElement('strong');
+      strong.textContent = String(data.entries.length);
+      modal.tbSummary.append(strong, ' 个单词');
+    }
+
+    modal.tbPreview.replaceChildren();
+    data.entries.slice(0, 5).forEach(function (entry) {
+      var li = document.createElement('li');
+      var word = document.createElement('b');
+      word.textContent = entry.word;
+      li.append(word);
+      if (entry.phonetic) {
+        var phonetic = document.createElement('em');
+        phonetic.textContent = entry.phonetic;
+        li.append(phonetic);
+      }
+      if (entry.pos) {
+        var pos = document.createElement('i');
+        pos.textContent = entry.pos;
+        li.append(pos);
+      }
+      var meaning = document.createElement('span');
+      meaning.textContent = entry.meaning;
+      li.append(meaning);
+      modal.tbPreview.append(li);
+    });
+    updateImportAction();
+  }
+
+  function setBankTab(tab) {
+    bankTab = tab === 'custom' ? 'custom' : 'textbook';
+    var modal = dom.importModal;
+    var isTextbook = bankTab === 'textbook';
+    modal.tabTextbook.classList.toggle('is-active', isTextbook);
+    modal.tabCustom.classList.toggle('is-active', !isTextbook);
+    modal.tabTextbook.setAttribute('aria-selected', String(isTextbook));
+    modal.tabCustom.setAttribute('aria-selected', String(!isTextbook));
+    modal.tabTextbook.tabIndex = isTextbook ? 0 : -1;
+    modal.tabCustom.tabIndex = isTextbook ? -1 : 0;
+    modal.panelTextbook.hidden = !isTextbook;
+    modal.panelCustom.hidden = isTextbook;
+    if (isTextbook) renderTextbookPicker();
+    updateImportAction();
+  }
+
+  function handleConfirmTextbook() {
+    if (!textbookGrades().length) {
+      showToast('教材词库数据未加载。');
+      return;
+    }
+    var data = collectTextbookSelection(textbookDraft);
+    if (!isUsableBank(data.entries)) {
+      showToast('请至少选择一个包含单词的单元。');
+      return;
+    }
+    var label = buildTextbookLabel(data.grade, data.term, data.units);
+    var source = {
+      type: 'textbook',
+      gradeId: data.grade.id,
+      termId: data.term.id,
+      units: data.units.map(function (unit) { return unit.id; })
+    };
+    var count = data.entries.length;
+    applyBank(data.entries, label, '已应用「' + data.grade.name + data.term.name + '」词库（' + count + ' 个单词），开始对战吧！', source);
   }
 
   /* ------------------------------------------------------------------ */
@@ -1958,6 +2304,53 @@ function heroPortrait(hero) {
     dom.importModal.restoreBtn.addEventListener('click', handleRestoreDefault);
     dom.importModal.text.addEventListener('input', updateImportPreview);
 
+    dom.importModal.tabs.addEventListener('click', function (event) {
+      var tab = event.target.closest('.bank-tab');
+      if (!tab) return;
+      setBankTab(tab.dataset.tab);
+    });
+
+    dom.importModal.tbGrade.addEventListener('change', function () {
+      var grade = findGrade(this.value);
+      if (!grade) return;
+      var term = grade.terms && grade.terms[0];
+      textbookDraft.gradeId = grade.id;
+      textbookDraft.termId = term ? term.id : '';
+      textbookDraft.units = term && term.units && term.units.length ? [term.units[0].id] : [];
+      renderTextbookPicker();
+    });
+
+    dom.importModal.tbTerm.addEventListener('change', function () {
+      var grade = findGrade(textbookDraft.gradeId);
+      var term = findTerm(grade, this.value);
+      if (!term) return;
+      textbookDraft.termId = term.id;
+      textbookDraft.units = term.units && term.units.length ? [term.units[0].id] : [];
+      renderTextbookPicker();
+    });
+
+    dom.importModal.tbUnits.addEventListener('click', function (event) {
+      var chip = event.target.closest('.unit-chip');
+      if (!chip) return;
+      var id = chip.dataset.unit;
+      var index = textbookDraft.units.indexOf(id);
+      if (index >= 0) textbookDraft.units.splice(index, 1);
+      else textbookDraft.units.push(id);
+      renderTextbookPicker();
+    });
+
+    dom.importModal.tbToggleAll.addEventListener('click', function () {
+      var grade = findGrade(textbookDraft.gradeId);
+      var term = findTerm(grade, textbookDraft.termId);
+      if (!term || !Array.isArray(term.units)) return;
+      var allIds = term.units.map(function (unit) { return unit.id; });
+      var allSelected = allIds.length > 0 && allIds.every(function (id) {
+        return textbookDraft.units.indexOf(id) >= 0;
+      });
+      textbookDraft.units = allSelected ? [] : allIds;
+      renderTextbookPicker();
+    });
+
     dom.importModal.fileInput.addEventListener('change', function (event) {
       var file = event.target.files && event.target.files[0];
       if (file) handleFile(file);
@@ -2050,8 +2443,11 @@ function heroPortrait(hero) {
     var initialBank = loadInitialBank();
     state.bank = initialBank.entries;
     state.bankLabel = initialBank.label;
+    state.bankSource = initialBank.source || null;
     state.soundOn = loadSoundPreference();
     state.heroes = [HEROES[0], HEROES[1]];
+    preloadHeroAssets(state.heroes[0]);
+    preloadHeroAssets(state.heroes[1]);
     updateSoundButton();
     bindEvents();
     clearImportDraft();

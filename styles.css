@@ -1289,6 +1289,46 @@ body::after {
   line-height: 1.25;
 }
 
+.word-meta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 22px;
+  line-height: 1.3;
+}
+
+.word-meta[hidden] {
+  display: none;
+}
+
+.word-meta.is-enter {
+  animation: wordIn 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.word-meta__phonetic {
+  color: rgba(214, 224, 255, 0.78);
+  font-family: var(--font-mono);
+  font-size: clamp(0.86rem, 1.3vw, 1.05rem);
+  letter-spacing: 0.01em;
+}
+
+.word-meta__pos {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid rgba(255, 179, 107, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 179, 107, 0.12);
+  color: #ffc38f;
+  font-size: 0.76rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
 .timer {
   position: absolute;
   top: 13px;
@@ -1924,6 +1964,247 @@ body::after {
 .icon-btn .icon {
   width: 18px;
   height: 18px;
+}
+
+/* 词库选择：教材 / 自定义 */
+.bank-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(4, 8, 19, 0.45);
+}
+
+.bank-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bank-tab .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.bank-tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.bank-tab.is-active {
+  background: linear-gradient(135deg, rgba(255, 179, 107, 0.22), rgba(255, 115, 87, 0.16));
+  color: #ffe2c4;
+  box-shadow: inset 0 0 0 1px rgba(255, 179, 107, 0.32);
+}
+
+.bank-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bank-panel[hidden] {
+  display: none;
+}
+
+.textbook-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.picker-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.picker-field__label {
+  color: var(--soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.picker-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 38px 0 13px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  outline: none;
+  background-color: rgba(5, 9, 20, 0.66);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc38f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.picker-select:focus-visible {
+  border-color: rgba(255, 179, 107, 0.65);
+  box-shadow: 0 0 0 3px rgba(255, 179, 107, 0.12);
+}
+
+.picker-select option {
+  background: #0b1124;
+  color: #fff;
+}
+
+.unit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.import-label small {
+  margin-left: 6px;
+  color: var(--faint);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.unit-toggle-all {
+  padding: 4px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--soft);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.unit-toggle-all:hover {
+  border-color: rgba(255, 179, 107, 0.5);
+  background: rgba(255, 179, 107, 0.08);
+  color: #ffc38f;
+}
+
+.unit-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.unit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--soft);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.unit-chip small {
+  color: var(--faint);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.unit-chip:hover {
+  border-color: rgba(255, 179, 107, 0.45);
+  color: #fff;
+}
+
+.unit-chip.is-active {
+  border-color: rgba(255, 179, 107, 0.65);
+  background: linear-gradient(135deg, rgba(255, 179, 107, 0.22), rgba(255, 115, 87, 0.14));
+  color: #ffe2c4;
+  box-shadow: 0 6px 16px rgba(255, 115, 87, 0.14);
+}
+
+.unit-chip.is-active small {
+  color: rgba(255, 226, 196, 0.75);
+}
+
+.textbook-summary {
+  color: var(--soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.textbook-summary strong {
+  color: #ffc38f;
+  font-weight: 800;
+}
+
+.textbook-summary.is-empty {
+  color: #ff9d9d;
+}
+
+.textbook-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 132px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: rgba(5, 9, 20, 0.4);
+}
+
+.textbook-preview:empty {
+  display: none;
+}
+
+.textbook-preview li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.textbook-preview b {
+  color: #fff;
+  font-weight: 700;
+}
+
+.textbook-preview em {
+  color: rgba(214, 224, 255, 0.72);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-style: normal;
+}
+
+.textbook-preview i {
+  color: #ffc38f;
+  font-size: 0.7rem;
+  font-style: italic;
+  font-weight: 700;
 }
 
 /* 导入词库 */
@@ -3257,6 +3538,11 @@ body::after {
   .skill-callout__name {
     font-size: 1.15rem;
   }
+
+  .skill-callout__icon {
+    width: 60px;
+    height: 60px;
+  }
 }
 .hero-card__art {
   object-position: center 22%;
@@ -3367,12 +3653,17 @@ body::after {
 .option {
   background: rgba(15, 23, 48, 0.62);
 }
+.skill-callout.has-icon {
+  padding: 12px 26px 10px;
+}
+
 .skill-callout__icon {
   display: block;
-  width: 56px;
-  height: 56px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
-  filter: drop-shadow(0 0 12px rgba(var(--fx-rgb), 0.7));
+  border-radius: 16px;
+  filter: drop-shadow(0 0 16px rgba(var(--fx-rgb), 0.75));
   animation: skillIconIn 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
