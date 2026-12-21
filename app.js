@@ -275,9 +275,10 @@ function heroPortrait(hero) {
   var importDraft = { entries: [], errors: [], duplicates: 0, format: 'lines', valid: false };
   var bankTab = 'textbook';
   var textbookDraft = { gradeId: '', termId: '', units: [] };
-  var TEXTBOOK = window.WordDuelTextbook && Array.isArray(window.WordDuelTextbook.grades)
-    ? window.WordDuelTextbook
-    : { grades: [] };
+  // 教材词库（约 300KB）按需加载：只有打开「选择词库」或悬停导入按钮时才拉取
+  var TEXTBOOK_URL = 'assets/wordbank/textbook.js';
+  var textbookLoadPromise = null;
+  var textbookLoadFailed = false;
 
   /* ------------------------------------------------------------------ */
   /* 基础工具                                                            */
@@ -440,6 +441,8 @@ function heroPortrait(hero) {
   /* ------------------------------------------------------------------ */
 
   var heroAudioCache = {};
+  // 当前正在播放的英雄选择语音；切换英雄或关闭选择弹窗时需要立即停止
+  var playingSelectAudio = null;
 
   function getHeroAudio(url) {
     if (!url) return null;
@@ -452,26 +455,45 @@ function heroPortrait(hero) {
     return audio;
   }
 
-  // 选中角色时预加载该角色的语音与技能贴图，保证首次点击/释放技能即时有素材
+  // 选中角色时预加载该角色的立绘、缩略图与技能贴图，保证首次点击/释放技能即时有素材
   function preloadHeroAssets(hero) {
-    if (!hero) return;
-    if (window.WordDuelAssets) {
-      window.WordDuelAssets.preload(hero);
-      ['select', 'skill', 'hit', 'win'].forEach(function (event) {
-        var url = window.WordDuelAssets.audio(hero, event);
-        if (url) getHeroAudio(url);
-      });
+    if (!hero || !window.WordDuelAssets) return;
+    window.WordDuelAssets.preload(hero);
+  }
+
+  // 角色语音体积较大（wav 可达 1MB+），不在首屏加载阶段抢占带宽，
+  // 改为首次交互或选中英雄时再拉取。
+  function preloadHeroAudio(hero) {
+    if (!hero || !window.WordDuelAssets) return;
+    ['select', 'skill', 'hit', 'win'].forEach(function (event) {
+      var url = window.WordDuelAssets.audio(hero, event);
+      if (url) getHeroAudio(url);
+    });
+  }
+
+  // 立即停止英雄选择语音，避免退出角色选择后声音继续播放
+  function stopHeroSelectAudio() {
+    if (!playingSelectAudio) return;
+    try {
+      playingSelectAudio.pause();
+      playingSelectAudio.currentTime = 0;
+    } catch (error) {
+      /* 忽略浏览器兼容性错误 */
     }
+    playingSelectAudio = null;
   }
 
   function playHeroSound(hero, event, fallbackName) {
     if (!state.soundOn) return;
+    // 任何新的语音/音效响前先掐断上一次选择语音，避免叠加播放
+    stopHeroSelectAudio();
     var url = window.WordDuelAssets ? window.WordDuelAssets.audio(hero, event) : '';
     if (url) {
       var audio = getHeroAudio(url);
       if (audio) {
         try {
           audio.currentTime = 0;
+          if (event === 'select') playingSelectAudio = audio;
           var played = audio.play();
           if (played && typeof played.catch === 'function') {
             played.catch(function () {
@@ -487,8 +509,9 @@ function heroPortrait(hero) {
     }
     playSound(fallbackName);
   }
-    function playGlobalSound(event, fallbackName) {
+  function playGlobalSound(event, fallbackName) {
     if (!state.soundOn) return;
+    stopHeroSelectAudio();
     var url = window.WordDuelAssets ? window.WordDuelAssets.globalAudio(event) : '';
     if (url) {
       var audio = getHeroAudio(url);
@@ -545,12 +568,13 @@ function heroPortrait(hero) {
     playerEls.forEach(function (els) {
       els.fighter.classList.remove(
         'is-live', 'is-out', 'is-attacking', 'is-hit',
-        'is-skill-release', 'is-skill-hit'
+        'is-skill-release', 'is-skill-hit', 'is-skill-charge'
       );
     });
-    dom.arena.classList.remove('is-skill-shake');
+    dom.arena.classList.remove('is-skill-shake', 'is-hit-shake', 'is-cinematic', 'is-cam-p1', 'is-cam-p2');
+    document.body.classList.remove('is-cinematic');
     dom.arena.querySelectorAll(
-      '.damage-float, .attack-beam, .impact-burst, .skill-callout, .skill-fx, .first-blood-callout'
+      '.damage-float, .attack-beam, .impact-burst, .skill-callout, .skill-fx, .first-blood-callout, .arena-hit-flash, .skill-cutin, .hit-slash, .combo-banner, .ko-splash'
     ).forEach(function (node) {
       node.remove();
     });
@@ -687,14 +711,22 @@ function heroPortrait(hero) {
       }
     }, ROUND_TIME_MS + 30);
 
+    // 倒计时数字与圆环以约 20fps 刷新，减少每帧写 DOM 造成的样式计算与重绘
+    var UI_INTERVAL_MS = 50;
+    round.lastUiAt = 0;
+
     function tick(now) {
       if (state.phase !== 'question' || state.round !== round || round.locked) return;
       var elapsed = now - round.startedAt;
       var remaining = Math.max(0, ROUND_TIME_MS - elapsed);
-      setTimerUI(remaining);
       if (remaining <= 0) {
+        setTimerUI(0);
         resolveRound({ type: 'timeout' });
         return;
+      }
+      if (now - round.lastUiAt >= UI_INTERVAL_MS) {
+        round.lastUiAt = now;
+        setTimerUI(remaining);
       }
       round.rafId = window.requestAnimationFrame(tick);
     }
@@ -894,7 +926,12 @@ function heroPortrait(hero) {
   function heroArt(hero, variant) {
     var key = hero.id + ':' + (variant || 'card');
     if (artCache[key]) return artCache[key];
-    var url = hero.portrait || '';
+    var url = '';
+    // 小尺寸用途（英雄网格卡牌、头像）优先走缩略图，避免下载整张 1920px 原图
+    if (window.WordDuelAssets && typeof window.WordDuelAssets.thumb === 'function') {
+      url = window.WordDuelAssets.thumb(hero, function () { return buildHeroSvg(hero, variant); });
+    }
+    if (!url) url = hero.portrait || '';
     if (!url && window.WordDuelPortraits && window.WordDuelPortraits[hero.name]) {
       url = window.WordDuelPortraits[hero.name];
     }
@@ -953,6 +990,21 @@ function heroPortrait(hero) {
     }
   }
 
+  // 原地同步网格选中态，避免每次点击都重建 130 张卡片（重建会重新解码图片并丢失滚动位置）
+  function syncHeroGridSelection() {
+    var grid = dom.heroModal.grid;
+    if (!grid || !grid.children.length) return;
+    var currentId = state.heroes[heroPickerTarget] && state.heroes[heroPickerTarget].id;
+    var otherId = state.heroes[1 - heroPickerTarget] && state.heroes[1 - heroPickerTarget].id;
+    Array.prototype.forEach.call(grid.children, function (card) {
+      var id = card.dataset.heroId;
+      card.classList.toggle('is-selected', id === currentId);
+      var taken = id === otherId;
+      card.classList.toggle('is-taken', taken);
+      card.disabled = taken;
+    });
+  }
+
   function renderHeroGrid() {
     var grid = dom.heroModal.grid;
     grid.replaceChildren();
@@ -974,6 +1026,7 @@ function heroPortrait(hero) {
       art.className = 'hero-card__art';
       art.alt = '';
       art.loading = 'lazy';
+      art.decoding = 'async';
       art.src = heroArt(hero, 'card');
 
       var role = document.createElement('span');
@@ -1018,6 +1071,7 @@ function heroPortrait(hero) {
       return;
     }
     preloadHeroAssets(hero);
+    preloadHeroAudio(hero);
     if (state.heroes[playerIndex] && state.heroes[playerIndex].id === heroId) {
       playHeroSound(hero, 'select', 'start');
       return;
@@ -1026,7 +1080,7 @@ function heroPortrait(hero) {
     applyHeroToFighter(playerIndex, hero);
     saveHeroSelection();
     renderHeroTabs();
-    renderHeroGrid();
+    syncHeroGridSelection();
     playHeroSound(hero, 'select', 'start');
   }
 
@@ -1039,10 +1093,12 @@ function heroPortrait(hero) {
     state.heroes = [first, second];
     preloadHeroAssets(first);
     preloadHeroAssets(second);
+    preloadHeroAudio(first);
+    preloadHeroAudio(second);
     applyHeroesToUI();
     saveHeroSelection();
     renderHeroTabs();
-    renderHeroGrid();
+    syncHeroGridSelection();
     playHeroSound(state.heroes[heroPickerTarget] || first, 'select', 'start');
   }
 
@@ -1050,12 +1106,17 @@ function heroPortrait(hero) {
   /* 技能特效                                                            */
   /* ------------------------------------------------------------------ */
 
+  function applyFxVars(el, hero) {
+    if (!el || !hero) return;
+    el.style.setProperty('--fx-rgb', hero.rgb);
+    el.style.setProperty('--fx-accent', hero.accent);
+    el.style.setProperty('--fx-bright', hero.bright);
+  }
+
   function spawnSkillCallout(attackerIndex, hero) {
     var callout = document.createElement('div');
     callout.className = 'skill-callout skill-callout--' + (attackerIndex === 0 ? 'p1' : 'p2');
-    callout.style.setProperty('--fx-rgb', hero.rgb);
-    callout.style.setProperty('--fx-accent', hero.accent);
-    callout.style.setProperty('--fx-bright', hero.bright);
+    applyFxVars(callout, hero);
     var iconUrl = window.WordDuelAssets
       ? window.WordDuelAssets.skillIcon(hero, 'skill')
       : '';
@@ -1080,18 +1141,73 @@ function heroPortrait(hero) {
     dom.arena.append(callout);
     window.setTimeout(function () {
       callout.remove();
+    }, 1500);
+  }
+
+  // 拳皇式必杀 cut-in：电影黑边 + 集中线 + 斜切分镜横幅（立绘 / 技能名 / 英雄名）
+  function spawnSkillCutin(attackerIndex, hero) {
+    var cutin = document.createElement('div');
+    cutin.className = 'skill-cutin skill-cutin--' + (attackerIndex === 0 ? 'p1' : 'p2');
+    cutin.setAttribute('aria-hidden', 'true');
+    applyFxVars(cutin, hero);
+
+    var shade = document.createElement('span');
+    shade.className = 'skill-cutin__shade';
+    var lines = document.createElement('span');
+    lines.className = 'skill-cutin__lines';
+    var bars = document.createElement('span');
+    bars.className = 'skill-cutin__bars';
+    var flash = document.createElement('span');
+    flash.className = 'skill-cutin__flash';
+
+    var band = document.createElement('div');
+    band.className = 'skill-cutin__band';
+
+    var art = document.createElement('span');
+    art.className = 'skill-cutin__art';
+    var artUrl = heroPortrait(hero);
+    if (artUrl) art.style.backgroundImage = 'url("' + artUrl + '")';
+
+    var copy = document.createElement('span');
+    copy.className = 'skill-cutin__copy';
+
+    var kicker = document.createElement('span');
+    kicker.className = 'skill-cutin__kicker';
+    var kickerLine = document.createElement('i');
+    kicker.append(kickerLine, '必杀技 · SUPER ART');
+
+    var skill = document.createElement('strong');
+    skill.className = 'skill-cutin__skill';
+    skill.dataset.text = hero.skillName;
+    skill.textContent = hero.skillName;
+
+    var who = document.createElement('span');
+    who.className = 'skill-cutin__hero';
+    who.textContent = hero.name + ' · ' + hero.title;
+
+    copy.append(kicker, skill, who);
+    band.append(art, copy);
+
+    var streakA = document.createElement('span');
+    streakA.className = 'skill-cutin__streak skill-cutin__streak--a';
+    var streakB = document.createElement('span');
+    streakB.className = 'skill-cutin__streak skill-cutin__streak--b';
+    band.append(streakA, streakB);
+
+    cutin.append(shade, lines, band, bars, flash);
+    dom.arena.append(cutin);
+    window.setTimeout(function () {
+      cutin.remove();
     }, 1600);
   }
 
   function spawnSkillEffect(attackerIndex, defenderIndex, hero) {
     var container = document.createElement('div');
     container.className = 'skill-fx skill-fx--' + hero.fx + ' skill-fx--' + (attackerIndex === 0 ? 'right' : 'left');
-    container.style.setProperty('--fx-rgb', hero.rgb);
-    container.style.setProperty('--fx-accent', hero.accent);
-    container.style.setProperty('--fx-bright', hero.bright);
+    applyFxVars(container, hero);
     container.style.setProperty('--dir', attackerIndex === 0 ? '1' : '-1');
 
-    var count = 10;
+    var count = 8;
     for (var i = 0; i < count; i += 1) {
       var particle = document.createElement('span');
       particle.className = 'skill-fx__p';
@@ -1110,26 +1226,71 @@ function heroPortrait(hero) {
     }, 1700);
   }
 
+  /* 必杀演出节奏：蓄力 / 分镜 → 突进释放 → 顿帧爆裂 → 收尾（需在 REVEAL_MS=1250 内完成） */
+  var SKILL_STRIKE_DELAY = 380;
+  var SKILL_IMPACT_DELAY = 470;
+  var SKILL_END_DELAY = 1180;
+
   function triggerSkill(attackerIndex, defenderIndex) {
     var hero = state.heroes[attackerIndex];
     if (!hero) return;
     var attackerEls = playerEls[attackerIndex];
     var defenderEls = playerEls[defenderIndex];
+    var defenderState = state.players[defenderIndex];
 
-    attackerEls.fighter.classList.add('is-skill-release');
-    defenderEls.fighter.classList.add('is-skill-hit');
-    dom.arena.classList.remove('is-skill-shake');
+    // 镜头推近 / 聚焦攻击方 + 锁定页面滚动
+    dom.arena.classList.remove('is-cinematic', 'is-cam-p1', 'is-cam-p2', 'is-skill-shake', 'is-hit-shake');
     void dom.arena.offsetWidth;
-    dom.arena.classList.add('is-skill-shake');
+    dom.arena.classList.add('is-cinematic', 'is-cam-' + (attackerIndex === 0 ? 'p1' : 'p2'));
+    document.body.classList.add('is-cinematic');
 
-    spawnSkillEffect(attackerIndex, defenderIndex, hero);
-    spawnSkillCallout(attackerIndex, hero);
+    attackerEls.fighter.classList.remove('is-skill-charge');
+    void attackerEls.fighter.offsetWidth;
+    attackerEls.fighter.classList.add('is-skill-charge');
 
+    spawnSkillCutin(attackerIndex, hero);
+
+    // 第一拍：分镜切入完成，白闪瞬间突进 + 释放技能
     window.setTimeout(function () {
-      attackerEls.fighter.classList.remove('is-skill-release');
-      defenderEls.fighter.classList.remove('is-skill-hit');
-      dom.arena.classList.remove('is-skill-shake');
-    }, 1300);
+      attackerEls.fighter.classList.remove('is-skill-charge');
+      var cutin = dom.arena.querySelector('.skill-cutin');
+      if (cutin) cutin.classList.add('is-strike');
+
+      attackerEls.fighter.classList.remove('is-attacking');
+      defenderEls.fighter.classList.remove('is-hit');
+      void attackerEls.fighter.offsetWidth;
+      void defenderEls.fighter.offsetWidth;
+      attackerEls.fighter.classList.add('is-attacking', 'is-skill-release');
+      defenderEls.fighter.classList.add('is-hit');
+
+      spawnSkillEffect(attackerIndex, defenderIndex, hero);
+      spawnBeam(attackerIndex, true);
+      spawnSkillCallout(attackerIndex, hero);
+    }, SKILL_STRIKE_DELAY);
+
+    // 第二拍：命中顿帧 + 击飞 + 爆裂 + 侧光
+    window.setTimeout(function () {
+      defenderEls.fighter.classList.add('is-skill-hit');
+      spawnDamage(defenderIndex, true, attackerIndex);
+      spawnImpact(defenderIndex, true, attackerIndex);
+      spawnArenaFlash(attackerIndex, true);
+      spawnSlashArc(attackerIndex, true, hero);
+      spawnComboBanner(attackerIndex, state.players[attackerIndex] && state.players[attackerIndex].combo, hero);
+
+      if (defenderState && defenderState.hp <= 0) {
+        spawnKOSplash(attackerIndex, defenderIndex, true, hero);
+      }
+    }, SKILL_IMPACT_DELAY);
+
+    // 收尾：还原镜头与状态
+    window.setTimeout(function () {
+      attackerEls.fighter.classList.remove('is-attacking', 'is-skill-charge', 'is-skill-release');
+      defenderEls.fighter.classList.remove('is-hit', 'is-skill-hit');
+      dom.arena.classList.remove('is-cinematic', 'is-cam-p1', 'is-cam-p2', 'is-skill-shake', 'is-hit-shake');
+      document.body.classList.remove('is-cinematic');
+      var cutin = dom.arena.querySelector('.skill-cutin');
+      if (cutin) cutin.remove();
+    }, SKILL_END_DELAY);
   }
 
   /* ------------------------------------------------------------------ */
@@ -1171,7 +1332,10 @@ function heroPortrait(hero) {
         els.fighter.classList.remove('is-resetting');
       });
     });
-    state.heroes.forEach(preloadHeroAssets);
+    state.heroes.forEach(function (hero) {
+      preloadHeroAssets(hero);
+      preloadHeroAudio(hero);
+    });
     playGlobalSound('start', 'start');
     beginRound(0);
   }
@@ -1217,6 +1381,7 @@ function heroPortrait(hero) {
       wrong: [false, false],
       picked: [null, null],
       startedAt: 0,
+      lastUiAt: 0,
       rafId: null,
       timeoutId: null
     };
@@ -1305,15 +1470,35 @@ function heroPortrait(hero) {
     setFoot('none', playerName(playerIndex) + ' 答错了！', playerName(other) + ' 继续抢答');
   }
 
-  function spawnDamage(targetIndex, isSkill) {
+  function spawnDamage(targetIndex, isSkill, attackerIndex) {
     var float = document.createElement('span');
     float.className = 'damage-float' + (isSkill ? ' is-skill' : '');
-    float.textContent = '−' + DAMAGE_PER_HIT;
     float.setAttribute('aria-hidden', 'true');
+    var hero = state.heroes[attackerIndex != null ? attackerIndex : targetIndex];
+    if (hero) {
+      float.style.setProperty('--fx-rgb', hero.rgb);
+      float.style.setProperty('--fx-accent', hero.accent);
+      float.style.setProperty('--fx-bright', hero.bright);
+    }
+    // 每次伤害的落点与旋转轻微随机，避免连续命中看起来像同一帧
+    float.style.setProperty('--jitter-x', (Math.random() * 16 - 8).toFixed(1) + 'px');
+    float.style.setProperty('--jitter-r', (Math.random() * 8 - 4).toFixed(1) + 'deg');
+
+    var value = document.createElement('span');
+    value.className = 'damage-float__value';
+    value.textContent = '−' + DAMAGE_PER_HIT;
+    value.dataset.value = value.textContent;
+    float.append(value);
+
+    var tag = document.createElement('span');
+    tag.className = 'damage-float__tag';
+    tag.textContent = isSkill ? 'SKILL HIT' : 'HIT';
+    float.append(tag);
+
     playerEls[targetIndex].fighter.append(float);
     window.setTimeout(function () {
       float.remove();
-    }, 1200);
+    }, 1400);
   }
 
   function spawnBeam(attackerIndex, isSkill) {
@@ -1332,20 +1517,144 @@ function heroPortrait(hero) {
     }, 1100);
   }
 
-  function spawnImpact(targetIndex, isSkill) {
+  // 命中瞬间的全场侧光闪光：从攻击方一侧扫过整个对战区
+  function spawnArenaFlash(attackerIndex, isSkill) {
+    var flash = document.createElement('div');
+    flash.className = 'arena-hit-flash arena-hit-flash--from-' + (attackerIndex === 0 ? 'left' : 'right') + (isSkill ? ' is-skill' : '');
+    flash.setAttribute('aria-hidden', 'true');
+    var hero = state.heroes[attackerIndex];
+    if (hero) {
+      flash.style.setProperty('--fx-rgb', hero.rgb);
+      flash.style.setProperty('--fx-accent', hero.accent);
+      flash.style.setProperty('--fx-bright', hero.bright);
+    }
+    dom.arena.append(flash);
+    window.setTimeout(function () {
+      flash.remove();
+    }, isSkill ? 780 : 640);
+  }
+
+  function spawnImpact(targetIndex, isSkill, attackerIndex) {
     var burst = document.createElement('div');
     burst.className = 'impact-burst' + (isSkill ? ' is-skill' : '');
     burst.setAttribute('aria-hidden', 'true');
-    var hero = state.heroes[targetIndex];
+    var hero = state.heroes[attackerIndex != null ? attackerIndex : targetIndex];
     if (hero) {
       burst.style.setProperty('--fx-rgb', hero.rgb);
       burst.style.setProperty('--fx-accent', hero.accent);
       burst.style.setProperty('--fx-bright', hero.bright);
     }
+    burst.style.setProperty('--spin', (Math.random() * 80 - 40).toFixed(0) + 'deg');
+
+    function addLayer(className) {
+      var layer = document.createElement('span');
+      layer.className = className;
+      burst.append(layer);
+      return layer;
+    }
+
+    addLayer('impact-burst__lines');
+    addLayer('impact-burst__flash');
+    addLayer('impact-burst__cross');
+    addLayer('impact-burst__ring');
+    addLayer('impact-burst__ring impact-burst__ring--echo');
+    addLayer('impact-burst__slash');
+    addLayer('impact-burst__star');
+
+    // 放射光线与碎片控制在够用的数量内，减少同屏动画节点
+    var rayCount = isSkill ? 8 : 6;
+    for (var r = 0; r < rayCount; r += 1) {
+      var ray = addLayer('impact-burst__ray');
+      ray.style.setProperty('--a', ((360 / rayCount) * r + (r % 2 ? 10 : 0)).toFixed(1) + 'deg');
+    }
+
+    // 飞溅碎片：带随机角度、距离与延迟
+    var shardCount = isSkill ? 6 : 4;
+    for (var i = 0; i < shardCount; i += 1) {
+      var shard = addLayer('impact-burst__shard');
+      shard.style.setProperty('--a', ((360 / shardCount) * i + 16 + Math.random() * 22).toFixed(1) + 'deg');
+      shard.style.setProperty('--dist', (isSkill ? 104 + Math.random() * 34 : 76 + Math.random() * 26).toFixed(0) + 'px');
+      shard.style.setProperty('--delay', (Math.random() * 0.05).toFixed(2) + 's');
+    }
+
     playerEls[targetIndex].fighter.append(burst);
     window.setTimeout(function () {
       burst.remove();
-    }, 1150);
+    }, 1300);
+  }
+
+  // 斜向斩击光刃：普通攻击单道、技能三道
+  function spawnSlashArc(attackerIndex, isSkill, hero) {
+    var slash = document.createElement('div');
+    slash.className = 'hit-slash hit-slash--' + (attackerIndex === 0 ? 'right' : 'left') + (isSkill ? ' is-skill' : '');
+    slash.setAttribute('aria-hidden', 'true');
+    applyFxVars(slash, hero);
+
+    var count = isSkill ? 3 : 2;
+    for (var i = 0; i < count; i += 1) {
+      var blade = document.createElement('span');
+      blade.className = 'hit-slash__blade hit-slash__blade--' + String.fromCharCode(97 + i);
+      slash.append(blade);
+    }
+
+    dom.arena.append(slash);
+    window.setTimeout(function () {
+      slash.remove();
+    }, isSkill ? 780 : 620);
+  }
+
+  // 拳皇式连击计数：2 连起在攻击方一侧弹出
+  function spawnComboBanner(attackerIndex, combo, hero) {
+    if (!combo || combo < 2) return;
+    dom.arena.querySelectorAll('.combo-banner').forEach(function (node) { node.remove(); });
+    var banner = document.createElement('div');
+    banner.className = 'combo-banner combo-banner--' + (attackerIndex === 0 ? 'p1' : 'p2');
+    banner.setAttribute('aria-hidden', 'true');
+    applyFxVars(banner, hero);
+
+    var num = document.createElement('b');
+    num.className = 'combo-banner__num';
+    num.textContent = String(combo);
+
+    var meta = document.createElement('span');
+    meta.className = 'combo-banner__meta';
+    var hit = document.createElement('b');
+    hit.textContent = 'HIT';
+    var label = document.createElement('small');
+    label.textContent = combo >= 5 ? 'PENTA KILL' : combo === 4 ? 'QUADRA KILL' : combo === 3 ? 'TRIPLE KILL' : 'DOUBLE KILL';
+    meta.append(hit, label);
+
+    banner.append(num, meta);
+    dom.arena.append(banner);
+    window.setTimeout(function () {
+      banner.remove();
+    }, 1020);
+  }
+
+  // 终结一击：全屏 K.O. 冲击演出
+  function spawnKOSplash(attackerIndex, defenderIndex, isSkill, hero) {
+    dom.arena.querySelectorAll('.ko-splash').forEach(function (node) { node.remove(); });
+    var ko = document.createElement('div');
+    ko.className = 'ko-splash' + (isSkill ? ' is-skill' : '');
+    ko.setAttribute('aria-hidden', 'true');
+    applyFxVars(ko, hero);
+
+    var flash = document.createElement('span');
+    flash.className = 'ko-splash__flash';
+    var lines = document.createElement('span');
+    lines.className = 'ko-splash__lines';
+    var text = document.createElement('strong');
+    text.className = 'ko-splash__text';
+    text.textContent = 'K.O.';
+    var sub = document.createElement('span');
+    sub.className = 'ko-splash__sub';
+    sub.textContent = (hero ? hero.name + ' · ' : '') + '终结一击';
+
+    ko.append(flash, lines, text, sub);
+    dom.arena.append(ko);
+    window.setTimeout(function () {
+      ko.remove();
+    }, 1120);
   }
 
   function resolveRound(result) {
@@ -1412,12 +1721,6 @@ function heroPortrait(hero) {
       });
       var attackerEls = playerEls[attacker];
       var defenderEls = playerEls[defender];
-      attackerEls.fighter.classList.remove('is-attacking');
-      defenderEls.fighter.classList.remove('is-hit');
-      void attackerEls.fighter.offsetWidth;
-      void defenderEls.fighter.offsetWidth;
-      attackerEls.fighter.classList.add('is-attacking');
-      defenderEls.fighter.classList.add('is-hit');
 
       if (useSkill) {
         var hero = state.heroes[attacker];
@@ -1426,13 +1729,43 @@ function heroPortrait(hero) {
         if (hero) {
           setHeroFoot('p' + (attacker + 1), hero, hero.name + ' 释放技能！', hero.skillName + ' · ' + playerName(defender) + ' −' + DAMAGE_PER_HIT + ' HP');
         }
+        refreshPlayerUI(attacker);
+        refreshPlayerUI(defender);
         triggerSkill(attacker, defender);
-       playHeroSound(state.heroes[attacker], 'skill', 'skill');
+        playHeroSound(state.heroes[attacker], 'skill', 'skill');
       } else {
+        attackerEls.fighter.classList.remove('is-attacking');
+        defenderEls.fighter.classList.remove('is-hit');
+        void attackerEls.fighter.offsetWidth;
+        void defenderEls.fighter.offsetWidth;
+        attackerEls.fighter.classList.add('is-attacking');
+        defenderEls.fighter.classList.add('is-hit');
+
         setStatus(attacker, '命中！攻击对手');
         setStatus(defender, '受到攻击');
         setFoot('p' + (attacker + 1), playerName(attacker) + ' 命中！', playerName(defender) + ' −' + DAMAGE_PER_HIT + ' HP');
-             playHeroSound(state.heroes[attacker], 'hit', 'attack');
+        playHeroSound(state.heroes[attacker], 'hit', 'attack');
+
+        refreshPlayerUI(attacker);
+        refreshPlayerUI(defender);
+        spawnDamage(defender, false, attacker);
+        spawnImpact(defender, false, attacker);
+        spawnBeam(attacker, false);
+        spawnArenaFlash(attacker, false);
+        spawnSlashArc(attacker, false, state.heroes[attacker]);
+        spawnComboBanner(attacker, attackerState.combo, state.heroes[attacker]);
+
+        // 普通命中也有短促镜头震动
+        dom.arena.classList.remove('is-hit-shake');
+        void dom.arena.offsetWidth;
+        dom.arena.classList.add('is-hit-shake');
+        window.setTimeout(function () {
+          dom.arena.classList.remove('is-hit-shake');
+        }, 300);
+
+        if (defenderState.hp <= 0) {
+          spawnKOSplash(attacker, defender, false, state.heroes[attacker]);
+        }
       }
         // ↓ 连对 2/3/4/5 题播放连击播报音效
       var comboEvent = COMBO_SOUNDS[Math.min(5, attackerState.combo)];
@@ -1441,14 +1774,8 @@ function heroPortrait(hero) {
           playGlobalSound(comboEvent, 'attack');
         }, 260);
       }
-       // ↓ 本局第一次答对，额外播放一血播报
+       // ↓ 本局第一次答对，额外播放一血播报并弹出 FIRST BLOOD 徽标
       if (!state.firstBloodPlayed) {
-        state.firstBloodPlayed = true;
-        window.setTimeout(function () {
-          playGlobalSound('first_blood', 'attack');
-        }, 260);
-      }
-        if (!state.firstBloodPlayed) {
         state.firstBloodPlayed = true;
         window.setTimeout(function () {
           playGlobalSound('first_blood', 'attack');
@@ -1460,11 +1787,6 @@ function heroPortrait(hero) {
         dom.arena.append(badge);
         window.setTimeout(function () { badge.remove(); }, 1400);
       }
-      refreshPlayerUI(attacker);
-      refreshPlayerUI(defender);
-      spawnDamage(defender, useSkill);
-      spawnImpact(defender, useSkill);
-      spawnBeam(attacker, useSkill);
       setTimerUI(ROUND_TIME_MS - elapsed);
 
       window.setTimeout(function () {
@@ -1860,11 +2182,15 @@ function heroPortrait(hero) {
 
   function openImportModal() {
     if (activeModal || isGameActive()) return;
-    syncTextbookDraftFromState();
     var startTab = state.bankSource && state.bankSource.type === 'custom' ? 'custom' : 'textbook';
-    if (startTab === 'custom') updateImportPreview();
+    if (startTab === 'custom') {
+      updateImportPreview();
+    } else if (textbookData()) {
+      syncTextbookDraftFromState();
+    }
     setBankTab(startTab);
     openModal('import', startTab === 'custom' ? dom.importModal.text : dom.importModal.tabTextbook);
+    if (startTab === 'textbook') requestTextbookData();
   }
 
   function openRulesModal() {
@@ -1897,8 +2223,67 @@ function heroPortrait(hero) {
   /* 教材词库选择（年级 / 学期 / 单元）                                   */
   /* ------------------------------------------------------------------ */
 
+  function textbookData() {
+    var data = window.WordDuelTextbook;
+    return data && Array.isArray(data.grades) ? data : null;
+  }
+
+  // 动态注入 <script> 加载教材词库；同一时间只发一次请求，失败后可重试
+  function loadTextbook(callback) {
+    if (textbookData()) {
+      if (callback) callback(true);
+      return Promise.resolve(true);
+    }
+    if (!textbookLoadPromise) {
+      textbookLoadPromise = new Promise(function (resolve) {
+        var script = document.createElement('script');
+        script.src = TEXTBOOK_URL;
+        script.async = true;
+        script.onload = function () {
+          var ok = !!textbookData();
+          if (!ok) textbookLoadPromise = null;
+          textbookLoadFailed = !ok;
+          resolve(ok);
+          if (callback) callback(ok);
+        };
+        script.onerror = function () {
+          script.remove();
+          textbookLoadPromise = null;
+          textbookLoadFailed = true;
+          resolve(false);
+          if (callback) callback(false);
+        };
+        document.head.appendChild(script);
+      });
+      return textbookLoadPromise;
+    }
+    if (callback) {
+      textbookLoadPromise.then(function (ok) { callback(ok); });
+    }
+    return textbookLoadPromise;
+  }
+
+  function refreshTextbookPicker() {
+    if (activeModal === 'import' && bankTab === 'textbook') renderTextbookPicker();
+  }
+
+  // 打开词库弹窗 / 切到教材标签 / 悬停导入按钮时调用
+  function requestTextbookData() {
+    if (textbookData()) {
+      refreshTextbookPicker();
+      return;
+    }
+    loadTextbook(function (ok) {
+      if (ok) {
+        syncTextbookDraftFromState();
+      }
+      refreshTextbookPicker();
+    });
+  }
+
   function textbookGrades() {
-    return TEXTBOOK && Array.isArray(TEXTBOOK.grades) ? TEXTBOOK.grades : [];
+    var data = textbookData();
+    return data && Array.isArray(data.grades) ? data.grades : [];
   }
 
   function findGrade(gradeId) {
@@ -1994,7 +2379,9 @@ function heroPortrait(hero) {
       modal.tbGrade.replaceChildren();
       modal.tbTerm.replaceChildren();
       modal.tbUnits.replaceChildren();
-      modal.tbSummary.textContent = '教材词库数据未加载，请使用自定义导入。';
+      modal.tbSummary.textContent = textbookLoadFailed
+        ? '教材词库加载失败，请检查网络后重新打开，或使用自定义导入。'
+        : '教材词库加载中…';
       modal.tbSummary.className = 'textbook-summary is-empty';
       modal.tbPreview.replaceChildren();
       updateImportAction();
@@ -2098,13 +2485,17 @@ function heroPortrait(hero) {
     modal.tabCustom.tabIndex = isTextbook ? -1 : 0;
     modal.panelTextbook.hidden = !isTextbook;
     modal.panelCustom.hidden = isTextbook;
-    if (isTextbook) renderTextbookPicker();
+    if (isTextbook) {
+      if (textbookData()) syncTextbookDraftFromState();
+      renderTextbookPicker();
+      requestTextbookData();
+    }
     updateImportAction();
   }
 
   function handleConfirmTextbook() {
     if (!textbookGrades().length) {
-      showToast('教材词库数据未加载。');
+      showToast(textbookLoadFailed ? '教材词库加载失败，请检查网络后重试。' : '教材词库正在加载，请稍候再试。');
       return;
     }
     var data = collectTextbookSelection(textbookDraft);
@@ -2157,6 +2548,7 @@ function heroPortrait(hero) {
         ? dom.rulesModal.layer
         : dom.heroModal.layer;
     layer.hidden = true;
+    if (current === 'hero') stopHeroSelectAudio();
     activeModal = null;
     var target = previousFocus;
     previousFocus = null;
@@ -2289,6 +2681,7 @@ function heroPortrait(hero) {
       updateSoundButton();
       saveSoundPreference();
       if (state.soundOn) playSound('start');
+      else stopHeroSelectAudio();
     });
 
     dom.options.addEventListener('click', function (event) {
@@ -2303,6 +2696,13 @@ function heroPortrait(hero) {
     dom.importModal.confirmBtn.addEventListener('click', handleConfirmImport);
     dom.importModal.restoreBtn.addEventListener('click', handleRestoreDefault);
     dom.importModal.text.addEventListener('input', updateImportPreview);
+
+    // 悬停 / 聚焦导入按钮时提前拉取教材词库，点击时基本已就绪
+    ['pointerenter', 'focus'].forEach(function (type) {
+      dom.importBtn.addEventListener(type, function () {
+        if (!textbookData()) loadTextbook();
+      });
+    });
 
     dom.importModal.tabs.addEventListener('click', function (event) {
       var tab = event.target.closest('.bank-tab');
@@ -2407,7 +2807,7 @@ function heroPortrait(hero) {
       if (!tab) return;
       heroPickerTarget = Number(tab.dataset.player) || 0;
       renderHeroTabs();
-      renderHeroGrid();
+      syncHeroGridSelection();
     });
 
     dom.heroModal.grid.addEventListener('click', function (event) {
@@ -2433,6 +2833,16 @@ function heroPortrait(hero) {
       }
     });
     window.addEventListener('keydown', onKeyDown);
+
+    // 首次交互后再预加载当前英雄语音，避免和首屏资源抢带宽
+    var primeAudio = function () {
+      window.removeEventListener('pointerdown', primeAudio);
+      window.removeEventListener('keydown', primeAudio);
+      preloadHeroAudio(state.heroes[0]);
+      preloadHeroAudio(state.heroes[1]);
+    };
+    window.addEventListener('pointerdown', primeAudio, { passive: true });
+    window.addEventListener('keydown', primeAudio);
   }
 
   /* ------------------------------------------------------------------ */
