@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080d1c">
-  <meta name="description" content="单词对决：双人同屏单词抢答小游戏。3 秒限时，5 题决胜，答对即攻击对手，支持导入自定义词库。">
+  <meta name="description" content="单词对决：双人同屏单词抢答小游戏。释义 3 秒 / 拼写 5 秒限时，5 题决胜，支持释义抢答与拼写补全两种模式，可导入自定义词库。">
   <title>单词对决 · 双人单词抢答</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101528'/%3E%3Cpath d='M35 8 15 36h13l-3 20 22-30H34l1-18Z' fill='%23ff9b62'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/map/arena-bg.jpg">
@@ -63,7 +63,7 @@
           <span class="brand__sub">WORD DUEL</span>
         </span>
       </div>
-      <div class="topbar__meta" aria-hidden="true"><span class="meta-dot"></span>3 秒抢答 · 5 题决胜 · 连对放技能</div>
+      <div class="topbar__meta" aria-hidden="true"><span class="meta-dot"></span>释义 3 秒 · 拼写 5 秒 · 5 题决胜 · 连对 2 题放技能</div>
       <div class="topbar__actions">
         <button type="button" class="tool-btn tool-btn--icon" id="rules-btn" aria-label="玩法说明" title="玩法说明">
           <svg class="icon" aria-hidden="true"><use href="#icon-help"></use></svg>
@@ -81,15 +81,33 @@
     </header>
 
     <main class="arena" id="arena">
+      <!-- 顶部角色对战画面（Spine 角色出击 / 连击 / 技能演出） -->
+      <section class="battle-stage" id="battle-stage" aria-label="角色对战画面">
+        <div class="battle-stage__bg" aria-hidden="true"></div>
+        <canvas class="battle-canvas" id="battle-canvas" aria-hidden="true"></canvas>
+        <div class="battle-fallback battle-fallback--p1" id="battle-fallback-p1" aria-hidden="true"></div>
+        <div class="battle-fallback battle-fallback--p2" id="battle-fallback-p2" aria-hidden="true"></div>
+        <div class="battle-hud" aria-hidden="true">
+          <span class="battle-hud__name battle-hud__name--p1" id="battle-name-p1">后羿</span>
+          <span class="battle-hud__mid">
+            <span class="battle-hud__round" id="battle-round">第 1 / 5 题</span>
+            <span class="battle-hud__vs">VS</span>
+          </span>
+          <span class="battle-hud__name battle-hud__name--p2" id="battle-name-p2">王昭君</span>
+        </div>
+        <div class="battle-fx" id="battle-fx" aria-hidden="true"></div>
+        <span class="battle-stage__tag" aria-hidden="true"><i></i>SPINE 实时对战</span>
+      </section>
+
       <!-- 玩家 1 -->
       <section class="fighter fighter--p1" id="fighter-p1" aria-label="玩家 1 后羿">
         <span class="fighter__watermark" aria-hidden="true">羿</span>
-        <div class="fighter__portrait" aria-hidden="true"></div>
         <div class="fighter__head">
           <div class="fighter__avatar" aria-hidden="true">羿</div>
           <div class="fighter__identity">
             <span class="fighter__tag">玩家 1</span>
             <h2 class="fighter__name">后羿</h2>
+            <span class="fighter__title" id="p1-hero-title">半神之弓</span>
             <button type="button" class="fighter__pick" id="p1-pick-hero" hidden aria-label="为玩家 1 更换英雄" title="更换英雄">
               <svg class="icon" aria-hidden="true"><use href="#icon-swap"></use></svg>
               <span class="fighter__pick-long">更换英雄</span><span class="fighter__pick-short">换</span>
@@ -99,6 +117,13 @@
         </div>
         <div class="hp__track" aria-hidden="true"><div class="hp__fill" id="p1-hp-fill"></div></div>
         <div class="fighter__status" id="p1-status"><span class="status-dot" aria-hidden="true"></span><span class="status-text">准备就绪</span></div>
+        <div class="fighter__power" aria-label="连击与技能进度">
+          <img class="fighter__skill-icon" id="p1-skill-icon" alt="" hidden>
+          <div class="fighter__power-text">
+            <span class="fighter__power-label">必杀 · <b id="p1-skill-name">灼日之矢</b></span>
+            <span class="fighter__streak" id="p1-streak"><i class="streak-dot" aria-hidden="true"></i><span id="p1-streak-text">连击 0 · 技能 0 / 4</span></span>
+          </div>
+        </div>
         <div class="fighter__stats">
           <div class="stat-chip"><span>命中</span><b id="p1-hits">0</b></div>
           <div class="stat-chip"><span>失误</span><b id="p1-misses">0</b></div>
@@ -114,8 +139,21 @@
         <div class="screen screen--idle" id="screen-idle">
           <div class="idle-emblem" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"></use></svg></div>
           <p class="eyebrow">双人同屏 · 单词抢答</p>
-          <h1 class="idle-title">3 秒抢答<br><span class="gradient-text">答对就出击</span></h1>
-          <p class="idle-desc">共 5 道题，每题限时 3 秒。双方以所选英雄出战，答对攻击对手并<strong>扣除其 20 HP</strong>；连续答对 2 题起释放英雄技能。</p>
+          <h1 class="idle-title">3 / 5 秒抢答<br><span class="gradient-text">答对就出击</span></h1>
+          <p class="idle-desc">共 5 道题：<strong>释义抢答</strong>每题 3 秒，<strong>拼写补全</strong>每题 5 秒。答对即攻击对手并<strong>扣除其 20 HP</strong>，连续答对 2 题起释放英雄技能。</p>
+          <div class="mode-picker">
+            <span class="mode-picker__title">对战模式</span>
+            <div class="mode-options" id="mode-picker" role="group" aria-label="选择对战模式">
+              <button type="button" class="mode-card is-active" data-mode="meaning" aria-pressed="true">
+                <span class="mode-card__title">释义抢答</span>
+                <span class="mode-card__desc">看单词选释义</span>
+              </button>
+              <button type="button" class="mode-card" data-mode="spell" aria-pressed="false">
+                <span class="mode-card__title">拼写补全</span>
+                <span class="mode-card__desc">看释义补字母</span>
+              </button>
+            </div>
+          </div>
           <button type="button" class="btn btn--primary btn--xl" id="start-btn">
             <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
             <span>开始对战</span>
@@ -148,7 +186,7 @@
             <span class="play-round">第 <b id="round-current">1</b> / 5 题</span>
             <div class="round-pips" id="round-pips" aria-hidden="true"></div>
           </div>
-          <div class="word-card">
+          <div class="word-card" id="word-card" data-mode="meaning">
             <div class="timer" id="timer" aria-hidden="true">
               <svg viewBox="0 0 48 48">
                 <circle class="timer__track" cx="24" cy="24" r="20"></circle>
@@ -156,12 +194,13 @@
               </svg>
               <span class="timer__num" id="timer-num">3.0</span>
             </div>
-            <span class="word-card__label">选出正确释义</span>
+            <span class="word-card__label" id="word-label">选出正确释义</span>
             <div class="word" id="word">apple</div>
             <div class="word-meta" id="word-meta" hidden>
               <span class="word-meta__phonetic" id="word-phonetic"></span>
               <span class="word-meta__pos" id="word-pos"></span>
             </div>
+            <div class="word-meaning" id="word-meaning" hidden></div>
           </div>
           <div class="options" id="options" aria-label="释义选项"></div>
           <div class="play-foot" id="play-foot" role="status" aria-live="polite"></div>
@@ -171,12 +210,12 @@
       <!-- 玩家 2 -->
       <section class="fighter fighter--p2" id="fighter-p2" aria-label="玩家 2 王昭君">
         <span class="fighter__watermark" aria-hidden="true">昭</span>
-        <div class="fighter__portrait" aria-hidden="true"></div>
         <div class="fighter__head">
           <div class="fighter__avatar" aria-hidden="true">昭</div>
           <div class="fighter__identity">
             <span class="fighter__tag">玩家 2</span>
             <h2 class="fighter__name">王昭君</h2>
+            <span class="fighter__title" id="p2-hero-title">冰雪之华</span>
             <button type="button" class="fighter__pick" id="p2-pick-hero" hidden aria-label="为玩家 2 更换英雄" title="更换英雄">
               <svg class="icon" aria-hidden="true"><use href="#icon-swap"></use></svg>
               <span class="fighter__pick-long">更换英雄</span><span class="fighter__pick-short">换</span>
@@ -186,6 +225,13 @@
         </div>
         <div class="hp__track" aria-hidden="true"><div class="hp__fill" id="p2-hp-fill"></div></div>
         <div class="fighter__status" id="p2-status"><span class="status-dot" aria-hidden="true"></span><span class="status-text">准备就绪</span></div>
+        <div class="fighter__power" aria-label="连击与技能进度">
+          <img class="fighter__skill-icon" id="p2-skill-icon" alt="" hidden>
+          <div class="fighter__power-text">
+            <span class="fighter__power-label">必杀 · <b id="p2-skill-name">凛冬已至</b></span>
+            <span class="fighter__streak" id="p2-streak"><i class="streak-dot" aria-hidden="true"></i><span id="p2-streak-text">连击 0 · 技能 0 / 4</span></span>
+          </div>
+        </div>
         <div class="fighter__stats">
           <div class="stat-chip"><span>命中</span><b id="p2-hits">0</b></div>
           <div class="stat-chip"><span>失误</span><b id="p2-misses">0</b></div>
@@ -360,14 +406,15 @@
       </header>
       <div class="modal__body">
         <ol class="rules-list">
-          <li><strong>5 题对决</strong><span>每局从词库随机抽取 5 道题，每题限时 3 秒。题目会展示单词的音标与词性；可在「导入单词」里按教材年级、学期、单元选择本局词库，也可以粘贴或上传自定义词库。</span></li>
-          <li><strong>选择英雄</strong><span>开始前点击玩家卡片上的「更换英雄」，为双方选择不同角色。英雄拥有专属配色、攻击方式和技能名称。</span></li>
-          <li><strong>双人抢答</strong><span>玩家 1 按 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>，玩家 2 按 <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>，分别对应从上到下的四个释义选项。</span></li>
-          <li><strong>答对即攻击</strong><span>先答对的一方用当前英雄攻击对手，对手扣除 20 HP，本题结束。连续答对 2 题起，下一次命中会释放英雄技能，演出更炫酷，伤害仍为 20 HP。</span></li>
+          <li><strong>5 题对决</strong><span>每局从词库随机抽取 5 道题：释义抢答每题限时 3 秒，拼写补全每题限时 5 秒。题目会展示单词的音标与词性；可在「导入单词」里按教材年级、学期、单元选择本局词库，也可以粘贴或上传自定义词库。</span></li>
+          <li><strong>两种模式</strong><span>开始前可在待机界面切换模式：<em>释义抢答</em>看完整单词，从 4 个中文释义里选出正确的一项；<em>拼写补全</em>给出中文释义与音标，单词中空缺 1 个字母，从 4 个字母里选出能补全单词的一项。两种模式都保证 4 个选项互不相同且只有 1 个正确。</span></li>
+          <li><strong>选择英雄</strong><span>开始前点击玩家卡片上的「更换英雄」，为双方选择不同角色。英雄拥有专属配色、攻击方式和技能名称；刘禅在顶部对战舞台使用专属多部件 Spine 角色骨架，其余英雄使用立绘战牌 Spine 骨架。</span></li>
+          <li><strong>双人抢答</strong><span>玩家 1 按 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>，玩家 2 按 <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>，分别对应从上到下的四个选项（释义模式为释义，拼写模式为缺失字母）。</span></li>
+          <li><strong>答对即攻击</strong><span>先答对的一方用当前英雄攻击对手，对手扣除 20 HP，本题结束。顶部对战舞台会用 Spine 骨骼动画实时演出角色出击与受击；连续答对 2 题即释放当前英雄的必杀技（之后每再连对 2 题再次触发），演出更炫酷，伤害仍为 20 HP。</span></li>
           <li><strong>答错锁定</strong><span>答错的一方本题不能再作答，但对手仍可继续抢答。答错、超时或双方都答错都会中断连对。</span></li>
           <li><strong>胜负判定</strong><span>5 题结束后 HP 高者获胜；HP 相同则抢答总用时更短者获胜；双方都未命中则平局。</span></li>
         </ol>
-        <p class="rules-tip">触屏设备可以直接点击每个选项左右两侧的彩色按键区。词库不足 4 个单词时，选项会自动减少为 2–3 个；至少需要 2 个不同释义才能开始。角色与技能名称仅用于同人玩法展示。</p>
+        <p class="rules-tip">触屏设备可以直接点击每个选项左右两侧的彩色按键区。词库不足 4 个单词时，选项会自动减少为 2–3 个；至少需要 2 个不同释义才能开始。拼写补全模式每题只空缺 1 个字母，从 4 个字母中选出正确的一项。角色与技能名称仅用于同人玩法展示。</p>
       </div>
       <footer class="modal__foot">
         <span class="modal__spacer"></span>
@@ -388,6 +435,7 @@
   <script src="assets/heroes/manifest.js"></script>
   <script src="assets/audio/global-audio.js"></script>
   <script src="hero-assets.js"></script>
+  <script src="spine-stage.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

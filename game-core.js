@@ -13,6 +13,8 @@
 
   const ROUNDS = 5;
   const ROUND_TIME_MS = 3000;
+  const SPELL_ROUND_TIME_MS = 5000;
+  const MODE_TIME_MS = Object.freeze({ meaning: ROUND_TIME_MS, spell: SPELL_ROUND_TIME_MS });
   const MAX_HP = 100;
   const DAMAGE_PER_HIT = 20;
   const MAX_ENTRIES = 2000;
@@ -419,16 +421,186 @@
     return selected;
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 拼写补全题目：给出释义与音标，隐藏单词中一段连续字母，四选一补全    */
+  /* ------------------------------------------------------------------ */
+
+  const ALPHABET = 'abcdefghijklmnopqrstuvwxyz';
+  const LETTER_RE = /[a-z]/i;
+  // 常见易混字母：优先用形近/音近字母做干扰项
+  const CONFUSIONS = {
+    a: 'eio', e: 'ai', i: 'ey', o: 'au', u: 'o', y: 'ie',
+    b: 'pd', d: 'bt', p: 'bd', q: 'g', g: 'qjc', c: 'ks', k: 'c',
+    s: 'cz', z: 's', m: 'n', n: 'm', l: 'r', r: 'l', t: 'd', f: 'v',
+    v: 'f', w: 'v', h: 'n', j: 'g'
+  };
+
+  function randomUnit(rng) {
+    const value = Number(rng());
+    if (!isFinite(value) || value <= 0) return 0;
+    if (value >= 1) return 0.999999999;
+    return value;
+  }
+
+  function letterRuns(word) {
+    const runs = [];
+    let start = -1;
+    for (let i = 0; i < word.length; i += 1) {
+      if (LETTER_RE.test(word[i])) {
+        if (start < 0) start = i;
+      } else if (start >= 0) {
+        runs.push({ start: start, length: i - start });
+        start = -1;
+      }
+    }
+    if (start >= 0) runs.push({ start: start, length: word.length - start });
+    return runs;
+  }
+
+  // 按正确片段的字母大小写形态（全大写 / 首字母大写 / 小写）套用干扰项
+  function applyLetterCase(template, letters) {
+    let out = '';
+    for (let i = 0; i < letters.length; i += 1) {
+      const sample = template[i] || template[template.length - 1] || '';
+      const upper = sample && sample === sample.toUpperCase() && sample !== sample.toLowerCase();
+      out += upper ? letters[i].toUpperCase() : letters[i].toLowerCase();
+    }
+    return out;
+  }
+
+  function shiftLetter(ch, delta) {
+    const index = ALPHABET.indexOf(String(ch).toLowerCase());
+    if (index < 0) return ch;
+    return ALPHABET[(index + delta + ALPHABET.length) % ALPHABET.length];
+  }
+
+  /**
+   * 在单词里随机挑 1 个字母作为空缺；短语只在同一个单词内部挖空，不跨空格。
+   * 只空 1 个字母，配合四选一降低拼写负担。
+   */
+  function pickBlank(word, rng) {
+    const runs = letterRuns(word);
+    if (runs.length === 0) {
+      // 极端词条（不含英文字母）：退化为隐藏 1 个字符
+      const start = Math.min(word.length - 1, Math.floor(randomUnit(rng) * word.length));
+      return { start: Math.max(0, start), length: 1 };
+    }
+    const totalLetters = runs.reduce(function (sum, run) { return sum + run.length; }, 0);
+    let pick = Math.floor(randomUnit(rng) * totalLetters);
+    for (let i = 0; i < runs.length; i += 1) {
+      const run = runs[i];
+      if (pick < run.length) return { start: run.start + pick, length: 1 };
+      pick -= run.length;
+    }
+    return { start: runs[0].start, length: 1 };
+  }
+
+  function buildSpellingDistractors(word, blankStart, blankLength, rng) {
+    const correct = word.slice(blankStart, blankStart + blankLength);
+    const needs = MAX_OPTIONS - 1;
+    const seen = new Set([correct.toLowerCase()]);
+    const distractors = [];
+
+    function consider(raw) {
+      if (distractors.length >= needs) return;
+      if (typeof raw !== 'string' || raw.length !== blankLength) return;
+      const normalized = raw.toLowerCase();
+      if (!/^[a-z]+$/.test(normalized) || seen.has(normalized)) return;
+      seen.add(normalized);
+      distractors.push(applyLetterCase(correct, normalized));
+    }
+
+    const chars = correct.toLowerCase().split('');
+    const candidates = [];
+    if (/^[a-z]+$/.test(correct.toLowerCase())) {
+      for (let i = 0; i < chars.length; i += 1) {
+        const ch = chars[i];
+        const confusions = CONFUSIONS[ch] || '';
+        for (let j = 0; j < confusions.length; j += 1) {
+          const copy = chars.slice();
+          copy[i] = confusions[j];
+          candidates.push(copy.join(''));
+        }
+        [-1, 1, -2, 2].forEach(function (delta) {
+          const copy = chars.slice();
+          copy[i] = shiftLetter(ch, delta);
+          candidates.push(copy.join(''));
+        });
+      }
+      if (chars.length > 1) {
+        candidates.push(chars.slice().reverse().join(''));
+        for (let i = 0; i < chars.length - 1; i += 1) {
+          if (chars[i] === chars[i + 1]) continue;
+          const copy = chars.slice();
+          const tmp = copy[i];
+          copy[i] = copy[i + 1];
+          copy[i + 1] = tmp;
+          candidates.push(copy.join(''));
+        }
+      }
+      shuffle(candidates, rng).forEach(consider);
+    }
+
+    // 干扰项不足时用随机字母补齐，保证始终有 3 个互不相同且不同于正确答案的选项
+    let guard = 0;
+    while (distractors.length < needs && guard < 200) {
+      guard += 1;
+      let raw = '';
+      for (let i = 0; i < blankLength; i += 1) {
+        raw += ALPHABET[Math.floor(randomUnit(rng) * ALPHABET.length)];
+      }
+      consider(raw);
+    }
+    // 确定性兜底（正常流程不会走到这里）
+    if (distractors.length < needs) {
+      const letters = ALPHABET.split('');
+      if (blankLength === 1) {
+        for (let i = 0; i < letters.length && distractors.length < needs; i += 1) consider(letters[i]);
+      } else {
+        for (let i = 0; i < letters.length && distractors.length < needs; i += 1) {
+          for (let j = 0; j < letters.length && distractors.length < needs; j += 1) {
+            consider(letters[i] + letters[j]);
+          }
+        }
+      }
+    }
+    return distractors;
+  }
+
+  function buildSpellQuestion(entry, rng) {
+    const blank = pickBlank(entry.word, rng);
+    const correct = entry.word.slice(blank.start, blank.start + blank.length);
+    const distractors = buildSpellingDistractors(entry.word, blank.start, blank.length, rng);
+    const optionObjects = shuffle(
+      [{ text: correct, correct: true }].concat(distractors.map(function (text) {
+        return { text: text, correct: false };
+      })),
+      rng
+    );
+    return {
+      mode: 'spell',
+      word: entry.word,
+      meaning: entry.meaning,
+      phonetic: entry.phonetic,
+      pos: entry.pos,
+      blank: { start: blank.start, length: blank.length },
+      options: optionObjects.map(function (option) { return option.text; }),
+      answerIndex: optionObjects.findIndex(function (option) { return option.correct; })
+    };
+  }
+
   /**
    * 根据词库生成题目。
    * @param {Array<{word:string, meaning:string}>} entries
    * @param {number} [count=5]
    * @param {() => number} [rng=Math.random]
-   * @returns {Array<{word:string, meaning:string, options:string[], answerIndex:number}>}
+   * @param {{mode?: 'meaning'|'spell'}} [options] 默认 'meaning'（看单词选释义）；'spell' 为看释义/音标补全缺失字母
+   * @returns {Array<object>}
    */
-  function buildQuestions(entries, count, rng) {
+  function buildQuestions(entries, count, rng, options) {
     const total = count == null ? ROUNDS : Math.max(1, Math.floor(Number(count) || 0));
     const random = typeof rng === 'function' ? rng : Math.random;
+    const mode = options && options.mode === 'spell' ? 'spell' : 'meaning';
     const cleaned = [];
     const seenWords = new Set();
 
@@ -452,6 +624,11 @@
     if (meaningfulKeys.size < 2) return [];
 
     const words = sampleQuestionWords(cleaned, total, random);
+    if (mode === 'spell') {
+      return words.map(function (entry) {
+        return buildSpellQuestion(entry, random);
+      });
+    }
     return words.map(function (entry) {
       const correctKey = normalizeMeaningKey(entry.meaning);
       const usedKeys = new Set([correctKey]);
@@ -472,6 +649,7 @@
       );
 
       return {
+        mode: 'meaning',
         word: entry.word,
         meaning: entry.meaning,
         phonetic: entry.phonetic,
@@ -503,6 +681,11 @@
   return {
     ROUNDS: ROUNDS,
     ROUND_TIME_MS: ROUND_TIME_MS,
+    SPELL_ROUND_TIME_MS: SPELL_ROUND_TIME_MS,
+    MODE_TIME_MS: MODE_TIME_MS,
+    roundTimeMs: function (mode) {
+      return mode === 'spell' ? SPELL_ROUND_TIME_MS : ROUND_TIME_MS;
+    },
     MAX_HP: MAX_HP,
     DAMAGE_PER_HIT: DAMAGE_PER_HIT,
     MAX_ENTRIES: MAX_ENTRIES,
@@ -511,6 +694,7 @@
     MAX_OPTIONS: MAX_OPTIONS,
     MAX_PHONETIC_LENGTH: MAX_PHONETIC_LENGTH,
     MAX_POS_LENGTH: MAX_POS_LENGTH,
+    QUESTION_MODES: Object.freeze(['meaning', 'spell']),
     DEFAULT_BANK: DEFAULT_BANK,
     shuffle: shuffle,
     dedupeEntries: dedupeEntries,

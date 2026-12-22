@@ -1,0 +1,47 @@
+lu-ban.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 703, 292
+  size: 106, 93
+  orig: 106, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 581, 292
+  size: 120, 134
+  orig: 120, 134
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 333, 2
+  size: 484, 255
+  orig: 484, 255
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 323, 292
+  size: 256, 158
+  orig: 256, 158
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 292
+  size: 319, 218
+  orig: 319, 218
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 329, 288
+  orig: 329, 288
+  offset: 0, 0
+  index: -1

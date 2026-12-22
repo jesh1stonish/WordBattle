@@ -1,0 +1,47 @@
+hou-yi.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 536, 624
+  size: 90, 122
+  orig: 90, 122
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 628, 624
+  size: 104, 107
+  orig: 104, 107
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 385, 620
+  orig: 385, 620
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 336, 624
+  size: 198, 207
+  orig: 198, 207
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 624
+  size: 332, 254
+  orig: 332, 254
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 389, 2
+  size: 389, 347
+  orig: 389, 347
+  offset: 0, 0
+  index: -1

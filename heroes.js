@@ -3,7 +3,10 @@
  * 角色与技能名称仅用于玩法展示，非官方授权或出品。
  *
  * 数据格式：
- * [id, name, title, role, glyph, fx, accent, bright, basicName, skillName]
+ * [id, name, title, role, glyph, fx, accent, bright, basicName, skillName, skillNames?]
+ *
+ * skillNames 可选：连对 2 / 3 / 4 题分别释放的三档技能名 [2连技能, 3连技能, 4连技能]，
+ * 省略时三档都使用 skillName（已配置：后羿 / 鲁班七号 / 刘禅）。
  *
  * fx 可选值：
  * arrow / ice / blade / arcane / fire / thunder / shadow / light / shield / wind / beast / gun
@@ -22,8 +25,8 @@
 
   var RAW = [
     // 射手
-    ['hou-yi', '后羿', '半神之弓', '射手', '羿', 'arrow', '#ff9b3d', '#ffe4ad', '多重箭矢', '灼日之矢'],
-    ['lu-ban', '鲁班七号', '机关造物', '射手', '鲁', 'arrow', '#ffb347', '#fff0c2', '河豚手雷', '空中支援'],
+    ['hou-yi', '后羿', '半神之弓', '射手', '羿', 'arrow', '#ff9b3d', '#ffe4ad', '多重箭矢', '灼日之矢', ['多重箭矢', '落日余晖', '灼日之矢']],
+    ['lu-ban', '鲁班七号', '机关造物', '射手', '鲁', 'arrow', '#ffb347', '#fff0c2', '河豚手雷', '空中支援', ['河豚手雷', '无敌鲨嘴炮', '空中支援']],
     ['sun-shangxiang', '孙尚香', '千金重弩', '射手', '香', 'arrow', '#ff7a9c', '#ffd4e0', '翻滚突袭', '究极弩炮'],
     ['ma-ke', '马可波罗', '远游之枪', '射手', '波', 'gun', '#ff9f5a', '#ffe0c2', '华丽左轮', '狂热弹幕'],
     ['di-renjie', '狄仁杰', '断案大师', '射手', '狄', 'arrow', '#ffc857', '#fff2c8', '六令追凶', '王朝密令'],
@@ -128,7 +131,7 @@
     ['bai-qi', '白起', '最终兵器', '坦克', '起', 'shield', '#8c6bff', '#d9ccff', '血之回响', '傲慢嘲讽'],
     ['zhang-fei', '张飞', '禁血狂兽', '坦克', '飞', 'shield', '#ff7a5a', '#ffd6c2', '画意', '狂兽血性'],
     ['niu-mo', '牛魔', '精英酋长', '坦克', '牛', 'shield', '#ffb347', '#fff0c2', '咆哮', '山崩地裂'],
-    ['liu-shan', '刘禅', '暴走机关', '坦克', '禅', 'shield', '#ffb347', '#fff0c2', '机关魔爪', '暴走熊猫'],
+    ['liu-shan', '刘禅', '暴走机关', '坦克', '禅', 'shield', '#ffb347', '#fff0c2', '机关魔爪', '暴走熊猫', ['小霸王护盾', '机关魔爪', '暴走熊猫']],
     ['zhuang-zhou', '庄周', '逍遥梦幻', '坦克', '周', 'light', '#7fd7ff', '#d6f4ff', '化蝶', '天人合一'],
     ['dong-huang', '东皇太一', '噬灭日蚀', '坦克', '皇', 'shadow', '#b35cff', '#e8d0ff', '日蚀祭典', '堕神契约'],
     ['zhong-kui', '钟馗', '虚灵城判', '坦克', '馗', 'shadow', '#8c6bff', '#d9ccff', '湮灭之锁', '轮回吞噬'],
@@ -167,7 +170,8 @@
       accent: item[6],
       bright: item[7],
       basicName: item[8],
-      skillName: item[9]
+      skillName: item[9],
+      skillNames: Array.isArray(item[10]) && item[10].length ? item[10].slice(0, 3) : [item[9], item[9], item[9]]
     };
   });
 });

@@ -1,0 +1,47 @@
+liu-shan.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 503, 517
+  size: 200, 180
+  orig: 200, 180
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 705, 517
+  size: 165, 154
+  orig: 165, 154
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 722, 513
+  orig: 722, 513
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 517
+  size: 316, 258
+  orig: 316, 258
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 320, 517
+  size: 181, 248
+  orig: 181, 248
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 726, 2
+  size: 286, 352
+  orig: 286, 352
+  offset: 0, 0
+  index: -1

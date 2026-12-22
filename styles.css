@@ -3987,18 +3987,19 @@ body.is-cinematic {
 }
 
 /* ---------- 必杀镜头：向攻击方推近 + 命中瞬间重震 ---------- */
-.arena.is-cinematic {
-  z-index: 6;
+/* 只推近顶部对战舞台，避免缩放整个 .arena 把两侧玩家卡片挤出首屏 */
+.arena.is-cinematic .battle-stage {
+  z-index: 5;
   animation: cinematicCamera 1.2s cubic-bezier(0.2, 0.74, 0.24, 1) both;
   will-change: transform;
 }
 
-.arena.is-cam-p1 {
+.arena.is-cam-p1 .battle-stage {
   --cam-dir: 1;
   transform-origin: 16% 54%;
 }
 
-.arena.is-cam-p2 {
+.arena.is-cam-p2 .battle-stage {
   --cam-dir: -1;
   transform-origin: 84% 54%;
 }
@@ -4439,12 +4440,13 @@ body.is-cinematic {
 }
 
 .fighter--p1.is-skill-hit {
-  --knock-x: -34px;
+  --knock-x: -14px;
   --knock-r: 3.4deg;
 }
 
+/* 桌面端首屏固定无滚动，受击卡片贴近视口边缘，水平位移收小避免被裁切（冲击感由旋转 / 缩放 / 白闪承担） */
 .fighter--p2.is-skill-hit {
-  --knock-x: 34px;
+  --knock-x: 14px;
   --knock-r: -3.4deg;
 }
 
@@ -4839,5 +4841,1559 @@ body.is-cinematic {
   .ko-splash__sub {
     letter-spacing: 0.14em;
     padding: 3px 10px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   对战模式选择与拼写补全模式
+   -------------------------------------------------------------------------- */
+
+.mode-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mode-picker__title {
+  color: var(--faint);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.mode-options {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: rgba(7, 11, 24, 0.42);
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 128px;
+  padding: 8px 14px 9px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.mode-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mode-card:active {
+  transform: scale(0.97);
+}
+
+.mode-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.mode-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--soft);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.mode-card__title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mode-card__desc {
+  padding-left: 13px;
+  color: var(--faint);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.mode-card.is-active {
+  border-color: rgba(255, 179, 107, 0.48);
+  background: linear-gradient(135deg, rgba(255, 179, 107, 0.22), rgba(255, 122, 94, 0.08));
+  box-shadow: 0 10px 24px rgba(255, 122, 94, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.mode-card.is-active .mode-card__title {
+  color: #fff;
+}
+
+.mode-card.is-active .mode-card__title::before {
+  background: var(--p1-bright);
+  box-shadow: 0 0 10px rgba(var(--p1-rgb), 0.85);
+}
+
+.mode-card.is-active .mode-card__desc {
+  color: #ffd0a6;
+}
+
+/* 拼写补全：单词空缺槽与释义提示 */
+.word-card[data-mode="spell"] {
+  gap: 6px;
+  padding-top: 20px;
+  padding-bottom: 18px;
+}
+
+.word-card[data-mode="spell"] .word-card__label {
+  color: #ffc793;
+}
+
+.word.is-spell {
+  display: inline-block;
+  line-height: 1.16;
+  letter-spacing: 0.015em;
+  white-space: pre-wrap;
+}
+
+.word-blank {
+  display: inline-block;
+  width: 0.68em;
+  height: 0.86em;
+  margin: 0 0.045em;
+  border-bottom: 0.1em solid #ffbe7a;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, rgba(255, 190, 122, 0.04), rgba(255, 190, 122, 0.22));
+  box-shadow: 0 0.14em 0.32em rgba(255, 160, 90, 0.25);
+  vertical-align: -0.08em;
+}
+
+.word-blank.is-filled {
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #ffd08a;
+  text-shadow: 0 0 20px rgba(255, 178, 104, 0.65);
+  animation: blankFill 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes blankFill {
+  from { opacity: 0; transform: translateY(0.12em) scale(0.72); }
+  to { opacity: 1; transform: none; }
+}
+
+.word-meaning {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 100%;
+  margin-top: 1px;
+  color: #fff;
+  font-size: clamp(1rem, 1.6vw, 1.24rem);
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.word-meaning[hidden] {
+  display: none;
+}
+
+.word-meaning::before {
+  content: "释义";
+  flex: 0 0 auto;
+  padding: 1px 8px;
+  border: 1px solid rgba(120, 165, 255, 0.34);
+  border-radius: 999px;
+  background: rgba(120, 165, 255, 0.14);
+  color: #b9d0ff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.word-meaning.is-enter {
+  animation: wordIn 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* 拼写补全：字母选项 */
+.options.is-spell {
+  gap: 10px;
+}
+
+.options.is-spell .option {
+  min-height: 64px;
+}
+
+.option-text--spell {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: #f4f7ff;
+}
+
+.option.is-correct .option-text--spell {
+  text-shadow: 0 0 18px rgba(var(--success-rgb), 0.55);
+}
+
+@media (max-width: 700px) {
+  .mode-card {
+    min-width: 0;
+    flex: 1;
+    padding: 7px 10px 8px;
+  }
+
+  .mode-card__title {
+    font-size: 0.8rem;
+  }
+
+  .mode-card__desc {
+    font-size: 0.6rem;
+  }
+
+  .word-card[data-mode="spell"] {
+    gap: 5px;
+    padding: 18px 46px 16px;
+  }
+
+  .word-card[data-mode="spell"] .word {
+    font-size: 2.1rem;
+  }
+
+  .word-card[data-mode="spell"] .word.is-long {
+    font-size: 1.65rem;
+  }
+
+  .word-card[data-mode="spell"] .word.is-xlong {
+    font-size: 1.2rem;
+  }
+
+  .word-meaning {
+    font-size: 0.98rem;
+  }
+
+  .options.is-spell {
+    gap: 8px;
+  }
+
+  .options.is-spell .option {
+    min-height: 58px;
+  }
+
+  .option-text--spell {
+    font-size: 1.28rem;
+  }
+}
+
+/* ==========================================================================
+   Spine 对战舞台 · 新页面布局
+   顶部通栏角色对战画面 + 下方「玩家 1 / 中央答题舞台 / 玩家 2」
+   ========================================================================== */
+
+.arena {
+  grid-template-areas:
+    "battle battle battle"
+    "p1 stage p2";
+  grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.75fr) minmax(190px, 0.8fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.battle-stage {
+  --battle-p1: var(--p1);
+  --battle-p2: var(--p2);
+  position: relative;
+  display: block;
+  grid-area: battle;
+  align-self: start;
+  height: clamp(176px, 22vh, 224px);
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 26px;
+  background: linear-gradient(180deg, #121b38 0%, #0b1228 52%, #060a16 100%);
+  background:
+    radial-gradient(48% 92% at 23.5% 100%, color-mix(in srgb, var(--battle-p1) 32%, transparent), transparent 72%),
+    radial-gradient(48% 92% at 76.5% 100%, color-mix(in srgb, var(--battle-p2) 32%, transparent), transparent 72%),
+    linear-gradient(180deg, #131d3d 0%, #0b1228 52%, #060a16 100%);
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* 舞台布景：地平线光带 + 透视网格地面 */
+.battle-stage__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 26%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.026) 0 1px, transparent 1px 46px);
+}
+
+.battle-stage__bg::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 15%;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2) 18%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0.2) 82%, transparent);
+  box-shadow: 0 0 28px rgba(124, 165, 255, 0.4);
+}
+
+.battle-stage__bg::after {
+  content: "";
+  position: absolute;
+  right: -10%;
+  bottom: -42%;
+  left: -10%;
+  height: 64%;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 58px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 32px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+  opacity: 0.5;
+  transform: perspective(300px) rotateX(62deg);
+  transform-origin: 50% 0%;
+  pointer-events: none;
+}
+
+.battle-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 运行时未就绪 / 失败时的立绘降级层（Spine 就绪后淡出隐藏） */
+.battle-fallback {
+  --fb-dir: 1;
+  position: absolute;
+  bottom: 4%;
+  left: 0;
+  z-index: 1;
+  height: 84%;
+  aspect-ratio: 3 / 4;
+  background: center bottom / contain no-repeat;
+  opacity: 0.94;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
+  transition: opacity 0.28s ease, visibility 0.28s;
+  will-change: transform;
+}
+
+.battle-fallback::after {
+  content: "";
+  position: absolute;
+  bottom: -1%;
+  left: 50%;
+  width: 94%;
+  height: 13%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.22), transparent 76%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-bright, #ffb36b) 52%, transparent), transparent 76%);
+  pointer-events: none;
+}
+
+.battle-fallback--p1 {
+  left: 23.5%;
+  translate: -50% 0;
+}
+
+.battle-fallback--p2 {
+  --fb-dir: -1;
+  left: 76.5%;
+  translate: -50% 0;
+  scale: -1 1;
+}
+
+.battle-stage.is-spine-ready .battle-fallback {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.battle-fallback.is-fallback-attack {
+  animation: fbLunge 0.7s cubic-bezier(0.2, 0.8, 0.24, 1) both;
+}
+
+.battle-fallback.is-fallback-skill {
+  animation: fbSkill 1.1s cubic-bezier(0.2, 0.8, 0.24, 1) both;
+}
+
+.battle-fallback.is-fallback-hit {
+  animation: fbHit 0.56s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.battle-fallback.is-fallback-ko {
+  animation: fbKo 1.2s cubic-bezier(0.3, 0.1, 0.4, 1) both;
+}
+
+.battle-fallback.is-fallback-win {
+  animation: fbWin 1.1s cubic-bezier(0.2, 0.8, 0.24, 1) both;
+}
+
+@keyframes fbLunge {
+  0%, 100% { transform: translateX(0) scale(1); }
+  34% { transform: translateX(calc(var(--fb-dir) * 12%)) scale(1.03); }
+  56% { transform: translateX(calc(var(--fb-dir) * 24%)) scale(1.08); }
+  74% { transform: translateX(calc(var(--fb-dir) * 8%)) scale(1.03); }
+}
+
+@keyframes fbSkill {
+  0%, 100% { transform: translateX(0) scale(1); }
+  18% { transform: translateX(calc(var(--fb-dir) * -6%)) scale(0.96); }
+  42% { transform: translateX(calc(var(--fb-dir) * 20%)) scale(1.08); }
+  54% { transform: translateX(calc(var(--fb-dir) * 26%)) scale(1.14); }
+  78% { transform: translateX(calc(var(--fb-dir) * 8%)) scale(1.04); }
+}
+
+@keyframes fbHit {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  16% { transform: translateX(calc(var(--fb-dir) * 8px)) rotate(2deg); }
+  34% { transform: translateX(calc(var(--fb-dir) * -5px)) rotate(-1.5deg); }
+  52% { transform: translateX(calc(var(--fb-dir) * 5px)) rotate(1deg); }
+  72% { transform: translateX(calc(var(--fb-dir) * -2px)) rotate(0deg); }
+}
+
+@keyframes fbKo {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  22% { transform: translateY(-4%) rotate(0deg); opacity: 0.9; }
+  55% { transform: translateY(22%) rotate(calc(var(--fb-dir) * 14deg)); opacity: 0.45; }
+  100% { transform: translateY(46%) rotate(calc(var(--fb-dir) * 26deg)); opacity: 0; }
+}
+
+@keyframes fbWin {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-9%) scale(1.05); }
+  55% { transform: translateY(0) scale(1.02); }
+  72% { transform: translateY(-4%) scale(1.03); }
+}
+
+/* 舞台 HUD：左右选手名牌 + 居中回合 / VS */
+.battle-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 12px 16px;
+  pointer-events: none;
+}
+
+.battle-hud__name {
+  justify-self: start;
+  max-width: 100%;
+  padding: 4px 14px 4px 12px;
+  overflow: hidden;
+  border-left: 3px solid var(--battle-p1);
+  border-radius: 3px 10px 10px 3px;
+  background: linear-gradient(90deg, rgba(5, 9, 20, 0.82), rgba(5, 9, 20, 0.34) 68%, transparent);
+  color: #fff;
+  font-size: clamp(0.8rem, 1.05vw, 0.98rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--battle-p1) 70%, transparent);
+  white-space: nowrap;
+}
+
+.battle-hud__name--p2 {
+  justify-self: end;
+  padding: 4px 12px 4px 14px;
+  border-right: 3px solid var(--battle-p2);
+  border-left: 0;
+  border-radius: 10px 3px 3px 10px;
+  background: linear-gradient(270deg, rgba(5, 9, 20, 0.82), rgba(5, 9, 20, 0.34) 68%, transparent);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--battle-p2) 70%, transparent);
+}
+
+.battle-hud__mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.battle-hud__round {
+  padding: 3px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(4, 7, 16, 0.72);
+  color: #ffe0b5;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.battle-hud__vs {
+  color: #fff;
+  font-size: clamp(0.92rem, 1.3vw, 1.16rem);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-shadow:
+    2px 0 0 rgba(255, 107, 91, 0.75),
+    -2px 0 0 rgba(69, 198, 255, 0.75),
+    0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* 舞台内对战特效层（伤害数字、斩击、cut-in、连击、KO 等统一挂载点） */
+.battle-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.battle-stage__tag {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(5, 8, 18, 0.62);
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.battle-stage__tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.battle-stage.is-spine-loading .battle-stage__tag i {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  animation: dotPulse 0.8s ease-in-out infinite alternate;
+}
+
+.battle-stage.is-spine-failed .battle-stage__tag i {
+  background: #ff8194;
+  box-shadow: 0 0 8px #ff8194;
+}
+
+/* ---------- 玩家卡片：英雄称号与技能进度 ---------- */
+.fighter__title {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--soft);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fighter__power {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(var(--rgb), 0.24);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(var(--rgb), 0.15), rgba(7, 11, 24, 0.5) 64%);
+}
+
+.fighter--p2 .fighter__power {
+  flex-direction: row-reverse;
+  background: linear-gradient(225deg, rgba(var(--rgb), 0.15), rgba(7, 11, 24, 0.5) 64%);
+}
+
+.fighter__skill-icon {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(var(--rgb), 0.55);
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 0 14px rgba(var(--rgb), 0.32);
+}
+
+.fighter__skill-icon[hidden] {
+  display: none;
+}
+
+.fighter__power-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.fighter--p2 .fighter__power-text {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.fighter__power-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fighter__power-label b {
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.fighter__streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--soft);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.streak-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(var(--rgb), 0.5);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.fighter__streak.is-hot {
+  color: #fff;
+}
+
+.fighter__streak.is-hot .streak-dot {
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(var(--rgb), 0.2), 0 0 12px var(--accent);
+}
+
+.fighter__streak.is-combo {
+  color: var(--accent-bright);
+}
+
+.fighter__streak.is-combo .streak-dot {
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  animation: dotPulse 0.8s ease-in-out infinite alternate;
+}
+
+/* ---------- 舞台内特效定位适配（迁入 #battle-fx 后按角色锚点定位） ---------- */
+.battle-fx .damage-float {
+  top: 8%;
+  right: auto;
+  left: 23.5%;
+  z-index: 16;
+  align-items: center;
+  text-align: center;
+  translate: -50% 0;
+}
+
+.battle-fx .damage-float--p2 {
+  left: 76.5%;
+}
+
+.battle-fx .damage-float__value {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+}
+
+.battle-fx .damage-float.is-skill .damage-float__value {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+}
+
+.battle-fx .damage-float__tag {
+  font-size: 0.52rem;
+}
+
+.battle-fx .attack-beam {
+  top: 46%;
+  left: 0;
+  display: block;
+  width: 100%;
+}
+
+.battle-fx .impact-burst {
+  top: 46%;
+  left: 23.5%;
+  transform: scale(0.76);
+}
+
+.battle-fx .impact-burst--p2 {
+  left: 76.5%;
+}
+
+.battle-fx .impact-burst.is-skill {
+  transform: scale(1.02);
+}
+
+.battle-fx .skill-fx__core,
+.battle-fx .skill-fx__p {
+  top: 52%;
+}
+
+.battle-fx .skill-callout {
+  top: 38%;
+  padding: 7px 18px 6px;
+  border-radius: 13px;
+}
+
+.battle-fx .skill-callout.has-icon {
+  padding: 8px 20px 7px;
+}
+
+.battle-fx .skill-callout__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+
+.battle-fx .skill-callout__name {
+  font-size: clamp(1.02rem, 1.9vw, 1.42rem);
+}
+
+.battle-fx .skill-callout__hero {
+  font-size: 0.64rem;
+}
+
+/* 必杀 cut-in：整体压缩到对战舞台高度内 */
+.battle-fx .skill-cutin__band {
+  gap: clamp(8px, 1.4vw, 18px);
+  height: 74%;
+  /* 百分比 margin 会按包含块宽度计算，这里改用 translate 相对自身高度居中 */
+  margin-top: 0;
+  translate: 0 -50%;
+  padding: 0 clamp(12px, 2.4vw, 30px);
+}
+
+.battle-fx .skill-cutin__art {
+  width: clamp(56px, 6.4vw, 92px);
+  height: 84%;
+  border-width: 1px;
+  border-radius: 10px;
+}
+
+.battle-fx .skill-cutin__kicker {
+  gap: 6px;
+  font-size: clamp(0.46rem, 0.64vw, 0.58rem);
+  letter-spacing: 0.2em;
+}
+
+.battle-fx .skill-cutin__kicker i {
+  width: 16px;
+}
+
+.battle-fx .skill-cutin__skill {
+  font-size: clamp(1.1rem, 2.5vw, 2rem);
+}
+
+.battle-fx .skill-cutin__hero {
+  font-size: clamp(0.52rem, 0.72vw, 0.66rem);
+}
+
+.battle-fx .hit-slash__blade {
+  top: 44%;
+}
+
+.battle-fx .combo-banner {
+  top: 8%;
+  left: 2%;
+  gap: 8px;
+  padding: 4px 16px 6px 12px;
+}
+
+.battle-fx .combo-banner--p2 {
+  right: 2%;
+  left: auto;
+  padding: 4px 12px 6px 16px;
+}
+
+.battle-fx .combo-banner__num {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+}
+
+.battle-fx .combo-banner__meta b {
+  font-size: clamp(0.66rem, 0.9vw, 0.82rem);
+}
+
+.battle-fx .combo-banner__meta small {
+  font-size: 0.5rem;
+}
+
+.battle-fx .ko-splash__text {
+  font-size: clamp(2.5rem, 5.8vw, 4.4rem);
+}
+
+.battle-fx .ko-splash__sub {
+  top: 72%;
+  padding: 3px 11px;
+  font-size: clamp(0.56rem, 0.76vw, 0.68rem);
+}
+
+.battle-fx .first-blood-callout {
+  top: 34%;
+  padding: 6px 15px;
+  font-size: 0.92rem;
+}
+
+/* 桌面高度紧凑时压缩对战舞台，尽量保持答题区在首屏内 */
+@media (min-width: 1001px) and (max-height: 770px) {
+  .battle-stage {
+    height: clamp(148px, 20vh, 176px);
+    border-radius: 22px;
+  }
+
+  .fighter__power {
+    padding: 6px 8px;
+  }
+}
+
+/* 平板及以下：对战舞台通栏 → 两张玩家卡并排 → 中央答题舞台 */
+@media (max-width: 1000px) {
+  .arena {
+    grid-template-areas:
+      "battle battle"
+      "p1 p2"
+      "stage stage";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .battle-stage {
+    height: clamp(164px, 21vh, 204px);
+  }
+}
+
+/* 移动端：压缩舞台与卡片信息密度，保证无横向溢出与触控尺寸 */
+@media (max-width: 700px) {
+  .arena {
+    gap: 8px;
+  }
+
+  .battle-stage {
+    height: clamp(128px, 18vh, 154px);
+    border-radius: 20px;
+  }
+
+  .battle-hud {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .battle-hud__name {
+    padding: 3px 9px 3px 8px;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+
+  .battle-hud__name--p2 {
+    padding: 3px 8px 3px 9px;
+  }
+
+  .battle-hud__round {
+    padding: 2px 8px;
+    font-size: 0.56rem;
+  }
+
+  .battle-hud__vs {
+    font-size: 0.82rem;
+  }
+
+  .battle-stage__tag {
+    display: none;
+  }
+
+  .fighter__name {
+    overflow: hidden;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fighter__title {
+    margin-top: 2px;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+
+  .fighter__power {
+    gap: 5px;
+    padding: 5px 6px;
+    border-radius: 11px;
+  }
+
+  .fighter__skill-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .fighter__power-label {
+    font-size: 0.56rem;
+    letter-spacing: 0.02em;
+  }
+
+  .fighter__streak {
+    gap: 4px;
+    font-size: 0.56rem;
+    letter-spacing: 0;
+  }
+
+  .battle-fx .damage-float {
+    top: 7%;
+  }
+
+  .battle-fx .damage-float__value {
+    font-size: 1.5rem;
+  }
+
+  .battle-fx .damage-float.is-skill .damage-float__value {
+    font-size: 1.7rem;
+  }
+
+  .battle-fx .damage-float::before {
+    width: 132px;
+    margin-left: -66px;
+  }
+
+  .battle-fx .damage-float.is-skill::before {
+    width: 160px;
+    margin-left: -80px;
+  }
+
+  .battle-fx .impact-burst {
+    transform: scale(0.56);
+  }
+
+  .battle-fx .impact-burst.is-skill {
+    transform: scale(0.74);
+  }
+
+  .battle-fx .skill-callout {
+    top: 40%;
+  }
+
+  .battle-fx .skill-callout.has-icon {
+    padding: 6px 14px 5px;
+  }
+
+  .battle-fx .skill-callout__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+  }
+
+  .battle-fx .skill-callout__name {
+    font-size: 0.94rem;
+  }
+
+  .battle-fx .skill-callout__hero {
+    font-size: 0.54rem;
+  }
+
+  .battle-fx .skill-cutin__band {
+    gap: 8px;
+    height: 76%;
+    margin-top: 0;
+    translate: 0 -50%;
+    padding: 0 12px;
+  }
+
+  .battle-fx .skill-cutin__art {
+    width: 46px;
+    height: 82%;
+    border-radius: 8px;
+  }
+
+  .battle-fx .skill-cutin__kicker {
+    font-size: 0.42rem;
+    letter-spacing: 0.12em;
+  }
+
+  .battle-fx .skill-cutin__skill {
+    font-size: 1rem;
+  }
+
+  .battle-fx .skill-cutin__hero {
+    font-size: 0.48rem;
+    letter-spacing: 0.06em;
+  }
+
+  .battle-fx .combo-banner {
+    gap: 6px;
+    padding: 3px 11px 4px 9px;
+  }
+
+  .battle-fx .combo-banner__num {
+    font-size: 1.4rem;
+  }
+
+  .battle-fx .combo-banner__meta b {
+    font-size: 0.58rem;
+  }
+
+  .battle-fx .combo-banner__meta small {
+    font-size: 0.42rem;
+  }
+
+  .battle-fx .ko-splash__text {
+    font-size: 2.2rem;
+  }
+
+  .battle-fx .ko-splash__sub {
+    top: 74%;
+    padding: 2px 8px;
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+  }
+
+  .battle-fx .first-blood-callout {
+    padding: 4px 11px;
+    font-size: 0.74rem;
+  }
+}
+
+/* ==========================================================================
+   首屏自适应布局：加高对战舞台、缩小选手区、移除选手区大幅立绘
+   ========================================================================== */
+
+/* 选手区不再展示全身立绘与水印，仅保留头像与文字信息 */
+.fighter__portrait,
+.fighter__watermark {
+  display: none !important;
+}
+
+@media (min-width: 1001px) {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  .app {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    gap: 12px;
+    padding: 12px clamp(14px, 2vw, 28px) 14px;
+  }
+
+  .topbar {
+    flex: 0 0 auto;
+    min-height: 42px;
+  }
+
+  .arena {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    grid-template-areas:
+      "battle battle battle"
+      "p1 stage p2";
+    grid-template-columns: minmax(190px, 0.68fr) minmax(0, 2.1fr) minmax(190px, 0.68fr);
+    grid-template-rows: clamp(214px, 32vh, 360px) minmax(0, 1fr);
+    gap: clamp(10px, 1.1vw, 16px);
+    align-items: stretch;
+  }
+
+  .battle-stage {
+    height: auto;
+    align-self: stretch;
+    border-radius: 24px;
+  }
+
+  .fighter {
+    align-self: start;
+    min-height: 0;
+    gap: 10px;
+    padding: clamp(12px, 1.2vw, 16px);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .fighter__head {
+    gap: 9px;
+  }
+
+  .fighter__avatar {
+    width: clamp(42px, 3.2vw, 50px);
+    border-radius: 14px;
+    font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  }
+
+  .fighter__name {
+    overflow: hidden;
+    font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+    letter-spacing: 0.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fighter__tag {
+    font-size: 0.58rem;
+  }
+
+  .fighter__title {
+    font-size: 0.62rem;
+  }
+
+  .fighter__pick {
+    margin-top: 3px;
+    padding: 3px 8px;
+    font-size: 0.62rem;
+  }
+
+  .fighter__hp b {
+    font-size: clamp(1.55rem, 2vw, 1.95rem);
+  }
+
+  .fighter__hp small {
+    margin-top: 2px;
+    font-size: 0.52rem;
+  }
+
+  .hp__track {
+    height: 9px;
+  }
+
+  .fighter__status {
+    padding: 5px 9px;
+    font-size: 0.66rem;
+  }
+
+  .fighter__power {
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 12px;
+  }
+
+  .fighter__skill-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .fighter__power-label {
+    font-size: 0.58rem;
+  }
+
+  .fighter__streak {
+    font-size: 0.6rem;
+  }
+
+  .fighter__stats {
+    gap: 6px;
+  }
+
+  .stat-chip {
+    padding: 6px 8px;
+    border-radius: 9px;
+    font-size: 0.64rem;
+  }
+
+  .stat-chip b {
+    font-size: 0.84rem;
+  }
+
+  .fighter__keys {
+    gap: 4px;
+    font-size: 0.6rem;
+  }
+
+  .fighter__keys kbd {
+    min-width: 20px;
+    height: 20px;
+    font-size: 0.6rem;
+  }
+
+  .stage {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .fighter {
+    gap: 8px;
+    padding: 11px 12px;
+  }
+
+  .fighter__head {
+    gap: 7px;
+  }
+
+  .fighter__avatar {
+    width: 38px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+
+  .fighter__hp b {
+    font-size: 1.42rem;
+  }
+
+  .fighter__name {
+    font-size: 0.96rem;
+  }
+
+  .fighter__pick {
+    padding: 3px 7px;
+    font-size: 0.58rem;
+  }
+
+  .fighter__power-label {
+    font-size: 0.54rem;
+  }
+
+  .fighter__streak {
+    font-size: 0.56rem;
+  }
+}
+
+/* 桌面非超高屏幕：压缩答题区与待机内容，保证首屏无需滚动 */
+@media (min-width: 1001px) and (max-height: 1010px) {
+  .screen {
+    padding: clamp(10px, 1.6vh, 16px) clamp(14px, 1.8vw, 22px);
+  }
+
+  .screen--idle {
+    gap: clamp(6px, 1.1vh, 12px);
+  }
+
+  .idle-emblem {
+    width: clamp(40px, 6vh, 54px);
+    height: clamp(40px, 6vh, 54px);
+    border-radius: 15px;
+  }
+
+  .idle-emblem .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .eyebrow {
+    font-size: 0.6rem;
+  }
+
+  .idle-title {
+    font-size: clamp(1.7rem, 4.4vh, 2.35rem);
+  }
+
+  .idle-desc {
+    max-width: 470px;
+    font-size: clamp(0.74rem, 1.65vh, 0.86rem);
+    line-height: 1.5;
+  }
+
+  .mode-picker {
+    gap: 4px;
+  }
+
+  .mode-picker__title {
+    font-size: 0.58rem;
+  }
+
+  .mode-options {
+    padding: 4px;
+  }
+
+  .mode-card {
+    min-width: 116px;
+    padding: 6px 11px 7px;
+  }
+
+  .mode-card__title {
+    font-size: 0.8rem;
+  }
+
+  .mode-card__desc {
+    font-size: 0.6rem;
+  }
+
+  .btn--xl {
+    min-width: 214px;
+    height: clamp(42px, 6vh, 52px);
+    border-radius: 16px;
+    font-size: 0.98rem;
+  }
+
+  .controls-preview {
+    gap: 6px 14px;
+    font-size: 0.7rem;
+  }
+
+  .controls-preview kbd {
+    min-width: 20px;
+    height: 20px;
+  }
+
+  .idle-bank {
+    font-size: 0.66rem;
+  }
+
+  .screen--play {
+    gap: clamp(5px, 0.85vh, 9px);
+    padding-top: clamp(6px, 1vh, 12px);
+    padding-bottom: clamp(6px, 1vh, 12px);
+  }
+
+  .play-head {
+    min-height: 18px;
+  }
+
+  .play-round {
+    font-size: 0.7rem;
+  }
+
+  .word-card {
+    min-height: 0;
+    padding: clamp(6px, 1vh, 12px) 52px;
+    gap: 3px;
+    border-radius: 18px;
+  }
+
+  .word-card[data-mode="spell"] {
+    gap: 3px;
+    padding-top: clamp(5px, 0.9vh, 10px);
+    padding-bottom: clamp(5px, 0.9vh, 10px);
+  }
+
+  .word-card__label {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+  }
+
+  .word {
+    font-size: clamp(1.8rem, 4.4vh, 2.75rem);
+  }
+
+  .timer {
+    top: 7px;
+    right: 9px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .timer__num {
+    font-size: 0.68rem;
+  }
+
+  .word-meta {
+    min-height: 16px;
+    gap: 6px;
+  }
+
+  .word-meta__phonetic {
+    font-size: clamp(0.72rem, 1.5vh, 0.9rem);
+  }
+
+  .word-meta__pos {
+    padding: 1px 7px;
+    font-size: 0.64rem;
+  }
+
+  .word-meaning {
+    font-size: clamp(0.84rem, 1.7vh, 0.98rem);
+  }
+
+  .options {
+    gap: clamp(5px, 0.8vh, 8px);
+  }
+
+  .option {
+    min-height: clamp(64px, 7.2vh, 68px);
+    border-radius: 15px;
+  }
+
+  .options.is-spell {
+    gap: clamp(5px, 0.8vh, 8px);
+  }
+
+  .options.is-spell .option {
+    min-height: clamp(64px, 7.2vh, 68px);
+  }
+
+  .option-side {
+    min-height: 0;
+  }
+
+  .option-text {
+    padding: 6px 12px;
+    font-size: clamp(1.13rem, 1.35vw, 1.22rem);
+  }
+
+  .option-text--spell {
+    padding: 4px 8px;
+    font-size: clamp(1.15rem, 2.1vh, 1.45rem);
+  }
+
+  .play-foot {
+    min-height: 26px;
+    padding: 3px 9px;
+    border-radius: 11px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 820px) {
+  .arena {
+    grid-template-rows: clamp(202px, 29.5vh, 246px) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .screen {
+    padding: 8px 16px;
+  }
+
+  .screen--play {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .word-card {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .word-card[data-mode="spell"] {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .play-foot {
+    min-height: 26px;
+    padding: 3px 9px;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 760px) {
+  .app {
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 9px;
+  }
+
+  .topbar {
+    min-height: 38px;
+  }
+
+  .arena {
+    grid-template-rows: clamp(200px, 28vh, 232px) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .screen--idle {
+    gap: 5px;
+  }
+
+  .idle-emblem {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+  }
+
+  .idle-title {
+    font-size: clamp(1.6rem, 4.2vh, 2.2rem);
+  }
+
+  .idle-desc {
+    line-height: 1.38;
+  }
+
+  .mode-card {
+    padding-top: 5px;
+    padding-bottom: 6px;
+  }
+
+  .btn--xl {
+    height: 40px;
+  }
+
+  .word {
+    font-size: clamp(1.7rem, 4.2vh, 2.3rem);
+  }
+
+  .option-text {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+
+/* 平板 / 移动端也同步加高对战舞台（保持原堆叠布局） */
+@media (max-width: 1000px) {
+  .battle-stage {
+    height: clamp(190px, 23vh, 250px);
+  }
+}
+
+@media (max-width: 700px) {
+  .battle-stage {
+    height: clamp(148px, 20vh, 178px);
   }
 }
