@@ -1,0 +1,47 @@
+jia-luo.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 2, 123
+  size: 307, 93
+  orig: 307, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 311, 123
+  size: 283, 93
+  orig: 283, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 209, 2
+  size: 349, 115
+  orig: 349, 115
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 560, 2
+  size: 64, 113
+  orig: 64, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 626, 2
+  size: 153, 111
+  orig: 153, 111
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 205, 119
+  orig: 205, 119
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,47 @@
+sun-quan.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 94, 137
+  size: 290, 93
+  orig: 290, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 386, 137
+  size: 229, 93
+  orig: 229, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 445, 133
+  orig: 445, 133
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 137
+  size: 90, 113
+  orig: 90, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 783, 2
+  size: 167, 113
+  orig: 167, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 449, 2
+  size: 332, 119
+  orig: 332, 119
+  offset: 0, 0
+  index: -1

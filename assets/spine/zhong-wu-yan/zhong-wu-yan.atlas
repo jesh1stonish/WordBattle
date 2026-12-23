@@ -1,0 +1,47 @@
+zhong-wu-yan.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 314, 240
+  size: 181, 93
+  orig: 181, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 497, 240
+  size: 133, 93
+  orig: 133, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 378, 236
+  orig: 378, 236
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 186, 240
+  size: 126, 113
+  orig: 126, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 240
+  size: 182, 113
+  orig: 182, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 382, 2
+  size: 538, 119
+  orig: 538, 119
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,47 @@
+ya-dian-na.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 313, 240
+  size: 293, 93
+  orig: 293, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 240
+  size: 309, 93
+  orig: 309, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 123
+  size: 513, 115
+  orig: 513, 115
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 517, 123
+  size: 207, 113
+  orig: 207, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 726, 123
+  size: 163, 113
+  orig: 163, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 585, 119
+  orig: 585, 119
+  offset: 0, 0
+  index: -1

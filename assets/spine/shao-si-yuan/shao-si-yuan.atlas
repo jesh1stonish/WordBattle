@@ -1,0 +1,47 @@
+shao-si-yuan.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 232, 208
+  size: 333, 79
+  orig: 333, 79
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 567, 208
+  size: 327, 79
+  orig: 327, 79
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 107
+  size: 663, 99
+  orig: 663, 99
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 208
+  size: 228, 96
+  orig: 228, 96
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 667, 107
+  size: 230, 96
+  orig: 230, 96
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 469, 103
+  orig: 469, 103
+  offset: 0, 0
+  index: -1

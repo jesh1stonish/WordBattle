@@ -1,0 +1,47 @@
+shang-guan.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 882, 2
+  size: 125, 82
+  orig: 125, 82
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 801, 2
+  size: 79, 89
+  orig: 79, 89
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 342, 216
+  orig: 342, 216
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 686, 2
+  size: 113, 105
+  orig: 113, 105
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 220
+  size: 51, 67
+  orig: 51, 67
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 346, 2
+  size: 338, 112
+  orig: 338, 112
+  offset: 0, 0
+  index: -1

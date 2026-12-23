@@ -1,0 +1,47 @@
+gao-jianli.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 730, 2
+  size: 137, 90
+  orig: 137, 90
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 869, 2
+  size: 113, 90
+  orig: 113, 90
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 377, 2
+  size: 228, 111
+  orig: 228, 111
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 607, 2
+  size: 111, 109
+  orig: 111, 109
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 720, 2
+  size: 8, 109
+  orig: 8, 109
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 373, 116
+  orig: 373, 116
+  offset: 0, 0
+  index: -1

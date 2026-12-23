@@ -1,0 +1,47 @@
+dun-shan.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 182, 90
+  size: 318, 64
+  orig: 318, 64
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 90
+  size: 178, 67
+  orig: 178, 67
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 216, 2
+  size: 465, 81
+  orig: 465, 81
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 502, 90
+  size: 23, 14
+  orig: 23, 14
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 683, 2
+  size: 170, 80
+  orig: 170, 80
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 212, 86
+  orig: 212, 86
+  offset: 0, 0
+  index: -1

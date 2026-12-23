@@ -1,0 +1,47 @@
+lu-ban-dashi.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 323, 263
+  size: 226, 93
+  orig: 226, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 263
+  size: 319, 93
+  orig: 319, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 608, 138
+  orig: 608, 138
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 720, 142
+  size: 208, 113
+  orig: 208, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 505, 142
+  size: 213, 113
+  orig: 213, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 142
+  size: 501, 119
+  orig: 501, 119
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,47 @@
+bian-que.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 168, 122
+  size: 142, 90
+  orig: 142, 90
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 122
+  size: 164, 90
+  orig: 164, 90
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 555, 2
+  size: 284, 113
+  orig: 284, 113
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 841, 2
+  size: 158, 109
+  orig: 158, 109
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 312, 122
+  size: 13, 59
+  orig: 13, 59
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 551, 118
+  orig: 551, 118
+  offset: 0, 0
+  index: -1

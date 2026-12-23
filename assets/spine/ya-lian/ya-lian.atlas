@@ -1,0 +1,47 @@
+ya-lian.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 336, 133
+  size: 251, 88
+  orig: 251, 88
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 589, 133
+  size: 214, 88
+  orig: 214, 88
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 414, 129
+  orig: 414, 129
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 203, 133
+  size: 131, 108
+  orig: 131, 108
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 133
+  size: 199, 108
+  orig: 199, 108
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 418, 2
+  size: 406, 114
+  orig: 406, 114
+  offset: 0, 0
+  index: -1

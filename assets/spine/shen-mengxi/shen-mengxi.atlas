@@ -1,0 +1,47 @@
+shen-mengxi.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 229, 116
+  size: 218, 86
+  orig: 218, 86
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 116
+  size: 225, 86
+  orig: 225, 86
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 256, 2
+  size: 363, 106
+  orig: 363, 106
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 621, 2
+  size: 137, 104
+  orig: 137, 104
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 760, 2
+  size: 78, 104
+  orig: 78, 104
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 252, 112
+  orig: 252, 112
+  offset: 0, 0
+  index: -1

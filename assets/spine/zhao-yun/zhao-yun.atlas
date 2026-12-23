@@ -1,0 +1,47 @@
+zhao-yun.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 344, 226
+  size: 242, 88
+  orig: 242, 88
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 588, 226
+  size: 174, 88
+  orig: 174, 88
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 572, 222
+  orig: 572, 222
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 226
+  size: 195, 105
+  orig: 195, 105
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 199, 226
+  size: 143, 105
+  orig: 143, 105
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 576, 2
+  size: 424, 111
+  orig: 424, 111
+  offset: 0, 0
+  index: -1

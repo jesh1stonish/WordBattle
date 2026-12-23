@@ -1,0 +1,47 @@
+ai-lin.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 2, 123
+  size: 181, 93
+  orig: 181, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 709, 2
+  size: 191, 93
+  orig: 191, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 291, 2
+  size: 269, 115
+  orig: 269, 115
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 562, 2
+  size: 124, 113
+  orig: 124, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 688, 2
+  size: 19, 113
+  orig: 19, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 287, 119
+  orig: 287, 119
+  offset: 0, 0
+  index: -1

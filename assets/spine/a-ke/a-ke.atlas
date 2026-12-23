@@ -1,0 +1,47 @@
+a-ke.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 234, 123
+  size: 158, 93
+  orig: 158, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 123
+  size: 230, 93
+  orig: 230, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 230, 2
+  size: 361, 116
+  orig: 361, 116
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 593, 2
+  size: 131, 113
+  orig: 131, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 726, 2
+  size: 101, 103
+  orig: 101, 103
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 226, 119
+  orig: 226, 119
+  offset: 0, 0
+  index: -1

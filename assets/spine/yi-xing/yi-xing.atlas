@@ -1,0 +1,47 @@
+yi-xing.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 478, 131
+  size: 97, 93
+  orig: 97, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 325, 131
+  size: 151, 93
+  orig: 151, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 401, 127
+  orig: 401, 127
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 131
+  size: 180, 113
+  orig: 180, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 184, 131
+  size: 139, 113
+  orig: 139, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 405, 2
+  size: 492, 119
+  orig: 492, 119
+  offset: 0, 0
+  index: -1

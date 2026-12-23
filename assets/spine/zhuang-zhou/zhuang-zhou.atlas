@@ -1,0 +1,47 @@
+zhuang-zhou.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 338, 361
+  size: 241, 93
+  orig: 241, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 361
+  size: 334, 93
+  orig: 334, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 695, 236
+  orig: 695, 236
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 578, 240
+  size: 240, 113
+  orig: 240, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 820, 240
+  size: 167, 113
+  orig: 167, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 240
+  size: 574, 119
+  orig: 574, 119
+  offset: 0, 0
+  index: -1

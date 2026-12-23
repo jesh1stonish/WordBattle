@@ -1,0 +1,47 @@
+meng-qi.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 230, 123
+  size: 216, 93
+  orig: 216, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 448, 123
+  size: 212, 93
+  orig: 212, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 526, 2
+  size: 386, 115
+  orig: 386, 115
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 203, 123
+  size: 25, 98
+  orig: 25, 98
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 123
+  size: 199, 113
+  orig: 199, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 522, 119
+  orig: 522, 119
+  offset: 0, 0
+  index: -1

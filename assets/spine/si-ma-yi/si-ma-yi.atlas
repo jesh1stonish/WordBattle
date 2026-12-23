@@ -1,0 +1,47 @@
+si-ma-yi.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 2, 124
+  size: 272, 88
+  orig: 272, 88
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 276, 124
+  size: 140, 88
+  orig: 140, 88
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 372, 120
+  orig: 372, 120
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 418, 124
+  size: 171, 76
+  orig: 171, 76
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 607, 2
+  size: 171, 108
+  orig: 171, 108
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 376, 2
+  size: 229, 114
+  orig: 229, 114
+  offset: 0, 0
+  index: -1

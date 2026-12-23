@@ -1,0 +1,47 @@
+duo-li-ya.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 479, 2
+  size: 168, 85
+  orig: 168, 85
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 649, 2
+  size: 153, 85
+  orig: 153, 85
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 254, 122
+  orig: 254, 122
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 804, 2
+  size: 97, 58
+  orig: 97, 58
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 406, 2
+  size: 71, 104
+  orig: 71, 104
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 258, 2
+  size: 146, 110
+  orig: 146, 110
+  offset: 0, 0
+  index: -1

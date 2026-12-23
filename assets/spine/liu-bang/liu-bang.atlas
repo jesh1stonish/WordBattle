@@ -1,0 +1,47 @@
+liu-bang.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 249, 361
+  size: 184, 93
+  orig: 184, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 361
+  size: 245, 93
+  orig: 245, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 626, 236
+  orig: 626, 236
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 829, 240
+  size: 177, 105
+  orig: 177, 105
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 615, 240
+  size: 212, 113
+  orig: 212, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 240
+  size: 611, 119
+  orig: 611, 119
+  offset: 0, 0
+  index: -1

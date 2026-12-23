@@ -1,0 +1,47 @@
+cheng-yao-jin.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 159, 186
+  size: 180, 92
+  orig: 180, 92
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 341, 186
+  size: 128, 92
+  orig: 128, 92
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 483, 182
+  orig: 483, 182
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 186
+  size: 155, 112
+  orig: 155, 112
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 471, 186
+  size: 151, 41
+  orig: 151, 41
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 487, 2
+  size: 390, 120
+  orig: 390, 120
+  offset: 0, 0
+  index: -1

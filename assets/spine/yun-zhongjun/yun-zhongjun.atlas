@@ -1,0 +1,47 @@
+yun-zhongjun.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 357, 130
+  size: 74, 24
+  orig: 74, 24
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 130
+  size: 171, 88
+  orig: 171, 88
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 396, 126
+  orig: 396, 126
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 175, 130
+  size: 180, 70
+  orig: 180, 70
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 808, 2
+  size: 152, 106
+  orig: 152, 106
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 400, 2
+  size: 406, 115
+  orig: 406, 115
+  offset: 0, 0
+  index: -1

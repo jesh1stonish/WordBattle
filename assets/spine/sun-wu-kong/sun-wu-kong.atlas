@@ -1,0 +1,47 @@
+sun-wu-kong.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 546, 109
+  size: 241, 73
+  orig: 241, 73
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 350, 109
+  size: 194, 82
+  orig: 194, 82
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 404, 2
+  size: 443, 99
+  orig: 443, 99
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 109
+  size: 188, 97
+  orig: 188, 97
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 192, 109
+  size: 156, 97
+  orig: 156, 97
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 400, 105
+  orig: 400, 105
+  offset: 0, 0
+  index: -1

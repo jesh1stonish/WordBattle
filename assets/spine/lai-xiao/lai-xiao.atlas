@@ -1,0 +1,47 @@
+lai-xiao.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 2, 241
+  size: 286, 93
+  orig: 286, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 290, 241
+  size: 260, 93
+  orig: 260, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 123
+  size: 528, 116
+  orig: 528, 116
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 532, 123
+  size: 206, 113
+  orig: 206, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 740, 123
+  size: 183, 113
+  orig: 183, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 508, 119
+  orig: 508, 119
+  offset: 0, 0
+  index: -1

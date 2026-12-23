@@ -1,0 +1,47 @@
+kuang-tie.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 2, 133
+  size: 189, 93
+  orig: 189, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 778, 2
+  size: 237, 93
+  orig: 237, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 405, 129
+  orig: 405, 129
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 193, 133
+  size: 131, 70
+  orig: 131, 70
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 625, 2
+  size: 151, 113
+  orig: 151, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 409, 2
+  size: 214, 119
+  orig: 214, 119
+  offset: 0, 0
+  index: -1

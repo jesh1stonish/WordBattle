@@ -1,0 +1,47 @@
+di-renjie.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 471, 346
+  size: 98, 84
+  orig: 98, 84
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 369, 346
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 591, 342
+  orig: 591, 342
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 595, 2
+  size: 261, 277
+  orig: 261, 277
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 346
+  size: 247, 202
+  orig: 247, 202
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 251, 346
+  size: 116, 150
+  orig: 116, 150
+  offset: 0, 0
+  index: -1

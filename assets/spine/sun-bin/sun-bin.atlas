@@ -1,0 +1,47 @@
+sun-bin.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 593, 123
+  size: 160, 91
+  orig: 160, 91
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 378, 123
+  size: 213, 91
+  orig: 213, 91
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 618, 2
+  size: 378, 115
+  orig: 378, 115
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 123
+  size: 188, 111
+  orig: 188, 111
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 192, 123
+  size: 184, 111
+  orig: 184, 111
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 614, 119
+  orig: 614, 119
+  offset: 0, 0
+  index: -1

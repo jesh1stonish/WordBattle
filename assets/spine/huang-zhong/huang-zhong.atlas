@@ -1,0 +1,47 @@
+huang-zhong.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 291, 240
+  size: 314, 93
+  orig: 314, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 607, 240
+  size: 259, 93
+  orig: 259, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 476, 236
+  orig: 476, 236
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 204, 240
+  size: 85, 113
+  orig: 85, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 240
+  size: 200, 113
+  orig: 200, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 480, 2
+  size: 503, 119
+  orig: 503, 119
+  offset: 0, 0
+  index: -1

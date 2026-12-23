@@ -1,0 +1,47 @@
+yang-yuhuan.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 776, 2
+  size: 236, 93
+  orig: 236, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 139
+  size: 74, 93
+  orig: 74, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 446, 135
+  orig: 446, 135
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 635, 2
+  size: 139, 113
+  orig: 139, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 78, 139
+  size: 156, 48
+  orig: 156, 48
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 450, 2
+  size: 183, 119
+  orig: 183, 119
+  offset: 0, 0
+  index: -1

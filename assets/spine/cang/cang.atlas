@@ -1,0 +1,47 @@
+cang.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 356, 123
+  size: 309, 93
+  orig: 309, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 667, 123
+  size: 261, 93
+  orig: 261, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 427, 2
+  size: 533, 115
+  orig: 533, 115
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 185, 123
+  size: 169, 113
+  orig: 169, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 123
+  size: 181, 113
+  orig: 181, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 423, 119
+  orig: 423, 119
+  offset: 0, 0
+  index: -1

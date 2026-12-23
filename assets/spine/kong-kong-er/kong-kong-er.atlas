@@ -1,0 +1,47 @@
+kong-kong-er.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 678, 2
+  size: 173, 89
+  orig: 173, 89
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 853, 2
+  size: 162, 89
+  orig: 162, 89
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 191, 2
+  size: 283, 113
+  orig: 283, 113
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 476, 2
+  size: 93, 108
+  orig: 93, 108
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 571, 2
+  size: 105, 104
+  orig: 105, 104
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 187, 116
+  orig: 187, 116
+  offset: 0, 0
+  index: -1

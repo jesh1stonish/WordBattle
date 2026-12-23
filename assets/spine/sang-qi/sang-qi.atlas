@@ -1,0 +1,47 @@
+sang-qi.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 576, 2
+  size: 99, 87
+  orig: 99, 87
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 466, 2
+  size: 108, 87
+  orig: 108, 87
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 143, 2
+  size: 193, 107
+  orig: 193, 107
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 338, 2
+  size: 66, 105
+  orig: 66, 105
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 406, 2
+  size: 58, 105
+  orig: 58, 105
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 139, 114
+  orig: 139, 114
+  offset: 0, 0
+  index: -1

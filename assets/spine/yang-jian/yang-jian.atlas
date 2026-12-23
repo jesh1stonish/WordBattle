@@ -1,0 +1,47 @@
+yang-jian.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 327, 225
+  size: 297, 93
+  orig: 297, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 626, 225
+  size: 254, 93
+  orig: 254, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 552, 221
+  orig: 552, 221
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 191, 225
+  size: 134, 113
+  orig: 134, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 225
+  size: 187, 113
+  orig: 187, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 556, 2
+  size: 405, 119
+  orig: 405, 119
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,47 @@
+zhao-huai-zhen.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 249, 219
+  size: 391, 83
+  orig: 391, 83
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 642, 219
+  size: 304, 83
+  orig: 304, 83
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 113
+  size: 699, 104
+  orig: 699, 104
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 703, 113
+  size: 245, 100
+  orig: 245, 100
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 219
+  size: 245, 100
+  orig: 245, 100
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 720, 109
+  orig: 720, 109
+  offset: 0, 0
+  index: -1

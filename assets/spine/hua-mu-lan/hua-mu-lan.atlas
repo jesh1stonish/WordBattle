@@ -1,0 +1,47 @@
+hua-mu-lan.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 299, 118
+  size: 321, 88
+  orig: 321, 88
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 622, 118
+  size: 138, 88
+  orig: 138, 88
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 482, 2
+  size: 421, 109
+  orig: 421, 109
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 154, 118
+  size: 143, 106
+  orig: 143, 106
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 118
+  size: 150, 106
+  orig: 150, 106
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 478, 114
+  orig: 478, 114
+  offset: 0, 0
+  index: -1

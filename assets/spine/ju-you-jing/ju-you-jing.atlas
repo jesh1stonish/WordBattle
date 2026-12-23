@@ -1,0 +1,47 @@
+ju-you-jing.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 827, 2
+  size: 129, 93
+  orig: 129, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 139
+  size: 118, 93
+  orig: 118, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 343, 135
+  orig: 343, 135
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 617, 2
+  size: 104, 113
+  orig: 104, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 723, 2
+  size: 102, 113
+  orig: 102, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 347, 2
+  size: 268, 119
+  orig: 268, 119
+  offset: 0, 0
+  index: -1

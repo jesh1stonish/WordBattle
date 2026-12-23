@@ -6,7 +6,7 @@
  * [id, name, title, role, glyph, fx, accent, bright, basicName, skillName, skillNames?]
  *
  * skillNames 可选：连对 2 / 3 / 4 题分别释放的三档技能名 [2连技能, 3连技能, 4连技能]，
- * 省略时三档都使用 skillName（已配置：后羿 / 鲁班七号 / 刘禅）。
+ * 省略时三档都使用 skillName（已配置：后羿 / 鲁班七号 / 刘禅 / 狄仁杰）。
  *
  * fx 可选值：
  * arrow / ice / blade / arcane / fire / thunder / shadow / light / shield / wind / beast / gun
@@ -29,7 +29,7 @@
     ['lu-ban', '鲁班七号', '机关造物', '射手', '鲁', 'arrow', '#ffb347', '#fff0c2', '河豚手雷', '空中支援', ['河豚手雷', '无敌鲨嘴炮', '空中支援']],
     ['sun-shangxiang', '孙尚香', '千金重弩', '射手', '香', 'arrow', '#ff7a9c', '#ffd4e0', '翻滚突袭', '究极弩炮'],
     ['ma-ke', '马可波罗', '远游之枪', '射手', '波', 'gun', '#ff9f5a', '#ffe0c2', '华丽左轮', '狂热弹幕'],
-    ['di-renjie', '狄仁杰', '断案大师', '射手', '狄', 'arrow', '#ffc857', '#fff2c8', '六令追凶', '王朝密令'],
+    ['di-renjie', '狄仁杰', '断案大师', '射手', '狄', 'arrow', '#ffc857', '#fff2c8', '六令追凶', '王朝密令', ['六令追凶', '逃脱', '王朝密令']],
     ['yu-ji', '虞姬', '森之风灵', '射手', '虞', 'arrow', '#7ee0b0', '#d6fff0', '楚歌起', '阵前舞'],
     ['huang-zhong', '黄忠', '烈炮小子', '射手', '忠', 'gun', '#ffb36b', '#ffe8c8', '追击潜能', '重装炮台'],
     ['jia-luo', '伽罗', '破魔之箭', '射手', '伽', 'arrow', '#b38cff', '#e6d9ff', '渡灵之箭', '纯净之域'],

@@ -382,6 +382,14 @@ window.WordDuelHeroAssets = {
       "select": "assets/heroes/li-bai/audio/李白_诗剑行_2.mp3"
     }
   },
+  "li-yuanfang": {
+    "skills": {
+      "skill": "assets/heroes/li-yuanfang/skills/密探谛听.png"
+    },
+    "audio": {
+      "select": "assets/heroes/li-yuanfang/audio/李元芳_王都密探_2.mp3"
+    }
+  },
   "lian-po": {
     "skills": {
       "skill": "assets/heroes/lian-po/skills/爆裂冲撞.png"
@@ -412,6 +420,326 @@ window.WordDuelHeroAssets = {
     },
     "audio": {
       "select": "assets/heroes/lu-ban/audio/鲁班七号_电玩小子_5.wav"
+    }
+  },
+  "lu-ban-dashi": {
+    "skills": {
+      "skill": "assets/heroes/lu-ban-dashi/skills/稷下科技.png"
+    },
+    "audio": {
+      "select": "assets/heroes/lu-ban-dashi/audio/鲁班大师_神匠_1.mp3"
+    }
+  },
+  "lv-bu": {
+    "skills": {
+      "skill": "assets/heroes/lv-bu/skills/饕餮血统.png"
+    },
+    "audio": {
+      "select": "assets/heroes/lv-bu/audio/吕布_御风骁将_5.wav"
+    }
+  },
+  "ma-chao": {
+    "skills": {
+      "skill": "assets/heroes/ma-chao/skills/万刃归鞘.png"
+    },
+    "audio": {
+      "select": "assets/heroes/ma-chao/audio/马超_无双飞将_4.mp3"
+    }
+  },
+  "ma-ke": {
+    "skills": {
+      "skill": "assets/heroes/ma-ke/skills/漫游之枪.png"
+    },
+    "audio": {
+      "select": "assets/heroes/ma-ke/audio/马可波罗_星界特工_1.mp3"
+    }
+  },
+  "meng-tian": {
+    "skills": {
+      "skill": "assets/heroes/meng-tian/skills/方阵突刺.png"
+    },
+    "audio": {
+      "select": "assets/heroes/meng-tian/audio/蒙恬_秩序统将_1.mp3"
+    }
+  },
+  "meng-ya": {
+    "skills": {
+      "skill": "assets/heroes/meng-ya/skills/狂轰火线.png"
+    },
+    "audio": {
+      "select": "assets/heroes/meng-ya/audio/蒙恬_秩序统将_1.mp3"
+    }
+  },
+  "mi-lai-di": {
+    "skills": {
+      "skill": "assets/heroes/mi-lai-di/skills/强制入侵.png"
+    },
+    "audio": {
+      "select": "assets/heroes/mi-lai-di/audio/米莱狄_胡桃异想国_1.mp3"
+    }
+  },
+  "mi-yue": {
+    "skills": {
+      "skill": "assets/heroes/mi-yue/skills/暗影之月.png"
+    },
+    "audio": {
+      "select": "assets/heroes/mi-yue/audio/芈月_永恒之月_1.wav"
+    }
+  },
+  "ming-shi-yin": {
+    "skills": {
+      "skill": "assets/heroes/ming-shi-yin/skills/泰卦·长生.png"
+    },
+    "audio": {
+      "select": "assets/heroes/ming-shi-yin/audio/明世隐_虹云星官_1.wav"
+    }
+  },
+  "mo-zi": {
+    "skills": {
+      "skill": "assets/heroes/mo-zi/skills/机关重炮.png"
+    },
+    "audio": {
+      "select": "assets/heroes/mo-zi/audio/墨子_和平守望_1.wav"
+    }
+  },
+  "na-ke-lu-lu": {
+    "audio": {
+      "select": "assets/heroes/na-ke-lu-lu/audio/娜可露露_鹰之守护_6.wav"
+    }
+  },
+  "ne-zha": {
+    "audio": {
+      "select": "assets/heroes/ne-zha/audio/哪吒_桀骜炎枪_1.wav"
+    }
+  },
+  "niu-mo": {
+    "audio": {
+      "select": "assets/heroes/niu-mo/audio/牛魔_小牛鸭_1.mp3"
+    }
+  },
+  "nv-wa": {
+    "audio": {
+      "select": "assets/heroes/nv-wa/audio/女娲_万灵启世_1.mp3"
+    }
+  },
+  "pan-gu": {
+    "audio": {
+      "select": "assets/heroes/pan-gu/audio/盘古_冰霜神祇_3.mp3"
+    }
+  },
+  "pei-qin-hu": {
+    "audio": {
+      "select": "assets/heroes/pei-qin-hu/audio/裴擒虎_李小龙_2.mp3"
+    }
+  },
+  "sang-qi": {
+    "audio": {
+      "select": "assets/heroes/sang-qi/audio/桑启_鸣野蒿_1.mp3"
+    }
+  },
+  "shang-guan": {
+    "audio": {
+      "select": "assets/heroes/shang-guan/audio/上官婉儿_惊鸿之笔_2.wav"
+    }
+  },
+  "shao-si-yuan": {
+    "audio": {
+      "select": "assets/heroes/shao-si-yuan/audio/少司缘_巫礼祀神_2.mp3"
+    }
+  },
+  "shen-mengxi": {
+    "audio": {
+      "select": "assets/heroes/shen-mengxi/audio/沈梦溪_鲨炮海盗猫_3.wav"
+    }
+  },
+  "si-kong-zhen": {
+    "audio": {
+      "select": "assets/heroes/si-kong-zhen/audio/司空震_地狱燃心_1.mp3"
+    }
+  },
+  "si-ma-yi": {
+    "audio": {
+      "select": "assets/heroes/si-ma-yi/audio/司马懿_暗渊魔法_2.mp3"
+    }
+  },
+  "su-lie": {
+    "audio": {
+      "select": "assets/heroes/su-lie/audio/苏烈_不屈铁壁_2.wav"
+    }
+  },
+  "sun-bin": {
+    "audio": {
+      "select": "assets/heroes/sun-bin/audio/孙膑_小动物乐团_2.mp3"
+    }
+  },
+  "sun-ce": {
+    "audio": {
+      "select": "assets/heroes/sun-ce/audio/孙策_光明之海_3.wav"
+    }
+  },
+  "sun-shangxiang": {
+    "audio": {
+      "select": "assets/heroes/sun-shangxiang/audio/孙尚香_杀手不太冷_1.mp3"
+    }
+  },
+  "sun-wu-kong": {
+    "audio": {
+      "select": "assets/heroes/sun-wu-kong/audio/孙悟空_齐天大圣_1.mp3"
+    }
+  },
+  "wang-zhaojun": {
+    "audio": {
+      "select": "assets/heroes/wang-zhaojun/audio/王昭君_冰雪之华_6.wav"
+    }
+  },
+  "wu-ze-tian": {
+    "audio": {
+      "select": "assets/heroes/wu-ze-tian/audio/武则天_女帝_1.mp3"
+    }
+  },
+  "xi-shi": {
+    "audio": {
+      "select": "assets/heroes/xi-shi/audio/西施_诗语江南_1.mp3"
+    }
+  },
+  "xia-hou-dun": {
+    "audio": {
+      "select": "assets/heroes/xia-hou-dun/audio/夏侯惇_霜北刀_3.mp3"
+    }
+  },
+  "xia-luo-te": {
+    "audio": {
+      "select": "assets/heroes/xia-luo-te/audio/夏洛特_永昼_1.mp3"
+    }
+  },
+  "xiang-yu": {
+    "audio": {
+      "select": "assets/heroes/xiang-yu/audio/项羽_霸王_1.wav"
+    }
+  },
+  "xiao-qiao": {
+    "audio": {
+      "select": "assets/heroes/xiao-qiao/audio/小乔_缤纷独角兽_1.wav"
+    }
+  },
+  "ya-dian-na": {
+    "audio": {
+      "select": "assets/heroes/ya-dian-na/audio/雅典娜_圣域余晖_12.mp3"
+    }
+  },
+  "ya-lian": {
+    "audio": {
+      "select": "assets/heroes/ya-lian/audio/亚连_落雪白狼_4.mp3"
+    }
+  },
+  "ya-se": {
+    "audio": {
+      "select": "assets/heroes/ya-se/audio/亚瑟_圣骑之力_3.wav"
+    }
+  },
+  "yang-jian": {
+    "audio": {
+      "select": "assets/heroes/yang-jian/audio/杨戬_天秀·启明_2.mp3"
+    }
+  },
+  "yang-yuhuan": {
+    "audio": {
+      "select": "assets/heroes/yang-yuhuan/audio/杨玉环_遇见飞天_4.wav"
+    }
+  },
+  "yao": {
+    "audio": {
+      "select": "assets/heroes/yao/audio/瑶_鹿灵守心_6.wav"
+    }
+  },
+  "yao-aux": {
+    "audio": {
+      "select": "assets/heroes/yao-aux/audio/曜_李逍遥_2.wav"
+    }
+  },
+  "yi-xing": {
+    "audio": {
+      "select": "assets/heroes/yi-xing/audio/弈星_滕王阁序_1.wav"
+    }
+  },
+  "ying-zheng": {
+    "audio": {
+      "select": "assets/heroes/ying-zheng/audio/嬴政_王者独尊_1.mp3"
+    }
+  },
+  "yu-ji": {
+    "audio": {
+      "select": "assets/heroes/yu-ji/audio/虞姬_愿照.岁时盈_1.mp3"
+    }
+  },
+  "yuan-ge": {
+    "audio": {
+      "select": "assets/heroes/yuan-ge/audio/元歌_诡秘之主_8.mp3"
+    }
+  },
+  "yun-ying": {
+    "audio": {
+      "select": "assets/heroes/yun-ying/audio/虞姬_愿照.岁时盈_1.mp3"
+    }
+  },
+  "yun-zhongjun": {
+    "audio": {
+      "select": "assets/heroes/yun-zhongjun/audio/云中君_流云之翼_3.wav"
+    }
+  },
+  "zhang-fei": {
+    "audio": {
+      "select": "assets/heroes/zhang-fei/audio/张飞_乱世虎臣_1.wav"
+    }
+  },
+  "zhang-liang": {
+    "audio": {
+      "select": "assets/heroes/zhang-liang/audio/张良_千筹问战_1.wav"
+    }
+  },
+  "zhao-huai-zhen": {
+    "audio": {
+      "select": "assets/heroes/zhao-huai-zhen/audio/赵怀真_鹤归松栖_1.mp3"
+    }
+  },
+  "zhao-yun": {
+    "audio": {
+      "select": "assets/heroes/zhao-yun/audio/赵怀真_鹤归松栖_1.mp3"
+    }
+  },
+  "zhen-ji": {
+    "audio": {
+      "select": "assets/heroes/zhen-ji/audio/甄姬_冰雪圆舞曲_1.mp3"
+    }
+  },
+  "zhong-kui": {
+    "audio": {
+      "select": "assets/heroes/zhong-kui/audio/钟馗_虚灵城判_1.mp3"
+    }
+  },
+  "zhong-wu-yan": {
+    "audio": {
+      "select": "assets/heroes/zhong-wu-yan/audio/钟无艳_超时空战士_1.mp3"
+    }
+  },
+  "zhou-yu": {
+    "audio": {
+      "select": "assets/heroes/zhou-yu/audio/周瑜_铁血都督_2.wav"
+    }
+  },
+  "zhu-ba-jie": {
+    "audio": {
+      "select": "assets/heroes/zhu-ba-jie/audio/猪八戒_猪悟能_5.mp3"
+    }
+  },
+  "zhu-ge-liang": {
+    "audio": {
+      "select": "assets/heroes/zhu-ge-liang/audio/诸葛亮_绝代智谋_1.wav"
+    }
+  },
+  "zhuang-zhou": {
+    "audio": {
+      "select": "assets/heroes/zhuang-zhou/audio/庄周_高山流水_1.mp3"
     }
   }
 };

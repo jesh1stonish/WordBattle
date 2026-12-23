@@ -1,0 +1,47 @@
+zhen-ji.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 744, 2
+  size: 117, 92
+  orig: 117, 92
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 863, 2
+  size: 93, 92
+  orig: 93, 92
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 320, 126
+  orig: 320, 126
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 535, 2
+  size: 104, 112
+  orig: 104, 112
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 641, 2
+  size: 101, 112
+  orig: 101, 112
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 324, 2
+  size: 209, 120
+  orig: 209, 120
+  offset: 0, 0
+  index: -1

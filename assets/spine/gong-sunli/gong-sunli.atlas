@@ -1,0 +1,47 @@
+gong-sunli.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 597, 123
+  size: 188, 93
+  orig: 188, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 291, 123
+  size: 304, 93
+  orig: 304, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 529, 2
+  size: 395, 116
+  orig: 395, 116
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 123
+  size: 150, 113
+  orig: 150, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 154, 123
+  size: 135, 113
+  orig: 135, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 525, 119
+  orig: 525, 119
+  offset: 0, 0
+  index: -1

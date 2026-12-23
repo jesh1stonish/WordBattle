@@ -1,0 +1,47 @@
+da-si-ming.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 2, 130
+  size: 187, 89
+  orig: 187, 89
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 191, 130
+  size: 208, 85
+  orig: 208, 85
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 488, 126
+  orig: 488, 126
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 793, 2
+  size: 227, 93
+  orig: 227, 93
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 401, 130
+  size: 225, 39
+  orig: 225, 39
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 492, 2
+  size: 299, 117
+  orig: 299, 117
+  offset: 0, 0
+  index: -1

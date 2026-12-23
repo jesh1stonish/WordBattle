@@ -6397,3 +6397,404 @@ body.is-cinematic {
     height: clamp(148px, 20vh, 178px);
   }
 }
+
+/* ==========================================================================
+   英雄专属技能形态特效（刘禅：能量护盾 / 机关魔爪飞拳 / 暴走熊猫旋风）
+   ========================================================================== */
+.sig-fx {
+  --sig-x: 23.5%;
+  --sig-dir: 1;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.sig-fx--p2 {
+  --sig-x: 76.5%;
+  --sig-dir: -1;
+}
+
+/* ---------- 一技能 · 小霸王护盾：青金球形能量护盾（视频实机为包住全身的圆形护盾）+ 落地冲击环 ---------- */
+.sig-bubble {
+  position: absolute;
+  left: var(--sig-x);
+  top: 50%;
+  height: 102%;
+  aspect-ratio: 1 / 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 3px solid rgba(168, 255, 244, 0.88);
+  background:
+    radial-gradient(ellipse at 33% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.16) 18%, transparent 34%),
+    radial-gradient(circle at 50% 48%, rgba(150, 255, 240, 0.16) 0%, rgba(70, 226, 208, 0.24) 44%, rgba(255, 226, 130, 0.26) 76%, rgba(255, 214, 110, 0.05) 90%, transparent 100%);
+  box-shadow:
+    0 0 22px rgba(110, 244, 236, 0.65),
+    inset 0 0 26px rgba(120, 250, 232, 0.42),
+    inset 0 0 12px rgba(255, 228, 140, 0.6);
+  opacity: 0;
+  animation: sigBubble 1.12s cubic-bezier(0.22, 0.72, 0.24, 1) both;
+}
+
+.sig-bubble::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 240, 176, 0.55);
+  box-shadow: inset 0 0 14px rgba(255, 236, 160, 0.25);
+}
+
+@keyframes sigBubble {
+  0% { opacity: 0; transform: scale(0.4); }
+  8% { opacity: 1; transform: scale(1.08); }
+  14% { opacity: 0.98; transform: scale(1); }
+  26% { opacity: 0.96; transform: scale(1.03); }
+  33% { opacity: 0.94; transform: scale(1); }
+  38% { opacity: 0; transform: scale(1.22); }
+  73% { opacity: 0; transform: scale(0.88); }
+  79% { opacity: 0.9; transform: scale(1.05); }
+  90% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+.sig-quake {
+  position: absolute;
+  left: var(--sig-x);
+  top: 86%;
+  width: 32%;
+  height: 13%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 214, 110, 0.9);
+  box-shadow: 0 0 18px rgba(255, 196, 76, 0.7), inset 0 0 12px rgba(96, 255, 224, 0.55);
+  opacity: 0;
+  animation: sigQuake 0.52s cubic-bezier(0.2, 0.7, 0.2, 1) 0.38s both;
+}
+
+@keyframes sigQuake {
+  0% { opacity: 0; transform: scale(0.2); }
+  16% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.75); }
+}
+
+/* ---------- 二技能 · 机关魔爪：金色旋转机关爪环 + 飞拳气浪线 ---------- */
+.sig-rotor {
+  position: absolute;
+  left: calc(var(--sig-x) + var(--sig-dir) * 9%);
+  top: 50%;
+  width: 24%;
+  aspect-ratio: 1 / 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 232, 160, 0.95) 0deg 13deg,
+    rgba(255, 176, 52, 0.18) 13deg 30deg,
+    rgba(255, 214, 110, 0.85) 30deg 42deg,
+    rgba(255, 150, 40, 0) 42deg 45deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 42%, #000 47%, #000 68%, transparent 74%);
+  mask: radial-gradient(closest-side, transparent 42%, #000 47%, #000 68%, transparent 74%);
+  filter: drop-shadow(0 0 10px rgba(255, 190, 70, 0.75));
+  opacity: 0;
+  animation: sigRotor 0.66s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+}
+
+@keyframes sigRotor {
+  0% { opacity: 0; transform: translateX(calc(var(--sig-dir) * -18%)) rotate(0deg) scale(0.55); }
+  18% { opacity: 0.95; }
+  55% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateX(calc(var(--sig-dir) * 26%)) rotate(680deg) scale(1.25); }
+}
+
+.sig-rush {
+  position: absolute;
+  inset: 0;
+}
+
+.sig-rush i {
+  position: absolute;
+  left: var(--sig-x);
+  top: 42%;
+  width: 34%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 244, 210, 0) 0%, rgba(255, 224, 140, 0.95) 70%, #fff6d8 100%);
+  transform-origin: 0 50%;
+  opacity: 0;
+  animation: sigRush 0.44s cubic-bezier(0.16, 0.74, 0.24, 1) both;
+}
+
+.sig-fx--p2 .sig-rush i {
+  background: linear-gradient(270deg, rgba(255, 244, 210, 0) 0%, rgba(255, 224, 140, 0.95) 70%, #fff6d8 100%);
+  transform-origin: 100% 50%;
+}
+
+.sig-rush i:nth-child(1) { top: 38%; width: 26%; height: 2px; animation-delay: 0.3s; }
+.sig-rush i:nth-child(2) { top: 46%; width: 40%; animation-delay: 0.34s; }
+.sig-rush i:nth-child(3) { top: 53%; width: 30%; height: 2px; animation-delay: 0.3s; }
+.sig-rush i:nth-child(4) { top: 60%; width: 22%; height: 2px; animation-delay: 0.37s; }
+
+@keyframes sigRush {
+  0% { opacity: 0; transform: translateX(calc(var(--sig-dir) * -40%)) scaleX(0.3) skewX(calc(var(--sig-dir) * -12deg)); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(calc(var(--sig-dir) * 130%)) scaleX(1) skewX(calc(var(--sig-dir) * -12deg)); }
+}
+
+/* ---------- 三技能 · 暴走熊猫：青色龙卷风 + 收尾金色爆气 ---------- */
+.sig-tornado {
+  position: absolute;
+  left: var(--sig-x);
+  top: 50%;
+  width: 21%;
+  height: 100%;
+  translate: -50% -50%;
+  opacity: 0;
+  animation: sigTornado 0.98s cubic-bezier(0.2, 0.72, 0.24, 1) 0.12s both;
+}
+
+.sig-tornado::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 46%;
+  height: 86%;
+  translate: -50% -50%;
+  background: linear-gradient(180deg, rgba(126, 255, 232, 0) 0%, rgba(126, 255, 232, 0.34) 18%, rgba(64, 224, 196, 0.5) 52%, rgba(255, 220, 120, 0.42) 80%, rgba(255, 220, 120, 0) 100%);
+  clip-path: polygon(14% 0, 86% 0, 60% 100%, 40% 100%);
+  opacity: 0.9;
+}
+
+.sig-tornado i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: rgba(140, 255, 236, 0.95);
+  border-bottom-color: rgba(255, 212, 96, 0.9);
+  translate: -50% -50%;
+  box-shadow: 0 0 12px rgba(90, 244, 214, 0.35);
+  animation: sigTornadoSpin 0.36s linear infinite;
+}
+
+.sig-tornado i:nth-child(1) { width: 100%; height: 26%; top: 18%; animation-duration: 0.4s; }
+.sig-tornado i:nth-child(2) { width: 84%; height: 24%; top: 38%; animation-duration: 0.34s; animation-direction: reverse; }
+.sig-tornado i:nth-child(3) { width: 68%; height: 22%; top: 58%; animation-duration: 0.3s; }
+.sig-tornado i:nth-child(4) { width: 50%; height: 20%; top: 77%; animation-duration: 0.26s; animation-direction: reverse; }
+
+@keyframes sigTornadoSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sigTornado {
+  0% { opacity: 0; transform: scale(0.5) translateY(14%); }
+  16% { opacity: 1; transform: scale(1.05) translateY(0); }
+  72% { opacity: 1; transform: scale(1) translateY(0); }
+  86% { opacity: 0.9; transform: scale(1.06) translateY(-2%); }
+  100% { opacity: 0; transform: scale(1.16) translateY(-6%); }
+}
+
+.sig-aura {
+  position: absolute;
+  left: var(--sig-x);
+  top: 52%;
+  width: 20%;
+  aspect-ratio: 1 / 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 247, 208, 0.92) 0%, rgba(255, 208, 98, 0.6) 30%, rgba(110, 250, 224, 0.32) 52%, transparent 70%);
+  opacity: 0;
+  animation: sigAura 0.5s cubic-bezier(0.2, 0.72, 0.24, 1) 0.96s both;
+}
+
+.sig-aura::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 226, 140, 0.85);
+  box-shadow: 0 0 16px rgba(255, 198, 80, 0.6) inset, 0 0 16px rgba(255, 198, 80, 0.5);
+}
+
+@keyframes sigAura {
+  0% { opacity: 0; transform: scale(0.3); }
+  22% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+/* --------------------------------------------------------------------------
+   狄仁杰专属技能形态特效
+   skill1 六令追凶：两轮扇形令牌；skill2 逃脱：旋身八道令牌环爆 + 净化金环；
+   skill3 王朝密令：掷出金色「令」字密令
+   -------------------------------------------------------------------------- */
+.sig-gold-ring {
+  position: absolute;
+  left: var(--sig-x);
+  top: 50%;
+  width: 24%;
+  aspect-ratio: 1 / 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 220, 130, 0.92);
+  background: radial-gradient(circle, rgba(255, 240, 190, 0.3) 0%, rgba(255, 200, 90, 0.16) 46%, transparent 70%);
+  box-shadow: 0 0 22px rgba(255, 200, 90, 0.7), inset 0 0 18px rgba(255, 226, 150, 0.5);
+  opacity: 0;
+  animation: sigGoldRing 0.62s cubic-bezier(0.2, 0.72, 0.24, 1) 0.2s both;
+}
+
+.sig-gold-ring--big {
+  width: 34%;
+  border-width: 4px;
+  animation-duration: 0.8s;
+  animation-delay: 0.14s;
+}
+
+@keyframes sigGoldRing {
+  0% { opacity: 0; transform: scale(0.3); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+.sig-fan,
+.sig-burst {
+  position: absolute;
+  inset: 0;
+}
+
+.sig-fan i,
+.sig-burst i {
+  position: absolute;
+  border-radius: 24% / 16%;
+  background: linear-gradient(155deg, var(--tk1, #fff6d8) 0%, var(--tk2, #ffd15c) 26%, var(--tk3, #d9912b) 62%, var(--tk4, #7a3d10) 100%);
+  border: 1px solid rgba(255, 240, 190, 0.85);
+  box-shadow: 0 0 10px rgba(255, 198, 84, 0.8), inset 0 0 6px rgba(255, 255, 230, 0.65);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.sig-fan i::before,
+.sig-burst i::before {
+  content: "";
+  position: absolute;
+  inset: 30% 16%;
+  border-radius: 30%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+  opacity: 0.6;
+}
+
+/* 红牌 / 蓝牌：按顺序红、蓝、金循环 */
+.sig-fan i:nth-child(3n + 1),
+.sig-burst i:nth-child(3n + 1) {
+  --tk1: #ffe6e2; --tk2: #ff7a63; --tk3: #c12f26; --tk4: #5c120d;
+}
+
+.sig-fan i:nth-child(3n + 2),
+.sig-burst i:nth-child(3n + 2) {
+  --tk1: #e2f0ff; --tk2: #6fb4ff; --tk3: #2a5fd1; --tk4: #0f2157;
+}
+
+.sig-fan i {
+  left: calc(var(--sig-x) + var(--sig-dir) * 5%);
+  top: 40%;
+  width: 5.2%;
+  height: 8.8%;
+  margin: -4.4% 0 0 -2.6%;
+  animation: sigFanFly 0.4s cubic-bezier(0.18, 0.72, 0.26, 1) both;
+}
+
+.sig-fan i:nth-child(1) { --fy: -230%; animation-delay: 0.25s; }
+.sig-fan i:nth-child(2) { --fy: 0%; animation-delay: 0.25s; }
+.sig-fan i:nth-child(3) { --fy: 230%; animation-delay: 0.25s; }
+.sig-fan i:nth-child(4) { --fy: -260%; animation-delay: 0.55s; }
+.sig-fan i:nth-child(5) { --fy: -18%; animation-delay: 0.55s; }
+.sig-fan i:nth-child(6) { --fy: 214%; animation-delay: 0.55s; }
+
+@keyframes sigFanFly {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.45); }
+  12% { opacity: 1; transform: translate(calc(var(--sig-dir) * 6%), calc(var(--fy) * 0.04)) rotate(calc(var(--sig-dir) * 16deg)) scale(1.05); }
+  100% { opacity: 0; transform: translate(calc(var(--sig-dir) * 1040%), var(--fy)) rotate(calc(var(--sig-dir) * 130deg)) scale(1); }
+}
+
+.sig-burst i {
+  left: var(--sig-x);
+  top: 47%;
+  width: 4.2%;
+  height: 6.8%;
+  margin: -3.4% 0 0 -2.1%;
+  animation: sigBurstFly 0.46s cubic-bezier(0.16, 0.72, 0.28, 1) 0.24s both;
+}
+
+.sig-burst i:nth-child(1) { --dx: 667%; --dy: 0%; }
+.sig-burst i:nth-child(2) { --dx: 471%; --dy: 243%; }
+.sig-burst i:nth-child(3) { --dx: 0%; --dy: 343%; }
+.sig-burst i:nth-child(4) { --dx: -471%; --dy: 243%; }
+.sig-burst i:nth-child(5) { --dx: -667%; --dy: 0%; }
+.sig-burst i:nth-child(6) { --dx: -471%; --dy: -243%; }
+.sig-burst i:nth-child(7) { --dx: 0%; --dy: -343%; }
+.sig-burst i:nth-child(8) { --dx: 471%; --dy: -243%; }
+
+@keyframes sigBurstFly {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.3); }
+  14% { opacity: 1; transform: translate(calc(var(--dx) * var(--sig-dir) * 0.34), calc(var(--dy) * 0.34)) rotate(calc(var(--sig-dir) * 90deg)) scale(1.08); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * var(--sig-dir)), var(--dy)) rotate(calc(var(--sig-dir) * 300deg)) scale(0.95); }
+}
+
+.sig-decree {
+  position: absolute;
+  left: calc(var(--sig-x) + var(--sig-dir) * 5%);
+  top: 35%;
+  width: 9%;
+  height: 14%;
+  margin: -7% 0 0 -4.5%;
+  border-radius: 16% / 10%;
+  background: linear-gradient(160deg, #fffbe6 0%, #ffe08a 22%, #f2a930 55%, #b3611a 82%, #6d3410 100%);
+  border: 2px solid rgba(255, 244, 208, 0.95);
+  box-shadow: 0 0 26px rgba(255, 194, 74, 0.9), 0 0 46px rgba(255, 168, 54, 0.55), inset 0 0 12px rgba(255, 252, 226, 0.75);
+  color: rgba(96, 40, 6, 0.92);
+  font-family: "STKaiti", "KaiTi", "Songti SC", "SimSun", serif;
+  font-weight: 900;
+  font-size: clamp(14px, 2.2vw, 30px);
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: sigDecreeFly 0.52s cubic-bezier(0.2, 0.72, 0.3, 1) 0.34s both;
+}
+
+.sig-decree::before {
+  content: "令";
+  text-shadow: 0 0 6px rgba(255, 236, 170, 0.8);
+}
+
+.sig-decree::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 30%;
+  width: 230%;
+  height: 40%;
+  background: linear-gradient(270deg, rgba(255, 225, 140, 0.9) 0%, rgba(255, 190, 80, 0.32) 55%, transparent 100%);
+  filter: blur(2px);
+  transform-origin: 100% 50%;
+}
+
+.sig-fx--p2 .sig-decree::after {
+  right: auto;
+  left: 100%;
+  background: linear-gradient(90deg, rgba(255, 225, 140, 0.9) 0%, rgba(255, 190, 80, 0.32) 55%, transparent 100%);
+  transform-origin: 0 50%;
+}
+
+@keyframes sigDecreeFly {
+  0% { opacity: 0; transform: translate(calc(var(--sig-dir) * -30%), 0) rotate(calc(var(--sig-dir) * -30deg)) scale(0.45); }
+  12% { opacity: 1; transform: translate(calc(var(--sig-dir) * 4%), -6%) rotate(calc(var(--sig-dir) * 6deg)) scale(1.18); }
+  24% { opacity: 1; transform: translate(calc(var(--sig-dir) * 30%), -2%) rotate(calc(var(--sig-dir) * 24deg)) scale(1.06); }
+  76% { opacity: 1; transform: translate(calc(var(--sig-dir) * 540%), 0) rotate(calc(var(--sig-dir) * 400deg)) scale(1.32); }
+  100% { opacity: 0; transform: translate(calc(var(--sig-dir) * 560%), 0) rotate(calc(var(--sig-dir) * 420deg)) scale(1.5); }
+}

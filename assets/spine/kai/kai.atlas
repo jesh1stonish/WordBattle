@@ -1,0 +1,47 @@
+kai.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 2, 362
+  size: 313, 93
+  orig: 313, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 317, 362
+  size: 202, 93
+  orig: 202, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 623, 237
+  orig: 623, 237
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 564, 241
+  size: 214, 113
+  orig: 214, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 780, 241
+  size: 212, 113
+  orig: 212, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 241
+  size: 560, 119
+  orig: 560, 119
+  offset: 0, 0
+  index: -1

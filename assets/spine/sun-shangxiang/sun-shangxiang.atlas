@@ -1,0 +1,47 @@
+sun-shangxiang.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 871, 2
+  size: 138, 82
+  orig: 138, 82
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 702, 2
+  size: 167, 84
+  orig: 167, 84
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 273, 116
+  orig: 273, 116
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 438, 2
+  size: 131, 100
+  orig: 131, 100
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 571, 2
+  size: 129, 93
+  orig: 129, 93
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 277, 2
+  size: 159, 108
+  orig: 159, 108
+  offset: 0, 0
+  index: -1

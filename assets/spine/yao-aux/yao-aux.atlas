@@ -1,0 +1,47 @@
+yao-aux.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 372, 141
+  size: 246, 93
+  orig: 246, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 620, 141
+  size: 174, 93
+  orig: 174, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 467, 137
+  orig: 467, 137
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 141
+  size: 183, 113
+  orig: 183, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 187, 141
+  size: 183, 113
+  orig: 183, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 471, 2
+  size: 393, 119
+  orig: 393, 119
+  offset: 0, 0
+  index: -1

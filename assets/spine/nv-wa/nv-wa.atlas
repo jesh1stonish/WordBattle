@@ -1,0 +1,47 @@
+nv-wa.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 455, 2
+  size: 146, 93
+  orig: 146, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 603, 2
+  size: 128, 93
+  orig: 128, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 149, 133
+  orig: 149, 133
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 733, 2
+  size: 102, 61
+  orig: 102, 61
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 388, 2
+  size: 65, 113
+  orig: 65, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 153, 2
+  size: 233, 119
+  orig: 233, 119
+  offset: 0, 0
+  index: -1

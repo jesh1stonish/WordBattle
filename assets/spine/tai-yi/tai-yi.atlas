@@ -1,0 +1,47 @@
+tai-yi.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 373, 142
+  size: 209, 107
+  orig: 209, 107
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 150, 142
+  size: 221, 107
+  orig: 221, 107
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 437, 2
+  size: 423, 136
+  orig: 423, 136
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 142
+  size: 146, 130
+  orig: 146, 130
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 862, 2
+  size: 147, 130
+  orig: 147, 130
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 433, 138
+  orig: 433, 138
+  offset: 0, 0
+  index: -1

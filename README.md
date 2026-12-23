@@ -48,7 +48,7 @@ python -m http.server 8765
 
 - 答错后，该玩家的选项侧键会变暗并显示 `✕`；答对后正确选项整行变绿，答对一方显示 `✓`。
 - 结算面板展示命中次数、失误次数和平均抢答用时。
-- 攻击反馈：答对时顶部对战舞台的攻击方 Spine 角色立即蓄力出击，同时一道能量光束横穿舞台；受击方骨架顿帧震动并出现冲击星芒、集中线、斜向斩击光刃和 `−20` 伤害数字。每张玩家卡片会同步显示英雄称号、必杀技名与技能贴图，以及「连击 N · 技能 M / 4」进度；连续答对 2 / 3 / 4 题分别释放该英雄的 1 / 2 / 3 档技能（如后羿：多重箭矢 → 落日余晖 → 灼日之矢；鲁班七号：河豚手雷 → 无敌鲨嘴炮 → 空中支援；刘禅：小霸王护盾 → 机关魔爪 → 暴走熊猫）。
+- 攻击反馈：答对时顶部对战舞台的攻击方 Spine 角色立即蓄力出击，同时一道能量光束横穿舞台；受击方骨架顿帧震动并出现冲击星芒、集中线、斜向斩击光刃和 `−20` 伤害数字。每张玩家卡片会同步显示英雄称号、必杀技名与技能贴图，以及「连击 N · 技能 M / 4」进度；连续答对 2 / 3 / 4 题分别释放该英雄的 1 / 2 / 3 档技能（如后羿：多重箭矢 → 落日余晖 → 灼日之矢；鲁班七号：河豚手雷 → 无敌鲨嘴炮 → 空中支援；刘禅：小霸王护盾 → 机关魔爪 → 暴走熊猫；狄仁杰：六令追凶 → 逃脱 → 王朝密令）。全部 119 位有原型图的英雄都拥有独立的多部件 Spine 角色骨架。
 - 攻击音效由 Web Audio 实时合成，不依赖音频文件：挥砍风声、高频刀光、低频冲击三层叠加；其他答错、超时和胜利音效同样为实时合成。右上角可以开关音效。
 - 选项仍保持大尺寸便于双人抢答：桌面端每行不低于 64px（常见 64–68px）、释义文字约 18–19.5px，侧键按键区 ≥68px；移动端每行约 62px 高。
 - 对局进行中顶栏的「导入单词」和「玩法说明」会锁定，避免误触打断对局。
@@ -81,13 +81,15 @@ python -m http.server 8765
 角色出击、连击与技能释放全部在顶部舞台内由 Spine 骨架动画演出：
 
 - **运行时**：`assets/spine/spine-canvas.min.js` 为官方 `@esotericsoftware/spine-canvas@4.2.42` 的 IIFE 构建（约 162 KB，来源 npm / unpkg 同版本包；版权归 Esoteric Software LLC，遵循 Spine Runtimes License）。页面用普通 `<script>` 懒加载，`file://` 直接打开也能使用；如需完全离线分发，请一并保留此文件，并遵循其许可条款。
-- **多部件角色骨架（刘禅 / 后羿 / 鲁班七号）**：`scripts/build-spine-heroes.mjs` 读取各英雄 `assets/heroes/<英雄id>/model2d/` 下的 2D 原型图（PNG 直接手写解码；JPG / WebP 经 `scripts/browser-image.mjs` 调用本机 Edge / Chrome 无头模式转码为 PNG；多张时 PNG 优先并按文件名取第一张），泛洪去除白底后按 6 个部件多边形（头 / 身 / 左右臂 / 左右腿）切分，用带掩膜双线性降采样打包为图集与 libgdx `.atlas`，并生成含 `idle / win / attack / hit / ko / skill1 / skill2 / skill3` 动画的 Spine 4.2 JSON 骨架：
+- **多部件角色骨架（全部 119 位英雄）**：`scripts/build-spine-heroes.mjs` 读取各英雄 `assets/heroes/<英雄id>/model2d/` 下的 2D 原型图（PNG 直接手写解码；JPG / WebP 经 `scripts/browser-image.mjs` 调用本机 Edge / Chrome 无头模式转码为 PNG；多张时 PNG 优先并按文件名取第一张），背景处理分两种：白底原型图走泛洪去白底，自带透明通道的抠图 PNG（如狄仁杰）保留原 alpha 与半透明边缘；随后按 6 个部件多边形（头 / 身 / 左右臂 / 左右腿）切分，用带掩膜双线性降采样打包为图集与 libgdx `.atlas`，并生成含 `idle / win / attack / hit / ko / skill1 / skill2 / skill3` 动画的 Spine 4.2 JSON 骨架：
   - `assets/spine/<英雄id>/`：`<英雄id>.png`（图集贴图）· `<英雄id>.atlas` · `<英雄id>.json` · `data.js`（把 atlas 文本与骨架 JSON 包成 `window.WordDuelSpineData[<英雄id>]`，方便 `file://` 直接加载）。
-  - 三档技能动画按各英雄的技能形态分别设计：**刘禅** `skill1` 小霸王护盾（持盾肩撞突进）/ `skill2` 机关魔爪（长距擒拿突进）/ `skill3` 暴走熊猫（跃起回旋砸地）；**后羿**（按游戏中真实技能动作）`skill1` 多重箭矢（原地开弓、连续两轮拉弓齐射，每轮松弦身体后坐）/ `skill2` 落日余晖（原地压低身形后双臂举弓向天召唤日之塔，随后俯身压弓指向目标）/ `skill3` 灼日之矢（原地深蹲满弓蓄力，松弦射出后被强烈后坐力推退）；**鲁班七号**（按游戏中真实技能动作）`skill1` 河豚手雷（左臂后摆蓄力、上步轮臂抛出并轻跳跟随）/ `skill2` 无敌鲨嘴炮（站稳架炮向前轰击，强烈后坐力把身体推退后滑）/ `skill3` 空中支援（抬头举手指天召唤河豚飞艇，小跳挥臂指挥后落地待命）。
-  - 重新生成：`node scripts/build-spine-heroes.mjs`（可加英雄 id 只生成指定英雄）；`SPINE_PREVIEW=1` 额外输出 `<英雄id>-parts-preview.png` 部件着色预览图用于检查切分，`SPINE_PREVIEW_DIR` 可指定预览输出目录（预览图仅作检查用，无需随仓库分发）。
-- **其他英雄的战牌骨架**：运行时用 `WordDuelAssets.portrait(hero)` 立绘在离屏 Canvas 绘制成盾形「战牌」贴图（360×452），并创建单插槽 Spine 骨架（`idle / attack / skill / hit / ko / win` 动画集，`skill` 为单段技能）。立绘不可用时退回头像或字母。若战牌骨架收到 `skill1/2/3` 请求会自动回退播放 `skill`。
+  - 三档技能动画按各英雄的技能形态分别设计：**刘禅**（按游戏实机技能视频）`skill1` 小霸王护盾（撑起包住全身的青金球形能量护盾 → 俯身顶盾前冲 → 高高跃起 → 双拳砸地冲击，落地后再短暂回盾）/ `skill2` 机关魔爪（左臂金色机关爪后摆蓄力，齿轮高速旋转并伸长化作巨型飞拳轰出，命中定格后收回）/ `skill3` 暴走熊猫（双臂张开原地高速翻转旋转成旋风，停转后爆气收势）；**后羿**（按游戏中真实技能动作）`skill1` 多重箭矢（原地开弓、连续两轮拉弓齐射，每轮松弦身体后坐）/ `skill2` 落日余晖（原地压低身形后双臂举弓向天召唤日之塔，随后俯身压弓指向目标）/ `skill3` 灼日之矢（原地深蹲满弓蓄力，松弦射出后被强烈后坐力推退）；**鲁班七号**（按游戏中真实技能动作）`skill1` 河豚手雷（左臂后摆蓄力、上步轮臂抛出并轻跳跟随）/ `skill2` 无敌鲨嘴炮（站稳架炮向前轰击，强烈后坐力把身体推退后滑）/ `skill3` 空中支援（抬头举手指天召唤河豚飞艇，小跳挥臂指挥后落地待命）；**狄仁杰**（按游戏中真实技能动作，半身像无腿，下摆左右两片腰甲充当 legL / legR）`skill1` 六令追凶（持卷轴右臂后摆蓄力，连续两次向前甩出令牌，身体先后撤再前送）/ `skill2` 逃脱（下沉蓄力后原地旋身——用 scaleX 翻转模拟高速转身——同时向后滑步闪开再滑回，双臂张开收势）/ `skill3` 王朝密令（举臂把卷轴高扬蓄力，猛地前甩掷出密令，左手前指锁定，身体被反作用力推得后仰再回正）。
+  - 英雄专属技能形态特效：`app.js` 的 `spawnSignatureFx`（`SIGNATURE_FX` 已配置 `liu-shan` 与 `di-renjie`）在技能触发瞬间往 `#battle-fx` 挂载 `.sig-fx.sig-fx--<英雄>.sig-fx--<前缀>-<档位>`，配合骨架动作——**刘禅**（`.sig-fx--liushan`）：一档 `.sig-bubble`（青金球形能量护盾：径向渐变球体 + 内环 + 高光，约 1.1s；在 0.42s 砸地瞬间破裂消失、落地后短暂回盾再淡出）+ `.sig-quake`（落地冲击环，0.38s 起）；二档 `.sig-rotor`（金色旋转机关爪环）+ `.sig-rush`（前冲气浪线）；三档 `.sig-tornado`（多层旋转青金环 + 旋风漏斗，0.12s 起约 1s）+ `.sig-aura`（收尾金色爆气，0.96s 起）；**狄仁杰**（`.sig-fx--derenjie`）：一档 `.sig-gold-ring`（手部金色光圈）+ `.sig-fan`（两轮各 3 道红 / 蓝 / 金令牌呈扇形甩出，对应 0.25s / 0.55s 两次甩臂）；二档 `.sig-gold-ring--big`（净化金环）+ `.sig-burst`（8 道令牌环爆飞散）；三档 `.sig-decree`（金色「令」字密令带拖尾直飞对手，0.34s 起）。样式位于 `styles.css` 末尾「英雄专属技能形态特效」区块，按左右锚点（23.5% / 76.5%）与 `--sig-dir` 镜像定位，1.9s 后自动移除。
+  - **其余 115 位英雄的通用自动骨架**：`assets/heroes/opt/<编号>.jpg`（720×331 官方带背景宣传图，编号对应 `assets/heroes/portraits.js`）先用人物分割模型（BiRefNet-lite ONNX，`onnxruntime-node` + `sharp` 批处理，截断到最大连通域并剔除碎块、边缘柔化）抠成透明 PNG 存入 `assets/heroes/<英雄id>/model2d/<英雄名>_<称号>.png`；构建脚本在读取透明 PNG 后按前景包围盒自动推导 `head / armL / armR / legL / legR / body` 六个部件与骨骼枢轴（头=顶部 36% 高度区域，左右臂=中段两侧，左右下摆=底部 28% 按前景中位分界，身体=其余；某侧区域为空时从骨骼附近取小块前景兜底），并按英雄 `role` 自动选用 6 套通用职业三档技能动画：**射手**（连珠快射 / 后跃齐射 / 贯穿一击）、**法师**（秘术弹 / 浮空吟唱 / 终焉咏唱）、**刺客**（闪身突刺 / 回旋斩 / 绝影连斩）、**战士**（重斩 / 冲锋斩 / 崩山击）、**坦克**（钢铁盾撞 / 震地 / 不动如山）、**辅助**（祈福 / 净化之环 / 召唤仪式）；三档时长同样为 1.05s / 1.3s / 1.45s，`motionScale` 按角色高度自适应。逐英雄定制的 4 位（刘禅 / 后羿 / 鲁班七号 / 狄仁杰）仍在 `HERO_CONFIGS` 中显式配置并优先生效。
+  - 重新生成：`node scripts/build-spine-heroes.mjs`（构建全部可用英雄并刷新 `assets/spine/rigs.js` 骨架清单；可加英雄 id 只生成指定英雄）；`SPINE_PREVIEW=1` 额外输出 `<英雄id>-parts-preview.png` 部件着色预览图用于检查切分，`SPINE_PREVIEW_DIR` 可指定预览输出目录（预览图仅作检查用，无需随仓库分发）。
+- **无原型图英雄的战牌骨架**：运行时用 `WordDuelAssets.portrait(hero)` 立绘在离屏 Canvas 绘制成盾形「战牌」贴图（360×452），并创建单插槽 Spine 骨架（`idle / attack / skill / hit / ko / win` 动画集，`skill` 为单段技能）。立绘不可用时退回头像或字母。若战牌骨架收到 `skill1/2/3` 请求会自动回退播放 `skill`。页面加载 `assets/spine/rigs.js`（`window.WordDuelSpineRigs` 列出所有已构建骨架的英雄 id），`spine-stage.js` 据此决定走角色骨架还是战牌骨架；目前仅剩没有原型图的「元流之子」使用战牌骨架。
 - **降级策略**：运行时或骨架加载失败 / 尚未完成时，舞台展示 CSS 立绘降级层（`#battle-fallback-p1/p2`）与降级动画；加载完成后自动淡出并由 Canvas 骨架接管。顶部舞台通过 `is-spine-ready / is-spine-loading / is-spine-failed` 类名反映状态，`window.WordDuelSpineStage.getState()` 可查询实时状态。
-- **演出时序**：答对普攻 → 攻击方 `attack`，约 250ms 后受击方 `hit`，HP 归零追加 `ko`；连对 2 / 3 / 4 题 → 攻击方依次播放 `skill1`（约 1.05s）/ `skill2`（约 1.3s）/ `skill3`（约 1.45s），分别在约 420 / 460 / 540ms 后受击方 `hit`，技能收尾与骨架时长对齐（`app.js` 的 `SKILL_END_DELAYS` 为 1080 / 1300 / 1450ms）（`WordDuelSpineStage.attack(playerIndex, tier, knockout)` 的 `tier` 为 1 / 2 / 3，传 `true` 等价于单段 `skill`）；结算 → 胜者循环 `win`；新题开始 / 回到待机 → 重置为 `idle`。对局中的伤害数字、斩击、冲击星芒、连击横幅、必杀 cut-in、技能名播报与 K.O. 冲击同样挂载在 `#battle-fx` 内，并按左右角色锚点（舞台宽度 23.5% / 76.5%）定位。
+- **演出时序**：答对普攻 → 攻击方 `attack`，约 250ms 后受击方 `hit`，HP 归零追加 `ko`；连对 2 / 3 / 4 题 → 攻击方依次播放 `skill1`（后羿/鲁班约 1.05s，刘禅约 1.12s）/ `skill2`（约 1.3–1.4s）/ `skill3`（约 1.45–1.52s），分别在约 420 / 460 / 540ms 后受击方 `hit`，技能收尾与骨架时长对齐（`app.js` 的 `SKILL_END_DELAYS` 为 1120 / 1400 / 1500ms）（`WordDuelSpineStage.attack(playerIndex, tier, knockout)` 的 `tier` 为 1 / 2 / 3，传 `true` 等价于单段 `skill`）；结算 → 胜者循环 `win`；新题开始 / 回到待机 → 重置为 `idle`。对局中的伤害数字、斩击、冲击星芒、连击横幅、必杀 cut-in、技能名播报与 K.O. 冲击同样挂载在 `#battle-fx` 内，并按左右角色锚点（舞台宽度 23.5% / 76.5%）定位。
 - **响应式与首屏自适应**：桌面端（>1000px）页面固定为 `100dvh` 一屏展示、不出现纵向滚动条：顶部通栏对战舞台占 `clamp(214px, 32vh, 360px)`（1440×900 约 288px、1920×1080 约 346px、1366×768 约 227px），其下三列为「左玩家 / 中答题 / 右玩家」（列宽 `0.68fr / 2.1fr / 0.68fr`，玩家卡最小 190px）；选手卡片紧凑排布、只显示头像 + 名称，不再放置全身立绘。矮屏（≤1010px / ≤820px / ≤760px 高）与窄桌面（1001–1180px 宽）再逐档收紧字号与间距，始终保持选项行 ≥64px、题面与页脚不被裁切。≤1000px 变为「顶部舞台 → 双玩家卡片并排 → 答题区」；≤700px 进一步压缩舞台高度、名牌与技能进度密度，保持无横向滚动和移动端触控尺寸。
 
 ## 性能基准
@@ -121,7 +123,7 @@ node scripts/perf-bench.mjs
 - 素材放到对应英雄目录即可生效：
   - 语音：`assets/heroes/<英雄id>/audio/`（如 `assets/heroes/lu-ban/audio/`），文件名含 select / skill / hit / win 等关键字会映射到对应事件；只有一个文件时默认作为选择语音。
   - 技能贴图：`assets/heroes/<英雄id>/skills/`（如 `assets/heroes/lu-ban/skills/`），文件名含 basic / skill 等关键字会映射到普攻 / 大招贴图；只有一个文件时默认作为大招贴图。
-  - 2D 模型原型图：`assets/heroes/<英雄id>/model2d/`（如 `assets/heroes/hou-yi/model2d/`、`assets/heroes/lu-ban/model2d/`、`assets/heroes/liu-shan/model2d/`），用于存放生成 Spine 动作骨架的 2D 原型立绘（每个英雄目录已预建该子目录，`.gitkeep` 占位）。`node scripts/build-spine-heroes.mjs` 会自动读取该目录下第一张原型图（PNG 优先；JPG / WebP 会通过本机 Edge / Chrome 无头模式转码）生成骨架；此目录不参与页面运行时加载。已配置角色的原型图：后羿 `hou-yi/model2d/后羿_半神之弓_其他.jpg`、鲁班七号 `lu-ban/model2d/鲁班七号_机关造物_Q版.png`、刘禅 `liu-shan/model2d/刘禅_暴走机关_Q版.png`。
+  - 2D 模型原型图：`assets/heroes/<英雄id>/model2d/`（如 `assets/heroes/hou-yi/model2d/`、`assets/heroes/lu-ban/model2d/`、`assets/heroes/liu-shan/model2d/`），用于存放生成 Spine 动作骨架的 2D 原型立绘（每个英雄目录已预建该子目录，`.gitkeep` 占位）。`node scripts/build-spine-heroes.mjs` 会自动读取该目录下第一张原型图（PNG 优先；JPG / WebP 会通过本机 Edge / Chrome 无头模式转码）生成骨架；此目录不参与页面运行时加载。已配置角色的原型图：后羿 `hou-yi/model2d/后羿_半神之弓_其他.jpg`、鲁班七号 `lu-ban/model2d/鲁班七号_机关造物_Q版.png`、刘禅 `liu-shan/model2d/刘禅_暴走机关_Q版.png`、狄仁杰 `di-renjie/model2d/狄仁杰_断案大师.png`（由带背景宣传图手工描边抠出的透明 PNG）；其余 115 位英雄的原型图均为从 `assets/heroes/opt/<编号>.jpg` 自动抠出的透明 PNG（`<英雄名>_<称号>.png`）。
 - 新增素材后运行 `node scripts/build-hero-assets.mjs` 重新生成 `assets/heroes/manifest.js`。
 
 ## 选择词库
@@ -204,7 +206,10 @@ Word/
 │  ├─ spine-canvas.min.js  官方 Spine Canvas 4.2.42 运行时（IIFE，约 162 KB）
 │  ├─ liu-shan/            刘禅多部件角色骨架（图集 / atlas / json / data.js）
 │  ├─ hou-yi/              后羿多部件角色骨架（6 部件 + 三档技能动画）
-│  └─ lu-ban/              鲁班七号多部件角色骨架（6 部件 + 三档技能动画）
+│  ├─ lu-ban/              鲁班七号多部件角色骨架（6 部件 + 三档技能动画）
+│  ├─ di-renjie/           狄仁杰多部件角色骨架（半身像 6 部件 + 三档技能动画）
+│  ├─ rigs.js              骨架清单（window.WordDuelSpineRigs，构建脚本自动生成）
+│  └─ <其他英雄id>/         其余 115 位英雄的通用多部件骨架（6 部件 + 按职业选用的三档技能动画）
 ├─ assets/heroes/<英雄id>/ 各英雄素材目录（共 120 个）
 │  ├─ audio/               语音（select / skill / hit / win）
 │  ├─ skills/              技能贴图（basic / skill）
@@ -212,7 +217,8 @@ Word/
 ├─ assets/wordbank/
 │  └─ textbook.js          人教版初中英语教材词库（年级 / 学期 / 单元 / 音标 / 词性）
 ├─ scripts/build-hero-assets.mjs  扫描英雄语音 / 技能贴图并生成 assets/heroes/manifest.js
-├─ scripts/build-spine-heroes.mjs 从 model2d 原型图生成刘禅 / 后羿 / 鲁班七号 Spine 骨架、图集与 data.js
+├─ scripts/build-spine-heroes.mjs 从 model2d 原型图生成全部 119 位英雄的 Spine 骨架、图集、data.js 与 rigs.js 清单（4 位定制 + 115 位按 role 自动配置）
+├─ assets/heroes/opt/      英雄原型图（带背景宣传图 720×331，按编号存放大图与 thumb 缩略图），供自动抠图生成 model2d 透明 PNG
 ├─ scripts/browser-image.mjs      无头 Edge/Chrome 图片转码（JPG / WebP → PNG，供骨架脚本读取非 PNG 原型图）
 ├─ scripts/png-utils.mjs          手写 PNG 解码 / 编码工具（供骨架脚本使用，无第三方依赖）
 ├─ scripts/optimize-assets.mjs    生成轻量背景图与英雄立绘 / 缩略图（Canvas 编码，无需图像库）
@@ -260,7 +266,7 @@ node tests/browser-smoke.mjs
 | `WORD_DUEL_URL` | 待测页面地址，默认 `http://127.0.0.1:8765/index.html` |
 | `WORD_DUEL_SHOTS` | 测试截图输出目录，默认在系统临时目录下 |
 
-测试覆盖：内置词库加载、5 题完整对局、键盘与点击两种抢答方式、答错锁定、对手补答、3 秒超时、双方答错、同时抢答、HP 与伤害、顶部 Spine 对战舞台就绪、后羿 / 鲁班七号 / 刘禅多部件角色骨架与战牌骨架加载、攻击/受击骨架动画切换、三档技能（连对 2 / 3 / 4 题分别触发 `skill1 / skill2 / skill3` 动画、对应技能名与分镜档位、连击进度 `技能 N / 4`）、特效挂载在舞台内并按角色锚点定位、攻击光束/冲击星芒/伤害数字/拳皇式顿帧击飞、必杀分镜与镜头推近（cut-in 完整位于对战舞台内）、攻击音效合成与音效开关、选项放大尺寸、题间进度、结算数据与焦点、再来一局、对局中顶栏锁定、按教材选择年级/学期/单元与回显（含 textbook.js 懒加载与加载中提示）、题面音标词性展示、拼写补全模式（模式切换与持久化、释义/音标展示、单字母空缺槽与四选一唯一性、5 秒倒计时与超时、答错锁定、补全命中、结算填回单词、移动端布局与截图）、粘贴导入校验、CSV 文件上传、JSON 预览、恢复内置词库、Enter 开始、Esc 关闭弹窗、首屏不请求教材词库与原始大图、英雄图片走优化资源、英雄语音与技能贴图、平板和手机布局（舞台在上、卡片并排、答题区在下）以及触屏点选。
+测试覆盖：内置词库加载、5 题完整对局、键盘与点击两种抢答方式、答错锁定、对手补答、3 秒超时、双方答错、同时抢答、HP 与伤害、顶部 Spine 对战舞台就绪、后羿 / 鲁班七号 / 刘禅 / 狄仁杰多部件角色骨架与战牌骨架加载、攻击/受击骨架动画切换、三档技能（连对 2 / 3 / 4 题分别触发 `skill1 / skill2 / skill3` 动画、对应技能名与分镜档位、连击进度 `技能 N / 4`；刘禅三档专属形态特效 `.sig-bubble / .sig-rotor / .sig-tornado` 与狄仁杰三档专属特效 `.sig-fan / .sig-burst / .sig-decree` 挂载于 `#battle-fx` 且其他英雄不挂载）、特效挂载在舞台内并按角色锚点定位、攻击光束/冲击星芒/伤害数字/拳皇式顿帧击飞、必杀分镜与镜头推近（cut-in 完整位于对战舞台内）、攻击音效合成与音效开关、选项放大尺寸、题间进度、结算数据与焦点、再来一局、对局中顶栏锁定、按教材选择年级/学期/单元与回显（含 textbook.js 懒加载与加载中提示）、题面音标词性展示、拼写补全模式（模式切换与持久化、释义/音标展示、单字母空缺槽与四选一唯一性、5 秒倒计时与超时、答错锁定、补全命中、结算填回单词、移动端布局与截图）、粘贴导入校验、CSV 文件上传、JSON 预览、恢复内置词库、Enter 开始、Esc 关闭弹窗、首屏不请求教材词库与原始大图、英雄图片走优化资源、英雄语音与技能贴图、平板和手机布局（舞台在上、卡片并排、答题区在下）以及触屏点选。
 
 ## 可调整的常量
 

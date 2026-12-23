@@ -3,9 +3,10 @@
  *
  * 方案说明：
  *   - 使用官方 Spine Runtimes 的 Canvas 运行时（assets/spine/spine-canvas.min.js，4.2.42）。
- *   - 刘禅（liu-shan）使用 scripts/build-spine-heroes.mjs 从 Q 版立绘切分生成的 6 部件骨架
- *     （头 / 身体 / 左右机关臂 / 双腿），带 idle / attack / skill / hit / ko / win 动画。
- *   - 其余英雄没有独立骨架资源时，运行时把英雄立绘绘制成盾形战牌贴图，再套用同一套
+ *   - 已构建角色骨架的英雄（assets/spine/<id>/data.js，清单见 assets/spine/rigs.js：刘禅 / 后羿 / 鲁班七号 / 狄仁杰
+ *     四位定制 + 其余 115 位按职业自动配置）使用 scripts/build-spine-heroes.mjs 切分生成的 6 部件骨架
+ *     （头 / 身体 / 左右臂 / 双腿），带 idle / attack / skill1 / skill2 / skill3 / hit / ko / win 动画。
+ *   - 没有独立骨架资源的英雄（如无原型图的元流之子）运行时把英雄立绘绘制成盾形战牌贴图，再套用同一套
  *     Spine 骨骼动画（idle / attack / skill / hit / ko / win）参与顶部对战演出。
  *   - 运行时与骨架数据按需懒加载；加载中或失败时显示 DOM 降级立绘，不影响答题流程。
  *
@@ -25,7 +26,15 @@
 
   var RUNTIME_URL = 'assets/spine/spine-canvas.min.js';
   // 已切分生成独立多部件角色骨架的英雄（其余英雄走“盾形战牌”单 slot 骨架）
-  var CHARACTER_RIG_IDS = { 'liu-shan': true, 'hou-yi': true, 'lu-ban': true };
+  // assets/spine/rigs.js 由 scripts/build-spine-heroes.mjs 生成，列出全部已构建骨架的英雄
+  var CHARACTER_RIG_IDS = { 'liu-shan': true, 'hou-yi': true, 'lu-ban': true, 'di-renjie': true };
+  if (root.WordDuelSpineRigs) {
+    for (var rigId in root.WordDuelSpineRigs) {
+      if (Object.prototype.hasOwnProperty.call(root.WordDuelSpineRigs, rigId) && root.WordDuelSpineRigs[rigId]) {
+        CHARACTER_RIG_IDS[rigId] = true;
+      }
+    }
+  }
   // 技能档位（连对 2 / 3 / 4 题）对应的命中延迟（毫秒）：与动画关键姿态的冲击帧对齐
   var SKILL_TIER_HIT_DELAY = { 1: 420, 2: 460, 3: 540 };
   var RUNTIME_TIMEOUT_MS = 9000;

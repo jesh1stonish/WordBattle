@@ -1,0 +1,47 @@
+zhu-ba-jie.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 833, 230
+  size: 180, 89
+  orig: 180, 89
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 348
+  size: 146, 89
+  orig: 146, 89
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 529, 226
+  orig: 529, 226
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 520, 230
+  size: 169, 108
+  orig: 169, 108
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 691, 230
+  size: 140, 108
+  orig: 140, 108
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 230
+  size: 516, 116
+  orig: 516, 116
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,47 @@
+yao.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 153, 124
+  size: 106, 92
+  orig: 106, 92
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 124
+  size: 149, 92
+  orig: 149, 92
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 372, 2
+  size: 258, 116
+  orig: 258, 116
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 632, 2
+  size: 140, 112
+  orig: 140, 112
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 774, 2
+  size: 136, 112
+  orig: 136, 112
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 368, 120
+  orig: 368, 120
+  offset: 0, 0
+  index: -1

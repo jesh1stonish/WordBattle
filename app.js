@@ -1381,16 +1381,62 @@ function heroPortrait(hero) {
     }, 1700);
   }
 
+  /* 英雄专属技能形态特效：在骨架动作之外补齐标志性视觉
+   * 刘禅：skill1 青金球形能量护盾 + 砸地冲击环；skill2 金色机关爪旋环 + 飞拳气浪；
+   *       skill3 青色龙卷风 + 收尾金色爆气
+   * 狄仁杰：skill1 六令追凶两轮扇形令牌；skill2 逃脱旋身八道令牌环爆 + 净化金环；
+   *         skill3 王朝密令掷出金色「令」字密令 */
+  var SIGNATURE_FX = { 'liu-shan': true, 'di-renjie': true };
+
+  function repeatTokenMarkup(count) {
+    var html = '';
+    for (var i = 0; i < count; i += 1) html += '<i></i>';
+    return html;
+  }
+
+  function spawnSignatureFx(attackerIndex, hero, tier) {
+    if (!hero || !SIGNATURE_FX[hero.id]) return;
+    dom.arena.querySelectorAll('.sig-fx').forEach(function (node) { node.remove(); });
+    var isDi = hero.id === 'di-renjie';
+    var style = isDi ? 'derenjie' : 'liushan';
+    var root = document.createElement('div');
+    root.className = 'sig-fx sig-fx--' + (attackerIndex === 0 ? 'p1' : 'p2') +
+      ' sig-fx--' + style + ' sig-fx--' + (isDi ? 'di' : 'liushan') + '-' + tier;
+    root.setAttribute('aria-hidden', 'true');
+    applyFxVars(root, hero);
+    root.style.setProperty('--sig-dir', attackerIndex === 0 ? '1' : '-1');
+    if (isDi) {
+      if (tier === 1) {
+        root.innerHTML = '<span class="sig-gold-ring"></span><span class="sig-fan">' + repeatTokenMarkup(6) + '</span>';
+      } else if (tier === 2) {
+        root.innerHTML = '<span class="sig-gold-ring sig-gold-ring--big"></span><span class="sig-burst">' + repeatTokenMarkup(8) + '</span>';
+      } else {
+        root.innerHTML = '<span class="sig-gold-ring sig-gold-ring--big"></span><span class="sig-decree"></span>';
+      }
+    } else if (tier === 1) {
+      root.innerHTML = '<span class="sig-bubble"></span><span class="sig-quake"></span>';
+    } else if (tier === 2) {
+      root.innerHTML = '<span class="sig-rotor"></span><span class="sig-rush"><i></i><i></i><i></i><i></i></span>';
+    } else {
+      root.innerHTML = '<span class="sig-tornado"><i></i><i></i><i></i><i></i></span><span class="sig-aura"></span>';
+    }
+    appendBattleFx(root);
+    window.setTimeout(function () { root.remove(); }, 1900);
+  }
+
   /* 必杀演出节奏（按技能档位）：蓄力 / 分镜 → 突进释放 → 顿帧爆裂 → 收尾
    * 档位与连对题数对应：1 档 = 连对 2 题，2 档 = 连对 3 题，3 档 = 连对 4 题（封顶） */
   var SKILL_STRIKE_DELAYS = { 1: 330, 2: 370, 3: 440 };
   var SKILL_IMPACT_DELAYS = { 1: 420, 2: 460, 3: 540 };
-  // 与骨架技能动画时长对齐：后羿/鲁班 skill1 1.05s、skill2 1.3s、skill3 1.45s
-  var SKILL_END_DELAYS = { 1: 1080, 2: 1300, 3: 1450 };
+  // 与骨架技能动画时长对齐：后羿/鲁班 skill1 1.05s、skill2 1.3s、skill3 1.45s；刘禅 1.12s / 1.4s / 1.52s
+  var SKILL_END_DELAYS = { 1: 1120, 2: 1400, 3: 1500 };
+
+  var activeSkillSeq = 0;
 
   function triggerSkill(attackerIndex, defenderIndex, tier) {
     var hero = state.heroes[attackerIndex];
     if (!hero) return;
+    var skillSeq = ++activeSkillSeq;
     var skillTier = Math.max(1, Math.min(3, tier || 1));
     var strikeDelay = SKILL_STRIKE_DELAYS[skillTier];
     var impactDelay = SKILL_IMPACT_DELAYS[skillTier];
@@ -1399,7 +1445,12 @@ function heroPortrait(hero) {
     var attackerEls = playerEls[attackerIndex];
     var defenderEls = playerEls[defenderIndex];
     var defenderState = state.players[defenderIndex];
+    // 新技能开始：清理上一次技能残留在双方卡片上的演出类名（旧的收尾定时器会因序号不匹配而跳过）
+    playerEls.forEach(function (els) {
+      els.fighter.classList.remove('is-attacking', 'is-skill-charge', 'is-skill-release', 'is-hit', 'is-skill-hit');
+    });
     spinBattleAttack(attackerIndex, skillTier, !!(defenderState && defenderState.hp <= 0));
+    spawnSignatureFx(attackerIndex, hero, skillTier);
 
     // 镜头推近 / 聚焦攻击方 + 锁定页面滚动
     dom.arena.classList.remove('is-cinematic', 'is-cam-p1', 'is-cam-p2', 'is-skill-shake', 'is-hit-shake');
@@ -1411,10 +1462,12 @@ function heroPortrait(hero) {
     void attackerEls.fighter.offsetWidth;
     attackerEls.fighter.classList.add('is-skill-charge');
 
+    (dom.battleFx || dom.arena).querySelectorAll('.skill-cutin').forEach(function (node) { node.remove(); });
     spawnSkillCutin(attackerIndex, hero, skillTier);
 
     // 第一拍：分镜切入完成，白闪瞬间突进 + 释放技能
     window.setTimeout(function () {
+      if (skillSeq !== activeSkillSeq) return;
       attackerEls.fighter.classList.remove('is-skill-charge');
       var cutin = (dom.battleFx || dom.arena).querySelector('.skill-cutin');
       if (cutin) cutin.classList.add('is-strike');
@@ -1433,6 +1486,7 @@ function heroPortrait(hero) {
 
     // 第二拍：命中顿帧 + 击飞 + 爆裂 + 侧光
     window.setTimeout(function () {
+      if (skillSeq !== activeSkillSeq) return;
       defenderEls.fighter.classList.add('is-skill-hit');
       spawnDamage(defenderIndex, true, attackerIndex);
       spawnImpact(defenderIndex, true, attackerIndex);
@@ -1447,6 +1501,7 @@ function heroPortrait(hero) {
 
     // 收尾：还原镜头与状态
     window.setTimeout(function () {
+      if (skillSeq !== activeSkillSeq) return;
       attackerEls.fighter.classList.remove('is-attacking', 'is-skill-charge', 'is-skill-release');
       defenderEls.fighter.classList.remove('is-hit', 'is-skill-hit');
       dom.arena.classList.remove('is-cinematic', 'is-cam-p1', 'is-cam-p2', 'is-skill-shake', 'is-hit-shake');

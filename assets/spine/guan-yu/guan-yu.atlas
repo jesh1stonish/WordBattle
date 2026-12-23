@@ -1,0 +1,47 @@
+guan-yu.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 147, 129
+  size: 191, 93
+  orig: 191, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 340, 129
+  size: 191, 93
+  orig: 191, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 345, 125
+  orig: 345, 125
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 129
+  size: 143, 113
+  orig: 143, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 743, 2
+  size: 144, 113
+  orig: 144, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 349, 2
+  size: 392, 119
+  orig: 392, 119
+  offset: 0, 0
+  index: -1

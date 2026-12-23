@@ -1,0 +1,47 @@
+lan.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 338, 135
+  size: 167, 92
+  orig: 167, 92
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 507, 135
+  size: 194, 67
+  orig: 194, 67
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 396, 131
+  orig: 396, 131
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 135
+  size: 167, 112
+  orig: 167, 112
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 171, 135
+  size: 165, 112
+  orig: 165, 112
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 400, 2
+  size: 460, 120
+  orig: 460, 120
+  offset: 0, 0
+  index: -1

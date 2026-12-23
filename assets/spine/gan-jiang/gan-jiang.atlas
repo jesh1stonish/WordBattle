@@ -1,0 +1,47 @@
+gan-jiang.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 665, 2
+  size: 126, 78
+  orig: 126, 78
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 530, 2
+  size: 133, 78
+  orig: 133, 78
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 181, 2
+  size: 215, 97
+  orig: 215, 97
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 398, 2
+  size: 89, 95
+  orig: 89, 95
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 489, 2
+  size: 39, 95
+  orig: 39, 95
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 177, 102
+  orig: 177, 102
+  offset: 0, 0
+  index: -1

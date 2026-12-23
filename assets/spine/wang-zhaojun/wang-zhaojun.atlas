@@ -1,0 +1,47 @@
+wang-zhaojun.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 598, 2
+  size: 167, 88
+  orig: 167, 88
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 767, 2
+  size: 141, 88
+  orig: 141, 88
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 225, 128
+  orig: 225, 128
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 368, 2
+  size: 113, 107
+  orig: 113, 107
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 483, 2
+  size: 113, 107
+  orig: 113, 107
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 229, 2
+  size: 137, 115
+  orig: 137, 115
+  offset: 0, 0
+  index: -1

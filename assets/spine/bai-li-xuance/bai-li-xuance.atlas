@@ -1,0 +1,47 @@
+bai-li-xuance.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 498, 2
+  size: 49, 83
+  orig: 49, 83
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 424, 2
+  size: 72, 93
+  orig: 72, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 152, 236
+  orig: 152, 236
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 549, 2
+  size: 80, 75
+  orig: 80, 75
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 355, 2
+  size: 67, 113
+  orig: 67, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 156, 2
+  size: 197, 119
+  orig: 197, 119
+  offset: 0, 0
+  index: -1

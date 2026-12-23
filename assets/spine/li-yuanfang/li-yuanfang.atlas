@@ -1,0 +1,47 @@
+li-yuanfang.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 515, 2
+  size: 179, 93
+  orig: 179, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 696, 2
+  size: 176, 93
+  orig: 176, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 245, 2
+  size: 178, 115
+  orig: 178, 115
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 874, 2
+  size: 53, 91
+  orig: 53, 91
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 425, 2
+  size: 88, 112
+  orig: 88, 112
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 241, 120
+  orig: 241, 120
+  offset: 0, 0
+  index: -1

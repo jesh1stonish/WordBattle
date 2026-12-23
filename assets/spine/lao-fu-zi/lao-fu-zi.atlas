@@ -1,0 +1,47 @@
+lao-fu-zi.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 249, 361
+  size: 343, 93
+  orig: 343, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 594, 361
+  size: 278, 93
+  orig: 278, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 628, 236
+  orig: 628, 236
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 724, 240
+  size: 245, 113
+  orig: 245, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 361
+  size: 245, 113
+  orig: 245, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 240
+  size: 720, 119
+  orig: 720, 119
+  offset: 0, 0
+  index: -1

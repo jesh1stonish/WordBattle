@@ -1,0 +1,47 @@
+cai-wen-ji.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 367, 130
+  size: 217, 93
+  orig: 217, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 144, 130
+  size: 221, 93
+  orig: 221, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 420, 126
+  orig: 420, 126
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 2, 130
+  size: 140, 113
+  orig: 140, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 763, 2
+  size: 147, 113
+  orig: 147, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 424, 2
+  size: 337, 119
+  orig: 337, 119
+  offset: 0, 0
+  index: -1

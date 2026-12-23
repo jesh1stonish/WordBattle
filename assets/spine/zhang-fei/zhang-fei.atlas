@@ -1,0 +1,47 @@
+zhang-fei.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 279, 123
+  size: 207, 93
+  orig: 207, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 488, 123
+  size: 174, 93
+  orig: 174, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 555, 2
+  size: 347, 116
+  orig: 347, 116
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 158, 123
+  size: 119, 113
+  orig: 119, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 123
+  size: 154, 113
+  orig: 154, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 551, 119
+  orig: 551, 119
+  offset: 0, 0
+  index: -1

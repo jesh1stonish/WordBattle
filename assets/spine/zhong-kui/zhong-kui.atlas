@@ -1,0 +1,47 @@
+zhong-kui.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 223, 240
+  size: 326, 93
+  orig: 326, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 551, 240
+  size: 320, 93
+  orig: 320, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 123
+  size: 643, 115
+  orig: 643, 115
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 647, 123
+  size: 224, 113
+  orig: 224, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 240
+  size: 219, 113
+  orig: 219, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 459, 119
+  orig: 459, 119
+  offset: 0, 0
+  index: -1

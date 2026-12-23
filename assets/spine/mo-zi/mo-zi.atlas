@@ -1,0 +1,47 @@
+mo-zi.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 275, 241
+  size: 249, 93
+  orig: 249, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 241
+  size: 271, 93
+  orig: 271, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 123
+  size: 529, 116
+  orig: 529, 116
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 533, 123
+  size: 222, 113
+  orig: 222, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 757, 123
+  size: 221, 113
+  orig: 221, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 570, 119
+  orig: 570, 119
+  offset: 0, 0
+  index: -1

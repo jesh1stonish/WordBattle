@@ -1,0 +1,47 @@
+ji-xiao-man.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 340, 122
+  size: 153, 91
+  orig: 153, 91
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 155, 122
+  size: 183, 91
+  orig: 183, 91
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 398, 2
+  size: 350, 116
+  orig: 350, 116
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 750, 2
+  size: 156, 110
+  orig: 156, 110
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 122
+  size: 151, 110
+  orig: 151, 110
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 394, 118
+  orig: 394, 118
+  offset: 0, 0
+  index: -1

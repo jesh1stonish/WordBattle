@@ -1,0 +1,47 @@
+da-ji.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 807, 2
+  size: 144, 86
+  orig: 144, 86
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 128
+  size: 92, 86
+  orig: 92, 86
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 335, 124
+  orig: 335, 124
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 692, 2
+  size: 113, 104
+  orig: 113, 104
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 566, 2
+  size: 124, 104
+  orig: 124, 104
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 339, 2
+  size: 225, 111
+  orig: 225, 111
+  offset: 0, 0
+  index: -1

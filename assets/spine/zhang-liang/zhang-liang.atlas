@@ -1,0 +1,47 @@
+zhang-liang.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 256, 222
+  size: 197, 89
+  orig: 197, 89
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 2, 222
+  size: 252, 89
+  orig: 252, 89
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 2
+  size: 413, 218
+  orig: 413, 218
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 719, 2
+  size: 118, 108
+  orig: 118, 108
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 839, 2
+  size: 102, 108
+  orig: 102, 108
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 417, 2
+  size: 300, 115
+  orig: 300, 115
+  offset: 0, 0
+  index: -1

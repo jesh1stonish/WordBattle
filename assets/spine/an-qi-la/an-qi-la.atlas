@@ -1,0 +1,47 @@
+an-qi-la.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 373, 123
+  size: 324, 93
+  orig: 324, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 699, 123
+  size: 220, 93
+  orig: 220, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 477, 2
+  size: 539, 117
+  orig: 539, 117
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 188, 123
+  size: 183, 113
+  orig: 183, 113
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 123
+  size: 184, 113
+  orig: 184, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 473, 119
+  orig: 473, 119
+  offset: 0, 0
+  index: -1

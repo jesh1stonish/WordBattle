@@ -1,0 +1,47 @@
+na-ke-lu-lu.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+legL
+  rotate: false
+  xy: 456, 123
+  size: 130, 93
+  orig: 130, 93
+  offset: 0, 0
+  index: -1
+legR
+  rotate: false
+  xy: 230, 123
+  size: 224, 93
+  orig: 224, 93
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 636, 2
+  size: 359, 116
+  orig: 359, 116
+  offset: 0, 0
+  index: -1
+armL
+  rotate: false
+  xy: 588, 123
+  size: 24, 13
+  orig: 24, 13
+  offset: 0, 0
+  index: -1
+armR
+  rotate: false
+  xy: 2, 123
+  size: 226, 113
+  orig: 226, 113
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 2
+  size: 632, 119
+  orig: 632, 119
+  offset: 0, 0
+  index: -1
