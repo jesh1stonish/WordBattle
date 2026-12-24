@@ -191,6 +191,9 @@ function heroPortrait(hero) {
     playFoot: byId('play-foot'),
     importBtn: byId('import-btn'),
     rulesBtn: byId('rules-btn'),
+    onlineBtn: byId('online-btn'),
+    onlineBtnLabel: byId('online-btn-label'),
+    onlineCtaBtn: byId('online-cta-btn'),
     soundBtn: byId('sound-btn'),
     bankCount: byId('bank-count'),
     resultOverlay: byId('result-overlay'),
@@ -253,6 +256,35 @@ function heroPortrait(hero) {
       closeX: byId('rules-close-x'),
       closeBtn: byId('rules-close-btn')
     },
+    onlineModal: {
+      layer: byId('online-modal'),
+      closeX: byId('online-close-x'),
+      desc: byId('online-desc'),
+      tabs: byId('online-tabs'),
+      panelCreate: byId('online-panel-create'),
+      panelJoin: byId('online-panel-join'),
+      createBtn: byId('online-create-btn'),
+      codeBox: byId('online-code-box'),
+      code: byId('online-code'),
+      copyBtn: byId('online-copy-btn'),
+      codeInput: byId('online-code-input'),
+      joinBtn: byId('online-join-btn'),
+      status: byId('online-status'),
+      lobby: byId('online-lobby'),
+      selfTag: byId('online-self-tag'),
+      selfAvatar: byId('online-self-avatar'),
+      selfName: byId('online-self-name'),
+      peerAvatar: byId('online-peer-avatar'),
+      peerName: byId('online-peer-name'),
+      meta: byId('online-meta'),
+      conn: byId('online-conn'),
+      startBtn: byId('online-start-btn'),
+      wait: byId('online-wait'),
+      pickHeroBtn: byId('online-pick-hero'),
+      serverInput: byId('online-server-input'),
+      leaveBtn: byId('online-leave-btn'),
+      doneBtn: byId('online-done-btn')
+    },
     toast: byId('toast')
   };
 
@@ -276,7 +308,8 @@ function heroPortrait(hero) {
       skillIcon: byId(player.id + '-skill-icon'),
       skillName: byId(player.id + '-skill-name'),
       streak: byId(player.id + '-streak'),
-      streakText: byId(player.id + '-streak-text')
+      streakText: byId(player.id + '-streak-text'),
+      keys: fighter.querySelector('.fighter__keys')
     };
   });
 
@@ -308,6 +341,59 @@ function heroPortrait(hero) {
     firstBloodPlayed: false,
     timers: { intro: null, reveal: null }
   };
+
+  // 联机（WebRTC P2P）状态：seat 0 = 房主，seat 1 = 加入者；每台设备各坐一个座位
+  var online = {
+    active: false,
+    role: null,
+    code: '',
+    session: null,
+    connected: false,
+    rtt: 0,
+    pingTimer: null,
+    pongTimer: null,
+    pingSentAt: 0,
+    heroModalReturn: false,
+    peerHeroKnown: false,
+    hostHeroKnown: false,
+    remoteBankLabel: '',
+    remoteBankCount: 0,
+    remoteMode: '',
+    seq: 0,
+    retries: 0
+  };
+  var onlineTab = 'create';
+  var STORE_PEER_KEY = 'wordduel.peer.v1';
+  var ONLINE_KEYS_OPTION = {
+    KeyA: 0, KeyS: 1, KeyD: 2, KeyF: 3,
+    KeyJ: 0, KeyK: 1, KeyL: 2, Semicolon: 3,
+    Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3
+  };
+  var ONLINE_KEY_LABELS = ['A', 'S', 'D', 'F'];
+
+  function isOnline() {
+    return online.active;
+  }
+
+  function isOnlineHost() {
+    return online.active && online.role === 'host';
+  }
+
+  function isOnlineGuest() {
+    return online.active && online.role === 'guest';
+  }
+
+  function localSeat() {
+    return isOnlineGuest() ? 1 : 0;
+  }
+
+  function bankCountValue() {
+    return isOnlineGuest() && online.remoteBankCount > 0 ? online.remoteBankCount : state.bank.length;
+  }
+
+  function bankLabelValue() {
+    return isOnlineGuest() && online.remoteBankLabel ? online.remoteBankLabel : state.bankLabel;
+  }
 
   var roundSeq = 0;
   var resultVisible = false;
@@ -661,12 +747,13 @@ function heroPortrait(hero) {
   }
 
   function updateBankDisplays() {
-    var count = state.bank.length;
+    var count = bankCountValue();
+    var label = bankLabelValue();
     dom.bankCount.textContent = String(count);
     dom.importBtn.setAttribute('aria-label', '导入单词，当前词库 ' + count + ' 个单词');
-    dom.idleBankInfo.textContent = state.bankLabel + ' · ' + count + ' 个单词';
-    dom.importModal.currentBank.textContent = '当前词库：' + state.bankLabel + ' · ' + count + ' 个单词';
-    dom.resultBank.textContent = '本局词库：' + state.bankLabel + ' · ' + count + ' 个单词 · 共 ' + ROUNDS + ' 题 · 模式：' + modeLabel(state.mode);
+    dom.idleBankInfo.textContent = label + ' · ' + count + ' 个单词';
+    dom.importModal.currentBank.textContent = '当前词库：' + label + ' · ' + count + ' 个单词';
+    dom.resultBank.textContent = '本局词库：' + label + ' · ' + count + ' 个单词 · 共 ' + ROUNDS + ' 题 · 模式：' + modeLabel(state.mode);
   }
 
   function updateTopbarAvailability() {
@@ -675,8 +762,8 @@ function heroPortrait(hero) {
     dom.rulesBtn.setAttribute('aria-disabled', String(locked));
     dom.importBtn.title = locked ? '对局进行中，完成本局后可更换词库' : '导入或更换词库';
     dom.rulesBtn.title = locked ? '对局进行中，完成本局后可查看玩法' : '玩法说明';
-    playerEls.forEach(function (els) {
-      els.pickBtn.hidden = state.phase !== 'idle';
+    playerEls.forEach(function (els, index) {
+      els.pickBtn.hidden = state.phase !== 'idle' || (isOnline() && index !== localSeat());
     });
   }
 
@@ -754,6 +841,7 @@ function heroPortrait(hero) {
     spinBattleReset();
     updateBankDisplays();
     updateTopbarAvailability();
+    refreshOnlineChrome();
   }
 
   function hideResult() {
@@ -797,14 +885,18 @@ function heroPortrait(hero) {
 
   function startQuestionClock(round) {
     var timeLimit = round.timeLimit || roundTimeMs(round.question && round.question.mode);
+    var grace = round.remote ? 0 : (isOnlineHost() ? onlineRttGrace() : 0);
+    var limit = timeLimit + grace;
     round.startedAt = performance.now();
 
-    round.timeoutId = window.setTimeout(function () {
-      round.timeoutId = null;
-      if (state.phase === 'question' && state.round === round && !round.locked) {
-        resolveRound({ type: 'timeout' });
-      }
-    }, timeLimit + 30);
+    if (!round.remote) {
+      round.timeoutId = window.setTimeout(function () {
+        round.timeoutId = null;
+        if (state.phase === 'question' && state.round === round && !round.locked) {
+          resolveRound({ type: 'timeout' });
+        }
+      }, limit + 30);
+    }
 
     // 倒计时数字与圆环以约 20fps 刷新，减少每帧写 DOM 造成的样式计算与重绘
     var UI_INTERVAL_MS = 50;
@@ -813,12 +905,28 @@ function heroPortrait(hero) {
     function tick(now) {
       if (state.phase !== 'question' || state.round !== round || round.locked) return;
       var elapsed = now - round.startedAt;
-      var remaining = Math.max(0, timeLimit - elapsed);
-      if (remaining <= 0) {
+      if (elapsed >= limit) {
         setTimerUI(0, timeLimit);
+        if (round.remote) {
+          if (!round.waitingShown) {
+            round.waitingShown = true;
+            setFoot('none', '时间到！', '等待房主判定…');
+          }
+          return;
+        }
         resolveRound({ type: 'timeout' });
         return;
       }
+      if (round.remote && elapsed >= timeLimit) {
+        if (!round.waitingShown) {
+          round.waitingShown = true;
+          setTimerUI(0, timeLimit);
+          setFoot('none', '时间到！', '等待房主判定…');
+        }
+        round.rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+      var remaining = Math.max(0, timeLimit - elapsed);
       if (now - round.lastUiAt >= UI_INTERVAL_MS) {
         round.lastUiAt = now;
         setTimerUI(remaining, timeLimit);
@@ -828,10 +936,6 @@ function heroPortrait(hero) {
 
     round.rafId = window.requestAnimationFrame(tick);
   }
-
-  /* ------------------------------------------------------------------ */
-  /* 题目渲染                                                            */
-  /* ------------------------------------------------------------------ */
 
   function renderPips(currentIndex) {
     dom.roundPips.replaceChildren();
@@ -863,7 +967,15 @@ function heroPortrait(hero) {
       '玩家 ' + (playerIndex + 1) + ' ' + hero.name + (isSpell ? ' 选择字母：' : ' 选择：') + meaning
     );
     var kbd = document.createElement('kbd');
-    kbd.textContent = player.keyLabels[optionIndex] || String(optionIndex + 1);
+    var localOnline = isOnline() && playerIndex === localSeat();
+    if (isOnline() && !localOnline) {
+      side.classList.add('is-remote-side');
+      side.disabled = true;
+      kbd.textContent = '·';
+    } else {
+      var labels = localOnline ? ONLINE_KEY_LABELS : player.keyLabels;
+      kbd.textContent = labels[optionIndex] || String(optionIndex + 1);
+    }
     side.append(kbd);
     return side;
   }
@@ -889,6 +1001,13 @@ function heroPortrait(hero) {
       row.append(left, text, right);
       dom.options.append(row);
     });
+    if (isOnline()) {
+      dom.options.classList.add('is-online');
+      dom.options.dataset.localSeat = String(localSeat());
+    } else {
+      dom.options.classList.remove('is-online');
+      dom.options.removeAttribute('data-local-seat');
+    }
   }
 
   function fillFoot(title, detail) {
@@ -1203,7 +1322,7 @@ function heroPortrait(hero) {
 
   function openHeroModal(playerIndex) {
     if (activeModal || isGameActive()) return;
-    heroPickerTarget = playerIndex === 1 ? 1 : 0;
+    heroPickerTarget = isOnline() ? localSeat() : (playerIndex === 1 ? 1 : 0);
     renderHeroTabs();
     renderHeroGrid();
     openModal('hero', dom.heroModal.closeX);
@@ -1212,6 +1331,7 @@ function heroPortrait(hero) {
   function selectHeroForPlayer(playerIndex, heroId) {
     var hero = HERO_BY_ID[heroId];
     if (!hero) return;
+    if (isOnline() && playerIndex !== localSeat()) return;
     var other = 1 - playerIndex;
     if (state.heroes[other] && state.heroes[other].id === heroId) {
       showToast('双方不能选择同一英雄。');
@@ -1226,13 +1346,37 @@ function heroPortrait(hero) {
     state.heroes[playerIndex] = hero;
     applyHeroToFighter(playerIndex, hero);
     syncBattleStage();
-    saveHeroSelection();
+    if (isOnline()) {
+      if (online.connected) sendOnline({ t: 'hero', seat: playerIndex, heroId: heroId });
+      updateOnlineLobbyUI();
+    } else {
+      saveHeroSelection();
+    }
     renderHeroTabs();
     syncHeroGridSelection();
     playHeroSound(hero, 'select', 'start');
   }
 
   function randomizeHeroes() {
+    if (isOnline()) {
+      var seat = localSeat();
+      var otherHero = state.heroes[1 - seat];
+      var pick;
+      do {
+        pick = HEROES[Math.floor(Math.random() * HEROES.length)];
+      } while (otherHero && pick.id === otherHero.id);
+      state.heroes[seat] = pick;
+      preloadHeroAssets(pick);
+      preloadHeroAudio(pick);
+      applyHeroToFighter(seat, pick);
+      syncBattleStage();
+      playHeroSound(pick, 'select', 'start');
+      if (online.connected) sendOnline({ t: 'hero', seat: seat, heroId: pick.id });
+      updateOnlineLobbyUI();
+      renderHeroTabs();
+      syncHeroGridSelection();
+      return;
+    }
     var first = HEROES[Math.floor(Math.random() * HEROES.length)];
     var second;
     do {
@@ -1519,6 +1663,15 @@ function heroPortrait(hero) {
 
   function startGame() {
     if (activeModal) return;
+    if (isOnlineGuest()) {
+      if (state.phase === 'result') requestRematch();
+      else showToast('等待房主开始对战…');
+      return;
+    }
+    if (isOnlineHost() && !online.connected) {
+      showToast('还没有对手加入房间。');
+      return;
+    }
     if (state.phase !== 'idle' && state.phase !== 'result') return;
 
     var questions = buildQuestions(state.bank, ROUNDS, Math.random, { mode: state.mode });
@@ -1557,10 +1710,21 @@ function heroPortrait(hero) {
       preloadHeroAudio(hero);
     });
     playGlobalSound('start', 'start');
+    if (isOnlineHost()) {
+      sendOnline({
+        t: 'start',
+        mode: state.mode,
+        bankLabel: state.bankLabel,
+        bankCount: state.bank.length,
+        hostHeroId: state.heroes[0].id,
+        guestHeroId: state.heroes[1].id,
+        total: ROUNDS
+      });
+    }
     beginRound(0);
   }
 
-  function beginRound(index) {
+  function beginRound(index, remote) {
     clearAllTimers();
     state.phase = 'intro';
     state.roundIndex = index;
@@ -1575,7 +1739,11 @@ function heroPortrait(hero) {
     if (dom.battleRound) dom.battleRound.textContent = '第 ' + (index + 1) + ' / ' + ROUNDS + ' 题';
     spinBattleReset();
     showScreen('intro');
+    if (isOnlineHost() && !remote) {
+      sendOnline({ t: 'intro', index: index, total: ROUNDS });
+    }
     updateTopbarAvailability();
+    if (isOnlineGuest()) return;
 
     var expectedIndex = index;
     state.timers.intro = window.setTimeout(function () {
@@ -1606,7 +1774,9 @@ function heroPortrait(hero) {
       lastUiAt: 0,
       timeLimit: roundTimeMs(question.mode),
       rafId: null,
-      timeoutId: null
+      timeoutId: null,
+      remote: false,
+      localSubmitted: false
     };
     state.round = round;
 
@@ -1630,6 +1800,28 @@ function heroPortrait(hero) {
     });
 
     updateTopbarAvailability();
+    refreshOnlineChrome();
+    if (isOnlineHost() && online.connected) {
+      var wireQuestion = {
+        mode: question.mode,
+        word: question.word,
+        meaning: question.meaning,
+        phonetic: question.phonetic || '',
+        pos: question.pos || '',
+        options: question.options.slice()
+      };
+      if (question.mode === 'spell' && question.blank) {
+        wireQuestion.blank = { start: question.blank.start, length: question.blank.length };
+      }
+      sendOnline({
+        t: 'question',
+        id: round.id,
+        index: index,
+        total: ROUNDS,
+        timeLimit: round.timeLimit,
+        question: wireQuestion
+      });
+    }
     startQuestionClock(round);
   }
 
@@ -1652,7 +1844,7 @@ function heroPortrait(hero) {
     if (row) row.classList.add('is-wrong');
   }
 
-  function answer(playerIndex, optionIndex) {
+  function answer(playerIndex, optionIndex, elapsedOverride) {
     if (state.phase !== 'question' || !state.round || state.round.locked) return;
     var round = state.round;
     var question = round.question;
@@ -1661,8 +1853,12 @@ function heroPortrait(hero) {
     if (optionIndex < 0 || optionIndex >= question.options.length) return;
     if (round.wrong[playerIndex]) return;
 
-    var elapsed = performance.now() - round.startedAt;
-    if (elapsed >= round.timeLimit) {
+    var elapsed = typeof elapsedOverride === 'number' ? elapsedOverride : performance.now() - round.startedAt;
+    if (typeof elapsedOverride !== 'number' && elapsed >= round.timeLimit) {
+      if (isOnlineHost()) {
+        setTimerUI(0, round.timeLimit);
+        return;
+      }
       resolveRound({ type: 'timeout' });
       return;
     }
@@ -1681,6 +1877,9 @@ function heroPortrait(hero) {
     refreshStreakUI(playerIndex);
     markWrongChoice(playerIndex, optionIndex, question);
     playSound('wrong');
+    if (isOnlineHost() && online.connected) {
+      sendOnline({ t: 'wrong', round: round.id, player: playerIndex, option: optionIndex });
+    }
 
     if (round.wrong[0] && round.wrong[1]) {
       resolveRound({ type: 'both-wrong', elapsed: elapsed });
@@ -1883,6 +2082,205 @@ function heroPortrait(hero) {
     }, 1120);
   }
 
+  function applyCorrectOutcome(round, attacker, elapsed) {
+    var defender = 1 - attacker;
+    var attackerState = state.players[attacker];
+    var defenderState = state.players[defender];
+    attackerState.correct += 1;
+    attackerState.totalTime += elapsed;
+    attackerState.streak += 1;
+    attackerState.combo += 1;
+    attackerState.bestStreak = Math.max(attackerState.bestStreak, attackerState.streak);
+    defenderState.streak = 0;
+    defenderState.combo = 0;
+    var skillTier = attackerState.streak >= 2 ? Math.min(3, attackerState.streak - 1) : 0;
+    defenderState.hp = Math.max(0, defenderState.hp - DAMAGE_PER_HIT);
+    return {
+      winner: attacker,
+      reason: 'hit',
+      elapsed: elapsed,
+      skill: skillTier > 0,
+      skillTier: skillTier
+    };
+  }
+
+  function applyNoHitOutcome(round, reason, elapsed) {
+    state.players[0].streak = 0;
+    state.players[1].streak = 0;
+    state.players[0].combo = 0;
+    state.players[1].combo = 0;
+    return { winner: null, reason: reason, elapsed: elapsed, skill: false, skillTier: 0 };
+  }
+
+  function computeRoundOutcome(round, result) {
+    var rawElapsed = typeof result.elapsed === 'number' ? result.elapsed : performance.now() - round.startedAt;
+    var elapsed = clamp(rawElapsed, 0, round.timeLimit);
+    if (result.type === 'correct' && (result.player === 0 || result.player === 1)) {
+      return applyCorrectOutcome(round, result.player, elapsed);
+    }
+    return applyNoHitOutcome(round, result.type === 'both-wrong' ? 'both-wrong' : 'timeout', elapsed);
+  }
+
+  function presentHitCore(round, outcome, question, correctIndex, correctRow) {
+    var attacker = outcome.winner;
+    var defender = 1 - attacker;
+    var useSkill = !!outcome.skill;
+    var skillTier = outcome.skillTier || 0;
+    var attackerState = state.players[attacker];
+    var defenderState = state.players[defender];
+    var correctSide = correctRow ? correctRow.querySelector('.option-side--p' + (attacker + 1)) : null;
+    if (correctSide) {
+      correctSide.classList.remove('is-wrong', 'is-dim', 'is-remote-side', 'is-pending');
+      correctSide.classList.add('is-correct');
+      var kbd = correctSide.querySelector('kbd');
+      if (kbd) kbd.textContent = '✓';
+      correctSide.setAttribute('aria-label', '玩家 ' + (attacker + 1) + ' 答对：' + question.options[correctIndex]);
+    }
+    playerEls.forEach(function (els) {
+      els.fighter.classList.remove('is-live', 'is-out');
+    });
+    var attackerEls = playerEls[attacker];
+    var defenderEls = playerEls[defender];
+    if (useSkill) {
+      var hero = state.heroes[attacker];
+      var skillName = heroSkillName(hero, skillTier);
+      setStatus(attacker, '释放技能！');
+      setStatus(defender, '受到技能攻击');
+      if (hero) {
+        setHeroFoot('p' + (attacker + 1), hero, hero.name + ' 释放技能！', skillName + ' · ' + playerName(defender) + ' −' + DAMAGE_PER_HIT + ' HP');
+      }
+      refreshPlayerUI(attacker);
+      refreshPlayerUI(defender);
+      triggerSkill(attacker, defender, skillTier);
+      playHeroSound(state.heroes[attacker], 'skill', 'skill');
+    } else {
+      attackerEls.fighter.classList.remove('is-attacking');
+      defenderEls.fighter.classList.remove('is-hit');
+      void attackerEls.fighter.offsetWidth;
+      void defenderEls.fighter.offsetWidth;
+      attackerEls.fighter.classList.add('is-attacking');
+      defenderEls.fighter.classList.add('is-hit');
+      setStatus(attacker, '命中！攻击对手');
+      setStatus(defender, '受到攻击');
+      setFoot('p' + (attacker + 1), playerName(attacker) + ' 命中！', playerName(defender) + ' −' + DAMAGE_PER_HIT + ' HP');
+      playHeroSound(state.heroes[attacker], 'hit', 'attack');
+      spinBattleAttack(attacker, false, defenderState.hp <= 0);
+      refreshPlayerUI(attacker);
+      refreshPlayerUI(defender);
+      spawnDamage(defender, false, attacker);
+      spawnImpact(defender, false, attacker);
+      spawnBeam(attacker, false);
+      spawnArenaFlash(attacker, false);
+      spawnSlashArc(attacker, false, state.heroes[attacker]);
+      spawnComboBanner(attacker, attackerState.combo, state.heroes[attacker]);
+      dom.arena.classList.remove('is-hit-shake');
+      void dom.arena.offsetWidth;
+      dom.arena.classList.add('is-hit-shake');
+      window.setTimeout(function () {
+        dom.arena.classList.remove('is-hit-shake');
+      }, 300);
+      if (defenderState.hp <= 0) {
+        spawnKOSplash(attacker, defender, false, state.heroes[attacker]);
+      }
+    }
+    return { attacker: attacker, attackerEls: attackerEls, defenderEls: defenderEls };
+  }
+
+  function presentHitTail(round, outcome, refs) {
+    var attackerState = state.players[outcome.winner];
+    var comboEvent = COMBO_SOUNDS[Math.min(5, attackerState.combo)];
+    if (comboEvent) {
+      window.setTimeout(function () {
+        playGlobalSound(comboEvent, 'attack');
+      }, 260);
+    }
+    if (!state.firstBloodPlayed) {
+      state.firstBloodPlayed = true;
+      window.setTimeout(function () {
+        playGlobalSound('first_blood', 'attack');
+      }, 260);
+      var badge = document.createElement('div');
+      badge.className = 'first-blood-callout';
+      badge.textContent = 'FIRST BLOOD';
+      badge.setAttribute('aria-hidden', 'true');
+      appendBattleFx(badge);
+      window.setTimeout(function () { badge.remove(); }, 1400);
+    }
+    setTimerUI(round.timeLimit - outcome.elapsed, round.timeLimit);
+    window.setTimeout(function () {
+      refs.attackerEls.fighter.classList.remove('is-attacking');
+      refs.defenderEls.fighter.classList.remove('is-hit');
+    }, 1080);
+  }
+
+  function presentNoHitRound(round, outcome, resultType) {
+    playerEls.forEach(function (els) {
+      els.fighter.classList.remove('is-live', 'is-out');
+    });
+    if (resultType === 'both-wrong') {
+      setStatus(0, '双方失误');
+      setStatus(1, '双方失误');
+      setFoot('none', '双方都答错了', '本题无人得分');
+    } else {
+      setStatus(0, '时间到');
+      setStatus(1, '时间到');
+      setFoot('none', '时间到！', '本题无人得分');
+      playSound('timeout');
+    }
+    setTimerUI(resultType === 'timeout' ? 0 : round.timeLimit - outcome.elapsed, round.timeLimit);
+    refreshPlayerUI(0);
+    refreshPlayerUI(1);
+    refreshStreakUI(0);
+    refreshStreakUI(1);
+  }
+
+  function presentRoundOutcome(round, outcome, correctIndex, resultType) {
+    var question = round.question;
+    var index = clamp(Number(correctIndex), 0, question.options.length - 1);
+    dom.options.classList.add('is-resolved');
+    dom.options.querySelectorAll('.option-side').forEach(function (side) {
+      side.disabled = true;
+    });
+    var correctRow = dom.options.querySelector('.option[data-option="' + index + '"]');
+    if (correctRow) correctRow.classList.add('is-correct');
+    if (question.mode === 'spell') renderWordDisplay(question, true);
+    if (outcome.winner !== null && outcome.winner !== undefined) {
+      var refs = presentHitCore(round, outcome, question, index, correctRow);
+      presentHitTail(round, outcome, refs);
+    } else {
+      presentNoHitRound(round, outcome, resultType);
+    }
+  }
+  function snapshotPlayers() {
+    return state.players.map(function (item) {
+      return {
+        hp: item.hp,
+        correct: item.correct,
+        wrong: item.wrong,
+        totalTime: item.totalTime,
+        streak: item.streak,
+        combo: item.combo,
+        bestStreak: item.bestStreak
+      };
+    });
+  }
+
+  function mergePlayerSnapshot(list) {
+    return [0, 1].map(function (i) {
+      var raw = Array.isArray(list) ? list[i] : null;
+      var base = createPlayerState();
+      if (!raw || typeof raw !== 'object') return base;
+      base.hp = clamp(Math.round(Number(raw.hp) || 0), 0, MAX_HP);
+      base.correct = Math.max(0, Math.round(Number(raw.correct) || 0));
+      base.wrong = Math.max(0, Math.round(Number(raw.wrong) || 0));
+      base.totalTime = Math.max(0, Number(raw.totalTime) || 0);
+      base.streak = Math.max(0, Math.round(Number(raw.streak) || 0));
+      base.combo = Math.max(0, Math.round(Number(raw.combo) || 0));
+      base.bestStreak = Math.max(0, Math.round(Number(raw.bestStreak) || 0));
+      return base;
+    });
+  }
+
   function resolveRound(result) {
     if (state.phase !== 'question' || !state.round || state.round.locked) return;
     var round = state.round;
@@ -1890,166 +2288,9 @@ function heroPortrait(hero) {
     round.locked = true;
     stopRoundClock(round);
     state.phase = 'reveal';
-
-    var rawElapsed;
-    if (typeof result.elapsed === 'number') rawElapsed = result.elapsed;
-    else rawElapsed = performance.now() - round.startedAt;
-    var elapsed = clamp(rawElapsed, 0, round.timeLimit);
-
-    var outcome = {
-      winner: null,
-      reason: result.type === 'correct' ? 'hit' : result.type === 'both-wrong' ? 'both-wrong' : 'timeout',
-      elapsed: elapsed,
-      skill: false,
-      skillTier: 0
-    };
-
-    dom.options.classList.add('is-resolved');
-    dom.options.querySelectorAll('.option-side').forEach(function (side) {
-      side.disabled = true;
-    });
-    var correctRow = dom.options.querySelector('.option[data-option="' + question.answerIndex + '"]');
-    if (correctRow) correctRow.classList.add('is-correct');
-    // 拼写补全模式：结算时把空缺字母填回单词，方便对照记忆
-    if (question.mode === 'spell') renderWordDisplay(question, true);
-
-    if (result.type === 'correct') {
-      var attacker = result.player;
-      var defender = 1 - attacker;
-      var attackerState = state.players[attacker];
-      var defenderState = state.players[defender];
-      outcome.winner = attacker;
-
-      attackerState.correct += 1;
-      attackerState.totalTime += elapsed;
-      attackerState.streak += 1;
-      attackerState.combo += 1;
-      attackerState.bestStreak = Math.max(attackerState.bestStreak, attackerState.streak);
-      defenderState.streak = 0;
-      defenderState.combo = 0;
-
-      // 连对题数不再在释放技能后清零：连对 2 / 3 / 4 题分别释放技能 1 / 2 / 3 档（5 连封顶仍为 3 档）
-      var skillTier = attackerState.streak >= 2 ? Math.min(3, attackerState.streak - 1) : 0;
-      var useSkill = skillTier > 0;
-      if (useSkill) {
-        outcome.skill = true;
-        outcome.skillTier = skillTier;
-      }
-
-      defenderState.hp = Math.max(0, defenderState.hp - DAMAGE_PER_HIT);
-
-      var correctSide = correctRow ? correctRow.querySelector('.option-side--p' + (attacker + 1)) : null;
-      if (correctSide) {
-        correctSide.classList.remove('is-wrong', 'is-dim');
-        correctSide.classList.add('is-correct');
-        var kbd = correctSide.querySelector('kbd');
-        if (kbd) kbd.textContent = '✓';
-        correctSide.setAttribute('aria-label', '玩家 ' + (attacker + 1) + ' 答对：' + question.options[question.answerIndex]);
-      }
-
-      playerEls.forEach(function (els) {
-        els.fighter.classList.remove('is-live', 'is-out');
-      });
-      var attackerEls = playerEls[attacker];
-      var defenderEls = playerEls[defender];
-
-      if (useSkill) {
-        var hero = state.heroes[attacker];
-        var skillName = heroSkillName(hero, skillTier);
-        setStatus(attacker, '释放技能！');
-        setStatus(defender, '受到技能攻击');
-        if (hero) {
-          setHeroFoot('p' + (attacker + 1), hero, hero.name + ' 释放技能！', skillName + ' · ' + playerName(defender) + ' −' + DAMAGE_PER_HIT + ' HP');
-        }
-        refreshPlayerUI(attacker);
-        refreshPlayerUI(defender);
-        triggerSkill(attacker, defender, skillTier);
-        playHeroSound(state.heroes[attacker], 'skill', 'skill');
-      } else {
-        attackerEls.fighter.classList.remove('is-attacking');
-        defenderEls.fighter.classList.remove('is-hit');
-        void attackerEls.fighter.offsetWidth;
-        void defenderEls.fighter.offsetWidth;
-        attackerEls.fighter.classList.add('is-attacking');
-        defenderEls.fighter.classList.add('is-hit');
-
-        setStatus(attacker, '命中！攻击对手');
-        setStatus(defender, '受到攻击');
-        setFoot('p' + (attacker + 1), playerName(attacker) + ' 命中！', playerName(defender) + ' −' + DAMAGE_PER_HIT + ' HP');
-        playHeroSound(state.heroes[attacker], 'hit', 'attack');
-        spinBattleAttack(attacker, false, defenderState.hp <= 0);
-
-        refreshPlayerUI(attacker);
-        refreshPlayerUI(defender);
-        spawnDamage(defender, false, attacker);
-        spawnImpact(defender, false, attacker);
-        spawnBeam(attacker, false);
-        spawnArenaFlash(attacker, false);
-        spawnSlashArc(attacker, false, state.heroes[attacker]);
-        spawnComboBanner(attacker, attackerState.combo, state.heroes[attacker]);
-
-        // 普通命中也有短促镜头震动
-        dom.arena.classList.remove('is-hit-shake');
-        void dom.arena.offsetWidth;
-        dom.arena.classList.add('is-hit-shake');
-        window.setTimeout(function () {
-          dom.arena.classList.remove('is-hit-shake');
-        }, 300);
-
-        if (defenderState.hp <= 0) {
-          spawnKOSplash(attacker, defender, false, state.heroes[attacker]);
-        }
-      }
-        // ↓ 连对 2/3/4/5 题播放连击播报音效
-      var comboEvent = COMBO_SOUNDS[Math.min(5, attackerState.combo)];
-      if (comboEvent) {
-        window.setTimeout(function () {
-          playGlobalSound(comboEvent, 'attack');
-        }, 260);
-      }
-       // ↓ 本局第一次答对，额外播放一血播报并弹出 FIRST BLOOD 徽标
-      if (!state.firstBloodPlayed) {
-        state.firstBloodPlayed = true;
-        window.setTimeout(function () {
-          playGlobalSound('first_blood', 'attack');
-        }, 260);
-        var badge = document.createElement('div');
-        badge.className = 'first-blood-callout';
-        badge.textContent = 'FIRST BLOOD';
-        badge.setAttribute('aria-hidden', 'true');
-        appendBattleFx(badge);
-        window.setTimeout(function () { badge.remove(); }, 1400);
-      }
-      setTimerUI(round.timeLimit - elapsed, round.timeLimit);
-
-      window.setTimeout(function () {
-        attackerEls.fighter.classList.remove('is-attacking');
-        defenderEls.fighter.classList.remove('is-hit');
-      }, 1080);
-    } else {
-      state.players[0].streak = 0;
-      state.players[1].streak = 0;
-      state.players[0].combo = 0;
-      state.players[1].combo = 0;
-      playerEls.forEach(function (els) {
-        els.fighter.classList.remove('is-live', 'is-out');
-      });
-      if (result.type === 'both-wrong') {
-        setStatus(0, '双方失误');
-        setStatus(1, '双方失误');
-        setFoot('none', '双方都答错了', '本题无人得分');
-      } else {
-        setStatus(0, '时间到');
-        setStatus(1, '时间到');
-        setFoot('none', '时间到！', '本题无人得分');
-        playSound('timeout');
-      }
-      setTimerUI(result.type === 'timeout' ? 0 : round.timeLimit - elapsed, round.timeLimit);
-      refreshStreakUI(0);
-      refreshStreakUI(1);
-    }
-
-    state.history[state.roundIndex] = {
+    var outcome = computeRoundOutcome(round, result);
+    var resultType = result.type === 'correct' ? 'correct' : result.type === 'both-wrong' ? 'both-wrong' : 'timeout';
+    var record = {
       word: question.word,
       meaning: question.meaning,
       winner: outcome.winner,
@@ -2058,8 +2299,24 @@ function heroPortrait(hero) {
       skill: outcome.skill,
       skillTier: outcome.skillTier || 0
     };
+    state.history[state.roundIndex] = record;
+    if (isOnlineHost() && online.connected) {
+      sendOnline({
+        t: 'resolve',
+        round: round.id,
+        type: resultType,
+        correctIndex: question.answerIndex,
+        winner: outcome.winner,
+        reason: outcome.reason,
+        elapsed: outcome.elapsed,
+        skill: outcome.skill,
+        skillTier: outcome.skillTier || 0,
+        players: snapshotPlayers()
+      });
+    }
+    presentRoundOutcome(round, outcome, question.answerIndex, resultType);
     renderPips(state.roundIndex);
-
+    if (isOnlineGuest()) return;
     var finished = state.roundIndex >= ROUNDS - 1;
     state.timers.reveal = window.setTimeout(function () {
       state.timers.reveal = null;
@@ -2068,6 +2325,8 @@ function heroPortrait(hero) {
       else beginRound(state.roundIndex + 1);
     }, REVEAL_MS + (finished ? RESULT_EXTRA_MS : 0));
   }
+
+  /*__RESOLVE__*/
 
   function finishGame() {
     clearAllTimers();
@@ -2079,6 +2338,9 @@ function heroPortrait(hero) {
     });
     var outcome = determineWinner(state.players);
     renderResult(outcome);
+    if (isOnlineHost() && online.connected) {
+      sendOnline({ t: 'finish', players: snapshotPlayers() });
+    }
     dom.resultOverlay.hidden = false;
     resultVisible = true;
     updateTopbarAvailability();
@@ -2185,7 +2447,7 @@ function heroPortrait(hero) {
       dom.resultStats.append(tr);
     });
 
-    dom.resultBank.textContent = '本局词库：' + state.bankLabel + ' · ' + state.bank.length + ' 个单词 · 共 ' + ROUNDS + ' 题 · 模式：' + modeLabel(state.mode);
+    dom.resultBank.textContent = '本局词库：' + bankLabelValue() + ' · ' + bankCountValue() + ' 个单词 · 共 ' + ROUNDS + ' 题 · 模式：' + modeLabel(state.mode);
     spawnConfetti(outcome.winner === null ? 18 : 36);
   }
 
@@ -2307,12 +2569,20 @@ function heroPortrait(hero) {
   function setMode(mode) {
     if (mode !== 'meaning' && mode !== 'spell') return;
     if (state.phase !== 'idle' || resultVisible || activeModal) return;
+    if (isOnlineGuest()) {
+      showToast('联机模式由房主选择对战模式。');
+      return;
+    }
     if (state.mode === mode) return;
     state.mode = mode;
     saveModePreference();
     updateModeUI();
     updateBankDisplays();
     setTimerUI(roundTimeMs(state.mode), roundTimeMs(state.mode));
+    if (isOnlineHost() && online.connected) {
+      sendOnline({ t: 'lobby', bankLabel: state.bankLabel, bankCount: state.bank.length, mode: state.mode });
+      updateOnlineLobbyUI();
+    }
   }
 
   function updateSoundButton() {
@@ -2458,6 +2728,10 @@ function heroPortrait(hero) {
 
   function openImportModal() {
     if (activeModal || isGameActive()) return;
+    if (isOnline()) {
+      showToast('联机时词库由房主决定，请先断开房间再更换词库。');
+      return;
+    }
     var startTab = state.bankSource && state.bankSource.type === 'custom' ? 'custom' : 'textbook';
     if (startTab === 'custom') {
       updateImportPreview();
@@ -2810,6 +3084,7 @@ function heroPortrait(hero) {
     dom.importModal.layer.hidden = name !== 'import';
     dom.rulesModal.layer.hidden = name !== 'rules';
     dom.heroModal.layer.hidden = name !== 'hero';
+    dom.onlineModal.layer.hidden = name !== 'online';
     window.setTimeout(function () {
       if (activeModal === name) focusElement(focusTarget);
     }, 35);
@@ -2822,9 +3097,22 @@ function heroPortrait(hero) {
       ? dom.importModal.layer
       : current === 'rules'
         ? dom.rulesModal.layer
-        : dom.heroModal.layer;
+        : current === 'online'
+          ? dom.onlineModal.layer
+          : dom.heroModal.layer;
     layer.hidden = true;
-    if (current === 'hero') stopHeroSelectAudio();
+    if (current === 'hero') {
+      stopHeroSelectAudio();
+      if (online.heroModalReturn && isOnline()) {
+        online.heroModalReturn = false;
+        activeModal = null;
+        previousFocus = null;
+        updateOnlineModalUI();
+        openModal('online', dom.onlineModal.doneBtn);
+        return;
+      }
+      online.heroModalReturn = false;
+    }
     activeModal = null;
     var target = previousFocus;
     previousFocus = null;
@@ -2875,19 +3163,22 @@ function heroPortrait(hero) {
     if (event.key === 'Escape') {
       if (activeModal) {
         event.preventDefault();
-        closeModal();
+        if (activeModal === 'online') handleOnlineModalClose();
+        else closeModal();
       }
       return;
     }
 
     if (activeModal) {
-     trapFocus(
+      trapFocus(
         event,
         activeModal === 'import'
           ? dom.importModal.layer
           : activeModal === 'rules'
             ? dom.rulesModal.layer
-            : dom.heroModal.layer
+            : activeModal === 'online'
+              ? dom.onlineModal.layer
+              : dom.heroModal.layer
       );
       return;
     }
@@ -2901,10 +3192,18 @@ function heroPortrait(hero) {
 
     if (state.phase === 'question') {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
+      var question = state.round && state.round.question;
+      if (!question) return;
+      if (isOnline()) {
+        var localOption = ONLINE_KEYS_OPTION[event.code];
+        if (localOption === undefined || localOption >= question.options.length) return;
+        event.preventDefault();
+        handleOptionInput(localSeat(), localOption);
+        return;
+      }
       var action = keyActions[event.code];
       if (!action) return;
-      var question = state.round && state.round.question;
-      if (!question || action.option >= question.options.length) return;
+      if (action.option >= question.options.length) return;
       event.preventDefault();
       answer(action.player, action.option);
       return;
@@ -2920,6 +3219,871 @@ function heroPortrait(hero) {
       startGame();
     }
   }
+
+  /* ------------------------------------------------------------------ */
+  /* 联机对战（WebRTC P2P）                                              */
+  /* ------------------------------------------------------------------ */
+
+  function netAvailable() {
+    return !!(window.WordDuelNet && window.WordDuelNet.available());
+  }
+
+  function onlineRttGrace() {
+    return clamp(Math.round(online.rtt || 0), 60, 400) + 40;
+  }
+
+  function sendOnline(msg) {
+    if (!msg || !online.session) return false;
+    return online.session.send(msg);
+  }
+
+  function setOnlineStatus(text, tone) {
+    if (!dom.onlineModal.status) return;
+    dom.onlineModal.status.textContent = text || '';
+    dom.onlineModal.status.className = 'online-status' + (tone ? ' is-' + tone : '');
+  }
+
+  function readPeerOptions() {
+    var raw = dom.onlineModal.serverInput ? dom.onlineModal.serverInput.value : '';
+    var text = String(raw || '').trim();
+    try {
+      window.localStorage.setItem(STORE_PEER_KEY, text);
+    } catch (error) { /* ignore */ }
+    if (!text) return null;
+    if (!window.WordDuelNet || typeof window.WordDuelNet.parseServer !== 'function') return null;
+    return window.WordDuelNet.parseServer(text);
+  }
+
+  function updateOnlineBadge() {
+    if (dom.onlineBtn) {
+      dom.onlineBtn.classList.toggle('is-online', isOnline());
+      dom.onlineBtn.title = isOnline()
+        ? '联机中 · 房间 ' + online.code + '（点击查看房间）'
+        : '联机对战（WebRTC P2P）';
+      dom.onlineBtn.setAttribute('aria-label', isOnline() ? '联机房间 ' + online.code : '联机对战');
+    }
+    if (dom.onlineBtnLabel) dom.onlineBtnLabel.textContent = isOnline() ? online.code : '联机';
+  }
+
+  function setOnlineTab(tab) {
+    onlineTab = tab === 'join' ? 'join' : 'create';
+    if (!dom.onlineModal.tabs) return;
+    Array.prototype.forEach.call(dom.onlineModal.tabs.querySelectorAll('.online-tab'), function (btn) {
+      var active = btn.dataset.tab === onlineTab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function updateOnlineLobbyUI() {
+    var modal = dom.onlineModal;
+    if (!modal || !modal.lobby) return;
+    var seat = localSeat();
+    var selfHero = state.heroes[seat];
+    var peerHero = state.heroes[1 - seat];
+    var peerKnown = online.connected && (isOnlineHost() ? online.peerHeroKnown : online.hostHeroKnown);
+    if (modal.selfTag) modal.selfTag.textContent = '你 · ' + (isOnlineHost() ? '房主' : '加入者');
+    if (modal.selfName) modal.selfName.textContent = selfHero ? selfHero.name : '—';
+    if (modal.selfAvatar) {
+      var selfUrl = selfHero ? heroArt(selfHero, 'avatar') : '';
+      modal.selfAvatar.hidden = !selfUrl;
+      if (selfUrl) modal.selfAvatar.src = selfUrl;
+    }
+    if (modal.peerName) {
+      modal.peerName.textContent = peerKnown && peerHero ? peerHero.name : (online.connected ? '已连接' : '等待加入…');
+    }
+    if (modal.peerAvatar) {
+      var peerUrl = peerKnown && peerHero ? heroArt(peerHero, 'avatar') : '';
+      modal.peerAvatar.hidden = !peerUrl;
+      if (peerUrl) modal.peerAvatar.src = peerUrl;
+    }
+    if (modal.meta) {
+      if (isOnlineHost()) {
+        modal.meta.textContent = '词库：' + state.bankLabel + ' · ' + state.bank.length + ' 个单词 · 模式：' + modeLabel(state.mode);
+      } else {
+        var label = online.remoteBankLabel || '由房主选择';
+        var countText = online.remoteBankCount ? ' · ' + online.remoteBankCount + ' 个单词' : '';
+        modal.meta.textContent = '词库：' + label + countText + ' · 模式：' + (online.remoteMode ? modeLabel(online.remoteMode) : '由房主选择');
+      }
+    }
+    if (modal.conn) {
+      if (online.connected) {
+        modal.conn.textContent = '已直连（WebRTC P2P）' + (online.rtt ? ' · 延迟 ' + online.rtt + ' ms' : ' · 延迟测量中…');
+      } else if (isOnline()) {
+        modal.conn.textContent = '正在连接对手…';
+      } else {
+        modal.conn.textContent = '尚未连接';
+      }
+    }
+    if (modal.startBtn) modal.startBtn.hidden = !(isOnlineHost() && online.connected);
+    if (modal.wait) modal.wait.hidden = !(isOnlineGuest() && online.connected);
+    if (modal.pickHeroBtn) modal.pickHeroBtn.hidden = !online.connected;
+  }
+
+  function updateOnlineModalUI() {
+    var modal = dom.onlineModal;
+    if (!modal || !modal.layer) return;
+    var active = isOnline();
+    var lobbyVisible = active && online.connected;
+    if (modal.tabs) modal.tabs.hidden = active;
+    if (modal.panelCreate) {
+      modal.panelCreate.hidden = active ? !(online.role === 'host' && !online.connected) : onlineTab !== 'create';
+    }
+    if (modal.panelJoin) {
+      modal.panelJoin.hidden = active ? !(online.role === 'guest' && !online.connected) : onlineTab !== 'join';
+    }
+    if (modal.codeBox) modal.codeBox.hidden = !(active && online.role === 'host' && !online.connected && online.code);
+    if (modal.code) modal.code.textContent = online.code || '----';
+    if (modal.lobby) modal.lobby.hidden = !lobbyVisible;
+    if (modal.leaveBtn) modal.leaveBtn.hidden = !active;
+    if (modal.createBtn) modal.createBtn.disabled = active || !netAvailable();
+    if (modal.joinBtn) modal.joinBtn.disabled = active;
+    if (lobbyVisible) updateOnlineLobbyUI();
+  }
+
+  function applyOnlineFighterLabels() {
+    var onlineNow = isOnline();
+    var seat = localSeat();
+    playerEls.forEach(function (els, index) {
+      if (els.tag) {
+        els.tag.textContent = onlineNow ? (index === seat ? '你 · ' + (isOnlineHost() ? '房主' : '加入者') : '对手') : '玩家 ' + (index + 1);
+      }
+      if (els.keys) {
+        els.keys.replaceChildren();
+        var label = document.createElement('span');
+        label.className = 'fighter__keys-label';
+        if (onlineNow && index !== seat) {
+          label.textContent = '对手';
+          els.keys.append(label);
+          return;
+        }
+        label.textContent = '按键';
+        els.keys.append(label);
+        var labels = onlineNow ? ONLINE_KEY_LABELS : PLAYERS[index].keyLabels;
+        labels.forEach(function (text) {
+          var kbd = document.createElement('kbd');
+          kbd.textContent = text;
+          els.keys.append(kbd);
+        });
+      }
+    });
+  }
+
+  function refreshOnlineChrome() {
+    updateOnlineBadge();
+    applyOnlineFighterLabels();
+    if (isOnline()) {
+      dom.options.classList.add('is-online');
+      dom.options.dataset.localSeat = String(localSeat());
+    } else {
+      dom.options.classList.remove('is-online');
+      dom.options.removeAttribute('data-local-seat');
+    }
+    updateTopbarAvailability();
+  }
+
+  function stopOnlinePing() {
+    if (online.pingTimer) {
+      window.clearInterval(online.pingTimer);
+      online.pingTimer = null;
+    }
+    if (online.pongTimer) {
+      window.clearTimeout(online.pongTimer);
+      online.pongTimer = null;
+    }
+  }
+
+  function startOnlinePing() {
+    stopOnlinePing();
+    function beat() {
+      if (!online.active || !online.connected || !online.session) return;
+      online.pingSentAt = Date.now();
+      sendOnline({ t: 'ping', ts: online.pingSentAt });
+      online.pongTimer = window.setTimeout(function () {
+        if (online.connected) {
+          online.rtt = 0;
+          updateOnlineLobbyUI();
+        }
+      }, 3000);
+    }
+    beat();
+    online.pingTimer = window.setInterval(beat, 2500);
+  }
+
+  function resetOnlineFields() {
+    stopOnlinePing();
+    online.session = null;
+    online.active = false;
+    online.connected = false;
+    online.role = null;
+    online.code = '';
+    online.rtt = 0;
+    online.pingSentAt = 0;
+    online.peerHeroKnown = false;
+    online.hostHeroKnown = false;
+    online.remoteBankLabel = '';
+    online.remoteBankCount = 0;
+    online.remoteMode = '';
+  }
+
+  function leaveOnlineRoom(silent) {
+    var wasActive = online.active;
+    online.seq += 1;
+    if (online.session) {
+      try {
+        online.session.destroy();
+      } catch (error) { /* ignore */ }
+    }
+    resetOnlineFields();
+    online.heroModalReturn = false;
+    if (state.phase !== 'idle') {
+      resetToIdle();
+    } else {
+      updateBankDisplays();
+      refreshOnlineChrome();
+    }
+    updateOnlineModalUI();
+    if (wasActive && !silent) showToast('已断开联机房间。');
+  }
+
+  function onlineErrorMessage(kind, detail) {
+    if (kind === 'id-taken') return '房间码冲突，请再次点击「创建房间」。';
+    if (kind === 'peer-unavailable') return '房间不存在或房主已离开，请检查房间码。';
+    if (kind === 'timeout') return '连接超时，请检查网络或更换信令服务器后重试。';
+    if (kind === 'server') return '信令服务器连接失败，请检查网络，或在「高级」中填写自建 PeerServer 地址。';
+    if (kind === 'webrtc') return '当前浏览器不支持 WebRTC，无法联机。';
+    if (kind === 'busy') return '房间已有对手，请稍后再试。';
+    if (kind === 'connect-closed') return '连接被关闭，请重试。';
+    if (kind === 'unavailable' || kind === 'config' || kind === 'invalid-code') return '联机组件加载异常，请刷新页面后重试。';
+    return '联机连接失败（' + (detail || kind || 'error') + '）。';
+  }
+
+  function failOnlineAttempt(tab, message) {
+    online.seq += 1;
+    if (online.session) {
+      try {
+        online.session.destroy();
+      } catch (error) { /* ignore */ }
+    }
+    resetOnlineFields();
+    setOnlineTab(tab);
+    refreshOnlineChrome();
+    updateOnlineModalUI();
+    setOnlineStatus(message, 'error');
+  }
+
+  function handleOnlineError(kind, detail) {
+    if (!online.active) return;
+    if (online.connected) {
+      handlePeerDisconnected();
+      return;
+    }
+    var tab = online.role === 'host' ? 'create' : 'join';
+    failOnlineAttempt(tab, onlineErrorMessage(kind, detail));
+  }
+
+  function handleOnlineModalClose() {
+    if (activeModal !== 'online') return;
+    if (isOnline() && !online.connected) {
+      leaveOnlineRoom(true);
+    }
+    closeModal();
+  }
+
+  function openOnlineModal(tab) {
+    if (activeModal) return;
+    if (isGameActive()) {
+      showToast('对局进行中，完成本局后可查看房间。');
+      return;
+    }
+    if (!dom.onlineModal.layer) return;
+    if (!isOnline()) {
+      setOnlineTab(tab || 'create');
+      if (!netAvailable()) setOnlineStatus('PeerJS 未加载，联机功能不可用。', 'error');
+      else if (dom.onlineModal.status && dom.onlineModal.status.classList.contains('is-error')) setOnlineStatus('', '');
+    }
+    updateOnlineModalUI();
+    openModal('online', isOnline() && online.connected ? dom.onlineModal.doneBtn : dom.onlineModal.closeX);
+  }
+
+  function openHeroFromOnline() {
+    if (!isOnline() || !online.connected) return;
+    online.heroModalReturn = true;
+    closeModal();
+    openHeroModal(localSeat());
+  }
+
+  function createOnlineRoom() {
+    if (isGameActive() || activeModal !== 'online') return;
+    if (!netAvailable()) {
+      setOnlineStatus('PeerJS 未加载，联机功能不可用。', 'error');
+      return;
+    }
+    var options;
+    try {
+      options = readPeerOptions();
+    } catch (error) {
+      setOnlineStatus('信令服务器地址格式不正确，请检查「高级」设置。', 'error');
+      return;
+    }
+    if (isOnline()) leaveOnlineRoom(true);
+    var code = window.WordDuelNet.generateCode();
+    var seq = ++online.seq;
+    resetOnlineFields();
+    online.active = true;
+    online.role = 'host';
+    online.code = code;
+    var session = window.WordDuelNet.connectHost(hostNetHandlers(seq, code, options));
+    if (!session) {
+      failOnlineAttempt('create', onlineErrorMessage('unavailable'));
+      return;
+    }
+    online.session = session;
+    updateOnlineBadge();
+    updateOnlineModalUI();
+    setOnlineStatus('正在创建房间，连接信令服务器…', '');
+  }
+
+  function hostNetHandlers(seq, code, options) {
+    return {
+      code: code,
+      peerOptions: options,
+      onReady: function () {
+        if (seq !== online.seq) return;
+        setOnlineStatus('房间已创建，把房间码 ' + code + ' 告诉好友，等待对方加入…', 'ok');
+        updateOnlineBadge();
+        updateOnlineModalUI();
+      },
+      onOpen: function () {
+        if (seq !== online.seq) return;
+        online.connected = true;
+        online.rtt = 0;
+        online.peerHeroKnown = false;
+        sendOnline({
+          t: 'hello',
+          role: 'host',
+          hostHeroId: state.heroes[0].id,
+          bankLabel: state.bankLabel,
+          bankCount: state.bank.length,
+          mode: state.mode
+        });
+        startOnlinePing();
+        updateOnlineBadge();
+        updateOnlineModalUI();
+        setOnlineStatus('已连接对手，准备就绪，等待你开始对战。', 'ok');
+      },
+      onData: function (msg) {
+        if (seq === online.seq) handleOnlineMessage(msg);
+      },
+      onClose: function () {
+        if (seq === online.seq) handlePeerDisconnected();
+      },
+      onError: function (kind, detail) {
+        if (seq === online.seq) handleOnlineError(kind, detail);
+      }
+    };
+  }
+
+  function joinOnlineRoom() {
+    if (isGameActive() || activeModal !== 'online') return;
+    if (!netAvailable()) {
+      setOnlineStatus('PeerJS 未加载，联机功能不可用。', 'error');
+      return;
+    }
+    var raw = dom.onlineModal.codeInput ? dom.onlineModal.codeInput.value : '';
+    var code = window.WordDuelNet.normalizeCode(raw);
+    if (!code) {
+      setOnlineStatus('请输入 4 位房间码（字母与数字，不含 0、1、I、L、O）。', 'error');
+      focusElement(dom.onlineModal.codeInput);
+      return;
+    }
+    dom.onlineModal.codeInput.value = code;
+    var options;
+    try {
+      options = readPeerOptions();
+    } catch (error) {
+      setOnlineStatus('信令服务器地址格式不正确，请检查「高级」设置。', 'error');
+      return;
+    }
+    if (isOnline()) leaveOnlineRoom(true);
+    var seq = ++online.seq;
+    resetOnlineFields();
+    online.active = true;
+    online.role = 'guest';
+    online.code = code;
+    var session = window.WordDuelNet.connectGuest(guestNetHandlers(seq, code, options));
+    if (!session) {
+      failOnlineAttempt('join', onlineErrorMessage('unavailable'));
+      return;
+    }
+    online.session = session;
+    updateOnlineBadge();
+    updateOnlineModalUI();
+    setOnlineStatus('正在连接房主（房间 ' + code + '）…', '');
+  }
+
+  function guestNetHandlers(seq, code, options) {
+    return {
+      code: code,
+      peerOptions: options,
+      onReady: function () {
+        if (seq !== online.seq) return;
+        updateOnlineModalUI();
+      },
+      onOpen: function () {
+        if (seq !== online.seq) return;
+        online.connected = true;
+        online.rtt = 0;
+        online.hostHeroKnown = false;
+        sendOnline({ t: 'hello', role: 'guest', guestHeroId: state.heroes[1].id });
+        startOnlinePing();
+        updateOnlineBadge();
+        updateOnlineModalUI();
+        setOnlineStatus('已连接房主，等待房主开始对战…', 'ok');
+      },
+      onData: function (msg) {
+        if (seq === online.seq) handleOnlineMessage(msg);
+      },
+      onClose: function () {
+        if (seq === online.seq) handlePeerDisconnected();
+      },
+      onError: function (kind, detail) {
+        if (seq === online.seq) handleOnlineError(kind, detail);
+      }
+    };
+  }
+
+  function handlePeerDisconnected() {
+    if (!online.active) return;
+    var wasConnected = online.connected;
+    online.connected = false;
+    online.rtt = 0;
+    online.peerHeroKnown = false;
+    online.hostHeroKnown = false;
+    stopOnlinePing();
+    var inGame = isGameActive() || state.phase === 'result';
+    if (isOnlineHost()) {
+      if (isGameActive()) resetToIdle();
+      updateOnlineBadge();
+      updateOnlineModalUI();
+      setOnlineStatus('对手已离开，房间仍在线，等待新的对手输入房间码加入。', 'warn');
+      showToast(inGame ? '对手连接断开，本局结束；房间仍在线，等待新对手加入。' : '对手已断开连接；房间仍在线，等待新对手加入。');
+      return;
+    }
+    if (inGame) resetToIdle();
+    leaveOnlineRoom(true);
+    setOnlineTab('join');
+    updateOnlineModalUI();
+    setOnlineStatus(wasConnected ? '与房主的连接已断开，请重新加入房间。' : '连接失败，请重试。', 'error');
+    showToast('与房主的连接已断开。');
+  }
+
+  function handleOnlineMessage(msg) {
+    if (!msg || typeof msg !== 'object' || !online.active) return;
+    var type = msg.t;
+    if (type === 'ping') {
+      sendOnline({ t: 'pong', ts: msg.ts });
+      return;
+    }
+    if (type === 'pong') {
+      if (msg.ts === online.pingSentAt) {
+        online.rtt = Math.max(0, Date.now() - online.pingSentAt);
+        if (online.pongTimer) {
+          window.clearTimeout(online.pongTimer);
+          online.pongTimer = null;
+        }
+        updateOnlineLobbyUI();
+        updateOnlineBadge();
+      }
+      return;
+    }
+    if (type === 'busy') {
+      if (!online.connected) {
+        var tab = online.role === 'host' ? 'create' : 'join';
+        failOnlineAttempt(tab, onlineErrorMessage('busy'));
+      }
+      return;
+    }
+    if (!online.connected) return;
+    if (isOnlineHost()) {
+      if (type === 'hello') hostOnHello(msg);
+      else if (type === 'hero') hostOnHero(msg);
+      else if (type === 'answer') handleGuestAnswer(msg);
+      else if (type === 'rematch') hostOnRematch();
+      return;
+    }
+    if (type === 'hello') guestOnHello(msg);
+    else if (type === 'hero') guestOnHero(msg);
+    else if (type === 'lobby') guestOnLobby(msg);
+    else if (type === 'start') handleOnlineStart(msg);
+    else if (type === 'intro') handleOnlineIntro(msg);
+    else if (type === 'question') handleOnlineQuestion(msg);
+    else if (type === 'wrong') handleOnlineWrong(msg);
+    else if (type === 'resolve') handleOnlineResolve(msg);
+    else if (type === 'finish') handleOnlineFinish(msg);
+  }
+
+  function firstOtherHero(hero) {
+    for (var i = 0; i < HEROES.length; i += 1) {
+      if (!hero || HEROES[i].id !== hero.id) return HEROES[i];
+    }
+    return HEROES[0];
+  }
+
+  function applyOnlineHeroSeat(seat, hero) {
+    if (!hero) return;
+    var other = state.heroes[1 - seat];
+    if (other && other.id === hero.id) return;
+    state.heroes[seat] = hero;
+    if (seat === 1) online.peerHeroKnown = true;
+    if (seat === 0) online.hostHeroKnown = true;
+    preloadHeroAssets(hero);
+    preloadHeroAudio(hero);
+    applyHeroToFighter(seat, hero);
+    syncBattleStage();
+    updateOnlineLobbyUI();
+  }
+
+  function hostOnHello(msg) {
+    var guestHero = HERO_BY_ID[msg.guestHeroId];
+    var hostHero = state.heroes[0];
+    if (!guestHero || (hostHero && guestHero.id === hostHero.id)) {
+      guestHero = firstOtherHero(hostHero);
+      sendOnline({ t: 'hero', seat: 1, heroId: guestHero.id });
+    }
+    state.heroes[1] = guestHero;
+    online.peerHeroKnown = true;
+    preloadHeroAssets(guestHero);
+    preloadHeroAudio(guestHero);
+    applyHeroToFighter(1, guestHero);
+    syncBattleStage();
+    updateOnlineLobbyUI();
+  }
+
+  function guestOnHello(msg) {
+    var hostHero = HERO_BY_ID[msg.hostHeroId];
+    online.hostHeroKnown = !!hostHero;
+    online.remoteBankLabel = String(msg.bankLabel || '');
+    online.remoteBankCount = Math.max(0, Number(msg.bankCount) || 0);
+    online.remoteMode = msg.mode === 'spell' ? 'spell' : 'meaning';
+    if (hostHero) {
+      state.heroes[0] = hostHero;
+      preloadHeroAssets(hostHero);
+      preloadHeroAudio(hostHero);
+      applyHeroToFighter(0, hostHero);
+      syncBattleStage();
+    }
+    updateBankDisplays();
+    updateOnlineLobbyUI();
+  }
+
+  function hostOnHero(msg) {
+    var seat = msg.seat === 0 ? 0 : 1;
+    applyOnlineHeroSeat(seat, HERO_BY_ID[msg.heroId]);
+  }
+
+  function guestOnHero(msg) {
+    var seat = msg.seat === 0 ? 0 : 1;
+    applyOnlineHeroSeat(seat, HERO_BY_ID[msg.heroId]);
+  }
+
+  function guestOnLobby(msg) {
+    online.remoteBankLabel = String(msg.bankLabel || '');
+    online.remoteBankCount = Math.max(0, Number(msg.bankCount) || 0);
+    online.remoteMode = msg.mode === 'spell' ? 'spell' : 'meaning';
+    updateBankDisplays();
+    updateOnlineLobbyUI();
+  }
+
+  function handleOnlineStart(msg) {
+    if (!isOnlineGuest()) return;
+    if (activeModal) {
+      online.heroModalReturn = false;
+      closeModal();
+    }
+    clearAllTimers();
+    if (msg.mode === 'spell' || msg.mode === 'meaning') {
+      state.mode = msg.mode;
+      updateModeUI();
+    }
+    online.remoteBankLabel = String(msg.bankLabel || '联机词库');
+    online.remoteBankCount = Math.max(0, Number(msg.bankCount) || 0);
+    online.remoteMode = state.mode;
+    var hostHero = HERO_BY_ID[msg.hostHeroId];
+    var guestHero = HERO_BY_ID[msg.guestHeroId];
+    if (hostHero && guestHero && hostHero.id !== guestHero.id) {
+      state.heroes = [hostHero, guestHero];
+      preloadHeroAssets(hostHero);
+      preloadHeroAssets(guestHero);
+      preloadHeroAudio(hostHero);
+      preloadHeroAudio(guestHero);
+      applyHeroesToUI();
+    }
+    state.questions = [];
+    state.history = [];
+    state.roundIndex = 0;
+    state.round = null;
+    state.players = [createPlayerState(), createPlayerState()];
+    state.firstBloodPlayed = false;
+    hideResult();
+    clearFighterDecor();
+    roundSeq += 1;
+    playerEls.forEach(function (els, index) {
+      els.fighter.classList.add('is-resetting');
+      els.fighter.classList.remove('is-low');
+      setStatus(index, '准备抢答');
+      refreshPlayerUI(index);
+    });
+    window.requestAnimationFrame(function () {
+      playerEls.forEach(function (els) {
+        els.fighter.classList.remove('is-resetting');
+      });
+    });
+    dom.options.replaceChildren();
+    dom.options.classList.remove('is-resolved', 'is-spell');
+    dom.options.classList.add('is-online');
+    dom.playFoot.className = 'play-foot';
+    dom.playFoot.replaceChildren();
+    dom.timer.classList.remove('is-urgent');
+    updateBankDisplays();
+    updateTopbarAvailability();
+    refreshOnlineChrome();
+    playGlobalSound('start', 'start');
+    state.phase = 'intro';
+    showScreen('intro');
+    dom.introKicker.textContent = 'ROUND 1 / ' + ROUNDS;
+    dom.introTitle.textContent = '第 1 题';
+    if (dom.battleRound) dom.battleRound.textContent = '第 1 / ' + ROUNDS + ' 题';
+    spinBattleReset();
+  }
+
+  function handleOnlineIntro(msg) {
+    if (!isOnlineGuest()) return;
+    var index = Number(msg.index);
+    if (!(index >= 0 && index < ROUNDS)) return;
+    if (state.phase === 'question') return;
+    if (state.phase === 'intro' && state.roundIndex === index) return;
+    beginRound(index, true);
+  }
+
+  function sanitizeRemoteQuestion(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var word = String(raw.word || '');
+    var meaning = String(raw.meaning || '');
+    var options = Array.isArray(raw.options) ? raw.options.map(function (item) { return String(item || ''); }) : [];
+    if (!word || !meaning || options.length < 2) return null;
+    var mode = raw.mode === 'spell' ? 'spell' : 'meaning';
+    var question = {
+      mode: mode,
+      word: word,
+      meaning: meaning,
+      phonetic: String(raw.phonetic || ''),
+      pos: String(raw.pos || ''),
+      options: options,
+      answerIndex: 0
+    };
+    if (mode === 'spell' && raw.blank && typeof raw.blank === 'object') {
+      question.blank = {
+        start: Math.max(0, Math.floor(Number(raw.blank.start) || 0)),
+        length: Math.max(1, Math.floor(Number(raw.blank.length) || 1))
+      };
+    }
+    return question;
+  }
+
+  function handleOnlineQuestion(msg) {
+    if (!isOnlineGuest()) return;
+    var index = Number(msg.index);
+    var question = sanitizeRemoteQuestion(msg.question);
+    if (!(index >= 0 && index < ROUNDS) || !question) return;
+    clearAllTimers();
+    state.phase = 'question';
+    state.roundIndex = index;
+    var timeLimit = Math.max(500, Number(msg.timeLimit) || roundTimeMs(question.mode));
+    var round = {
+      id: msg.id,
+      question: question,
+      locked: false,
+      wrong: [false, false],
+      picked: [null, null],
+      startedAt: 0,
+      lastUiAt: 0,
+      timeLimit: timeLimit,
+      rafId: null,
+      timeoutId: null,
+      remote: true,
+      localSubmitted: false
+    };
+    state.round = round;
+    showScreen('play');
+    dom.roundCurrent.textContent = String(index + 1);
+    renderPips(index);
+    renderWordDisplay(question, false);
+    renderWordMeta(question);
+    renderWordMeaning(question);
+    renderOptions(question);
+    dom.timer.classList.remove('is-urgent');
+    setTimerUI(timeLimit, timeLimit);
+    setFoot(null, '', '答对即可攻击对手 −' + DAMAGE_PER_HIT + ' HP');
+    playerEls.forEach(function (els, playerIndex) {
+      els.fighter.classList.remove('is-out', 'is-attacking', 'is-hit');
+      els.fighter.classList.add('is-live');
+      setStatus(playerIndex, '抢答中');
+    });
+    updateTopbarAvailability();
+    refreshOnlineChrome();
+    startQuestionClock(round);
+  }
+
+  function handleGuestAnswer(msg) {
+    if (!isOnlineHost()) return;
+    if (state.phase !== 'question' || !state.round || state.round.locked) return;
+    var round = state.round;
+    if (msg.round !== round.id) return;
+    var question = round.question;
+    var option = Number(msg.option);
+    if (!question || !(option >= 0 && option < question.options.length)) return;
+    if (round.wrong[1]) return;
+    var reported = Number(msg.elapsed);
+    if (!isFinite(reported) || reported > round.timeLimit + 80) return;
+    answer(1, option, clamp(reported, 0, round.timeLimit));
+  }
+
+  function handleOnlineWrong(msg) {
+    if (!isOnlineGuest()) return;
+    if (state.phase !== 'question' || !state.round || state.round.locked) return;
+    var round = state.round;
+    if (msg.round !== round.id) return;
+    var player = msg.player === 1 ? 1 : 0;
+    var option = Number(msg.option);
+    var question = round.question;
+    if (!(option >= 0 && option < question.options.length)) return;
+    if (round.wrong[player]) return;
+    round.wrong[player] = true;
+    round.picked[player] = option;
+    var ps = state.players[player];
+    ps.wrong += 1;
+    ps.streak = 0;
+    ps.combo = 0;
+    if (playerEls[player].misses) playerEls[player].misses.textContent = String(ps.wrong);
+    refreshStreakUI(player);
+    markWrongChoice(player, option, question);
+    playSound('wrong');
+    if (player === localSeat()) {
+      round.localSubmitted = true;
+      setStatus(player, '答错了 · 本题锁定');
+      playerEls[player].fighter.classList.remove('is-live');
+      playerEls[player].fighter.classList.add('is-out');
+      setFoot('none', '你答错了！', '等待对手作答或本题结束');
+    } else {
+      setStatus(player, '对手答错了 · 本题锁定');
+      playerEls[player].fighter.classList.remove('is-live');
+      playerEls[player].fighter.classList.add('is-out');
+      setFoot('none', '对手答错了！', '你可以继续抢答');
+    }
+  }
+
+  function handleOnlineResolve(msg) {
+    if (!isOnlineGuest()) return;
+    var round = state.round;
+    if (!round || msg.round !== round.id) return;
+    if (round.locked) return;
+    if (state.phase !== 'question') return;
+    round.locked = true;
+    stopRoundClock(round);
+    state.phase = 'reveal';
+    if (Array.isArray(msg.players)) state.players = mergePlayerSnapshot(msg.players);
+    var question = round.question;
+    var type = msg.type === 'correct' ? 'correct' : msg.type === 'both-wrong' ? 'both-wrong' : 'timeout';
+    var outcome = {
+      winner: (msg.winner === 0 || msg.winner === 1) ? msg.winner : null,
+      reason: type === 'correct' ? 'hit' : type === 'both-wrong' ? 'both-wrong' : 'timeout',
+      elapsed: clamp(Number(msg.elapsed) || 0, 0, round.timeLimit),
+      skill: !!msg.skill,
+      skillTier: Math.max(0, Math.min(3, Number(msg.skillTier) || 0))
+    };
+    if (outcome.winner === null) {
+      outcome.skill = false;
+      outcome.skillTier = 0;
+    }
+    state.history[state.roundIndex] = {
+      word: question.word,
+      meaning: question.meaning,
+      winner: outcome.winner,
+      reason: outcome.reason,
+      elapsed: outcome.elapsed,
+      skill: outcome.skill,
+      skillTier: outcome.skillTier
+    };
+    presentRoundOutcome(round, outcome, Number(msg.correctIndex), type);
+    renderPips(state.roundIndex);
+  }
+
+  function handleOnlineFinish(msg) {
+    if (!isOnlineGuest() || state.phase === 'result') return;
+    if (Array.isArray(msg.players)) state.players = mergePlayerSnapshot(msg.players);
+    finishGame();
+  }
+
+  function requestRematch() {
+    if (!isOnlineGuest() || !online.connected) return;
+    if (state.phase !== 'result') return;
+    sendOnline({ t: 'rematch' });
+    showToast('已向房主发出「再来一局」请求。');
+  }
+
+  function hostOnRematch() {
+    if (!isOnlineHost() || !online.connected) return;
+    if (isGameActive() || activeModal) return;
+    if (state.phase !== 'result' && state.phase !== 'idle') return;
+    startGame();
+  }
+
+  function lockOptionSidesForPending(optionIndex) {
+    var seat = localSeat();
+    dom.options.querySelectorAll('.option-side').forEach(function (side) {
+      side.disabled = true;
+    });
+    dom.options.querySelectorAll('.option-side--p' + (seat + 1)).forEach(function (side) {
+      var index = Number(side.dataset.option);
+      if (index === optionIndex) side.classList.add('is-pending');
+      else side.classList.add('is-dim');
+    });
+  }
+
+  function submitRemoteAnswer(optionIndex) {
+    if (!isOnlineGuest()) return;
+    if (state.phase !== 'question' || !state.round || state.round.locked) return;
+    var round = state.round;
+    if (!round.remote || round.localSubmitted) return;
+    var question = round.question;
+    if (!question || optionIndex < 0 || optionIndex >= question.options.length) return;
+    var elapsed = performance.now() - round.startedAt;
+    if (elapsed >= round.timeLimit) {
+      setTimerUI(0, round.timeLimit);
+      return;
+    }
+    round.localSubmitted = true;
+    lockOptionSidesForPending(optionIndex);
+    setFoot('none', '已作答', '等待房主判定…');
+    sendOnline({ t: 'answer', round: round.id, option: optionIndex, elapsed: elapsed });
+  }
+
+  function handleOptionInput(seat, optionIndex) {
+    if (isOnline()) {
+      if (seat !== localSeat()) return;
+      if (isOnlineGuest()) {
+        submitRemoteAnswer(optionIndex);
+        return;
+      }
+      answer(localSeat(), optionIndex);
+      return;
+    }
+    answer(seat, optionIndex);
+  }
+
+  /*__ONLINE2__*/
+
 
   /* ------------------------------------------------------------------ */
   /* 事件绑定                                                            */
@@ -2971,7 +4135,8 @@ function heroPortrait(hero) {
     dom.options.addEventListener('click', function (event) {
       var side = event.target.closest('.option-side');
       if (!side || !dom.options.contains(side)) return;
-      answer(Number(side.dataset.player), Number(side.dataset.option));
+      if (side.disabled) return;
+      handleOptionInput(Number(side.dataset.player), Number(side.dataset.option));
     });
 
     // 导入弹窗
@@ -3089,7 +4254,12 @@ function heroPortrait(hero) {
     dom.heroModal.tabs.addEventListener('click', function (event) {
       var tab = event.target.closest('.hero-tab');
       if (!tab) return;
-      heroPickerTarget = Number(tab.dataset.player) || 0;
+      var seat = Number(tab.dataset.player) || 0;
+      if (isOnline() && seat !== localSeat()) {
+        showToast('联机时只能更换自己的英雄。');
+        return;
+      }
+      heroPickerTarget = seat;
       renderHeroTabs();
       syncHeroGridSelection();
     });
@@ -3113,9 +4283,112 @@ function heroPortrait(hero) {
     dom.resultHeroBtn.addEventListener('click', function () {
       if (resultVisible) {
         resetToIdle();
+        if (isOnline()) {
+          openHeroFromOnline();
+          return;
+        }
         openHeroModal(0);
       }
     });
+
+    // 联机对战面板
+    if (dom.onlineBtn) {
+      dom.onlineBtn.addEventListener('click', function () {
+        openOnlineModal();
+      });
+    }
+    if (dom.onlineCtaBtn) {
+      dom.onlineCtaBtn.addEventListener('click', function () {
+        if (activeModal) return;
+        openOnlineModal('create');
+      });
+    }
+    if (dom.onlineModal.layer) {
+      dom.onlineModal.closeX.addEventListener('click', handleOnlineModalClose);
+      dom.onlineModal.doneBtn.addEventListener('click', function () {
+        handleOnlineModalClose();
+      });
+      dom.onlineModal.layer.addEventListener('click', function (event) {
+        if (event.target === dom.onlineModal.layer) handleOnlineModalClose();
+      });
+      dom.onlineModal.tabs.addEventListener('click', function (event) {
+        var tab = event.target.closest('.online-tab');
+        if (!tab) return;
+        if (isOnline()) return;
+        setOnlineTab(tab.dataset.tab);
+        updateOnlineModalUI();
+        setOnlineStatus('', '');
+      });
+      dom.onlineModal.createBtn.addEventListener('click', createOnlineRoom);
+      dom.onlineModal.joinBtn.addEventListener('click', joinOnlineRoom);
+      dom.onlineModal.codeInput.addEventListener('input', function () {
+        var clean = String(dom.onlineModal.codeInput.value || '')
+          .toUpperCase()
+          .replace(/[^A-Z0-9]/g, '')
+          .slice(0, 4);
+        if (dom.onlineModal.codeInput.value !== clean) {
+          dom.onlineModal.codeInput.value = clean;
+        }
+      });
+      dom.onlineModal.codeInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          joinOnlineRoom();
+        }
+      });
+      dom.onlineModal.copyBtn.addEventListener('click', function () {
+        var code = online.code || '';
+        if (!code) return;
+        var done = function () {
+          showToast('房间码 ' + code + ' 已复制，发给好友即可加入。');
+        };
+        var fallback = function () {
+          try {
+            var temp = document.createElement('textarea');
+            temp.value = code;
+            temp.setAttribute('readonly', 'readonly');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(temp);
+            if (ok) done();
+            else showToast('复制失败，请手动记下房间码 ' + code + '。');
+          } catch (error) {
+            showToast('复制失败，请手动记下房间码 ' + code + '。');
+          }
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(code).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+      dom.onlineModal.startBtn.addEventListener('click', function () {
+        if (!isOnlineHost()) return;
+        if (activeModal === 'online') closeModal();
+        startGame();
+      });
+      dom.onlineModal.wait.addEventListener('click', function () {
+        showToast(isOnlineHost()
+          ? '等待好友输入房间码 ' + online.code + ' 加入…'
+          : '等待房主开始对战…');
+      });
+      dom.onlineModal.pickHeroBtn.addEventListener('click', function () {
+        openHeroFromOnline();
+      });
+      dom.onlineModal.leaveBtn.addEventListener('click', function () {
+        leaveOnlineRoom(false);
+      });
+      dom.onlineModal.serverInput.addEventListener('change', function () {
+        try {
+          readPeerOptions();
+        } catch (error) {
+          setOnlineStatus('信令服务器地址格式不正确，请检查「高级」设置。', 'error');
+        }
+      });
+    }
     window.addEventListener('keydown', onKeyDown);
 
     // 首次交互后再预加载当前英雄语音，避免和首屏资源抢带宽
@@ -3146,6 +4419,14 @@ function heroPortrait(hero) {
     updateSoundButton();
     updateModeUI();
     bindEvents();
+    try {
+      var savedPeer = window.localStorage.getItem(STORE_PEER_KEY);
+      if (savedPeer && dom.onlineModal.serverInput) {
+        dom.onlineModal.serverInput.value = savedPeer;
+      }
+    } catch (error) { /* ignore */ }
+    refreshOnlineChrome();
+    updateOnlineModalUI();
     clearImportDraft();
     if (window.WordDuelSpineStage && dom.battleCanvas && dom.battleStage) {
       window.WordDuelSpineStage.mount({

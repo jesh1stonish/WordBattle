@@ -52,6 +52,12 @@
     <symbol id="icon-crown" viewBox="0 0 24 24">
       <path d="m3 8 4.5 3L12 4l4.5 7L21 8l-2 11H5L3 8Z"/><path d="M5 19h14"/>
     </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+    </symbol>
   </svg>
 
   <div class="app">
@@ -65,6 +71,10 @@
       </div>
       <div class="topbar__meta" aria-hidden="true"><span class="meta-dot"></span>释义 3 秒 · 拼写 5 秒 · 5 题决胜 · 连对 2 题放技能</div>
       <div class="topbar__actions">
+        <button type="button" class="tool-btn tool-btn--online" id="online-btn" aria-label="联机对战" title="联机对战（WebRTC P2P）">
+          <svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>
+          <span class="tool-btn__label" id="online-btn-label">联机</span>
+        </button>
         <button type="button" class="tool-btn tool-btn--icon" id="rules-btn" aria-label="玩法说明" title="玩法说明">
           <svg class="icon" aria-hidden="true"><use href="#icon-help"></use></svg>
         </button>
@@ -154,11 +164,17 @@
               </button>
             </div>
           </div>
-          <button type="button" class="btn btn--primary btn--xl" id="start-btn">
-            <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
-            <span>开始对战</span>
-            <span class="enter-hint">Enter</span>
-          </button>
+          <div class="idle-actions">
+            <button type="button" class="btn btn--primary btn--xl" id="start-btn">
+              <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+              <span>开始对战</span>
+              <span class="enter-hint">Enter</span>
+            </button>
+            <button type="button" class="btn btn--ghost btn--xl btn--online-cta" id="online-cta-btn" title="与好友通过 WebRTC P2P 联机对战">
+              <svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>
+              <span>联机对战</span>
+            </button>
+          </div>
           <div class="controls-preview" aria-label="按键说明">
             <div><span class="dot dot--p1" aria-hidden="true"></span><span>玩家 1</span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd></div>
             <div><span class="dot dot--p2" aria-hidden="true"></span><span>玩家 2</span><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd></div>
@@ -392,6 +408,91 @@
     </div>
   </div>
 
+  <!-- 联机对战（WebRTC P2P） -->
+  <div class="modal-layer" id="online-modal" hidden>
+    <div class="modal modal--online" role="dialog" aria-modal="true" aria-labelledby="online-title">
+      <header class="modal__head">
+        <div>
+          <p class="modal__eyebrow">WEBRTC P2P</p>
+          <h2 class="modal__title" id="online-title">联机对战</h2>
+          <p class="modal__current" id="online-desc">好友各用自己的设备打开本页：一人创建房间，另一人输入房间码加入，对局数据点对点直连。</p>
+        </div>
+        <button type="button" class="icon-btn" id="online-close-x" aria-label="关闭联机窗口">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <div class="bank-tabs online-tabs" id="online-tabs" role="tablist" aria-label="联机方式">
+          <button type="button" class="bank-tab is-active online-tab" data-tab="create" role="tab" aria-selected="true" aria-controls="online-panel-create">
+            <span>创建房间</span>
+          </button>
+          <button type="button" class="bank-tab online-tab" data-tab="join" role="tab" aria-selected="false" aria-controls="online-panel-join">
+            <span>加入房间</span>
+          </button>
+        </div>
+
+        <div class="online-panel" id="online-panel-create">
+          <p class="online-tip">点击创建后把 4 位房间码发给好友，对方切到「加入房间」输入即可直连。</p>
+          <button type="button" class="btn btn--primary" id="online-create-btn" disabled>创建房间</button>
+        </div>
+
+        <div class="online-panel" id="online-panel-join" hidden>
+          <label class="picker-field__label" for="online-code-input">输入房主提供的 4 位房间码</label>
+          <div class="online-join-row">
+            <input class="online-input online-code-input" id="online-code-input" type="text" inputmode="latin" autocomplete="off" spellcheck="false" maxlength="8" placeholder="例如 K7M2">
+            <button type="button" class="btn btn--primary" id="online-join-btn" disabled>加入房间</button>
+          </div>
+        </div>
+
+        <div class="online-status" id="online-status" role="status" aria-live="polite"></div>
+
+        <div class="online-code" id="online-code-box" hidden>
+          <span class="online-code__label">房间码</span>
+          <b id="online-code">----</b>
+          <button type="button" class="btn btn--ghost btn--small" id="online-copy-btn">
+            <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+            <span>复制</span>
+          </button>
+        </div>
+
+        <div class="online-lobby" id="online-lobby" hidden>
+          <div class="online-vs">
+            <div class="online-player online-player--self">
+              <span class="online-player__tag" id="online-self-tag">你 · 房主</span>
+              <img class="online-player__avatar" id="online-self-avatar" alt="" hidden>
+              <b class="online-player__name" id="online-self-name">后羿</b>
+            </div>
+            <span class="online-vs__mid" aria-hidden="true">VS</span>
+            <div class="online-player online-player--peer">
+              <span class="online-player__tag">对手</span>
+              <img class="online-player__avatar" id="online-peer-avatar" alt="" hidden>
+              <b class="online-player__name" id="online-peer-name">等待加入…</b>
+            </div>
+          </div>
+          <p class="online-meta" id="online-meta">词库：内置词库 · 45 个单词 · 模式：释义抢答</p>
+          <p class="online-conn" id="online-conn">尚未连接</p>
+          <div class="online-lobby__actions">
+            <button type="button" class="btn btn--primary btn--xl" id="online-start-btn" hidden>开始对战</button>
+            <p class="online-wait" id="online-wait" hidden>等待房主开始对战…</p>
+            <button type="button" class="btn btn--ghost btn--small" id="online-pick-hero">更换我的英雄</button>
+          </div>
+        </div>
+
+        <details class="online-advanced">
+          <summary>高级：自定义信令服务器</summary>
+          <label class="picker-field__label" for="online-server-input">留空使用 PeerJS 官方云；公共云不稳定时可填自建 PeerServer 地址</label>
+          <input class="online-input online-server-input" id="online-server-input" type="text" autocomplete="off" spellcheck="false" placeholder="如 peer.example.com:9000 或 wss://host:443/?key=peerjs">
+          <p class="online-advanced__hint">信令服务器只负责交换连接信息，对局数据仍由浏览器之间 P2P 直连。</p>
+        </details>
+      </div>
+      <footer class="modal__foot">
+        <button type="button" class="btn btn--ghost btn--small" id="online-leave-btn" hidden>断开房间</button>
+        <span class="modal__spacer"></span>
+        <button type="button" class="btn btn--primary" id="online-done-btn">完成</button>
+      </footer>
+    </div>
+  </div>
+
   <!-- 玩法说明 -->
   <div class="modal-layer" id="rules-modal" hidden>
     <div class="modal modal--rules" role="dialog" aria-modal="true" aria-labelledby="rules-title">
@@ -409,6 +510,7 @@
           <li><strong>5 题对决</strong><span>每局从词库随机抽取 5 道题：释义抢答每题限时 3 秒，拼写补全每题限时 5 秒。题目会展示单词的音标与词性；可在「导入单词」里按教材年级、学期、单元选择本局词库，也可以粘贴或上传自定义词库。</span></li>
           <li><strong>两种模式</strong><span>开始前可在待机界面切换模式：<em>释义抢答</em>看完整单词，从 4 个中文释义里选出正确的一项；<em>拼写补全</em>给出中文释义与音标，单词中空缺 1 个字母，从 4 个字母里选出能补全单词的一项。两种模式都保证 4 个选项互不相同且只有 1 个正确。</span></li>
           <li><strong>选择英雄</strong><span>开始前点击玩家卡片上的「更换英雄」，为双方选择不同角色。英雄拥有专属配色、攻击方式和技能名称；刘禅在顶部对战舞台使用专属多部件 Spine 角色骨架，其余英雄使用立绘战牌 Spine 骨架。</span></li>
+          <li><strong>联机对战（P2P）</strong><span>点击顶栏「联机」或待机页的「联机对战」：房主点「创建房间」并把 4 位房间码发给好友，好友切到「加入房间」输入房间码，即可通过 WebRTC 点对点直连。房主统一选择词库、模式与双方英雄，并由房主开始对局；双方各自用 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>（或点击自己一侧的选项）抢答，判定规则与同屏对战一致。</span></li>
           <li><strong>双人抢答</strong><span>玩家 1 按 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>，玩家 2 按 <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>，分别对应从上到下的四个选项（释义模式为释义，拼写模式为缺失字母）。</span></li>
           <li><strong>答对即攻击</strong><span>先答对的一方用当前英雄攻击对手，对手扣除 20 HP，本题结束。顶部对战舞台会用 Spine 骨骼动画实时演出角色出击与受击；连续答对 2 题即释放当前英雄的必杀技（之后每再连对 2 题再次触发），演出更炫酷，伤害仍为 20 HP。</span></li>
           <li><strong>答错锁定</strong><span>答错的一方本题不能再作答，但对手仍可继续抢答。答错、超时或双方都答错都会中断连对。</span></li>
@@ -437,6 +539,8 @@
   <script src="hero-assets.js"></script>
   <script src="assets/spine/rigs.js"></script>
   <script src="spine-stage.js"></script>
+  <script src="assets/vendor/peerjs.min.js"></script>
+  <script src="net.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

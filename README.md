@@ -21,6 +21,8 @@ python -m http.server 8765
 
 然后访问 <http://127.0.0.1:8765/>。
 
+同屏双人对战完全离线可用；使用「联机对战」时，双方浏览器需要能访问 PeerJS 公共信令服务器（或在联机面板「高级」中填写自建 PeerServer 地址）。
+
 词库和音效开关保存在浏览器的 `localStorage` 中；如果浏览器禁止本地文件使用本地存储，导入仍然可以在当前页面生效，刷新后会恢复内置词库。
 
 ## 玩法
@@ -60,6 +62,27 @@ python -m http.server 8765
 - **选项生成保证**：正确项即空缺的单个字母；干扰项优先取形近 / 音近字母替换、字母表相邻字母替换，并做大小写形态匹配（如 `Monday` 空缺 `M`/其它大写字母），再经随机字母补齐；所有选项按小写去重，保证 4 个选项互不相同且恰好只有 1 个正确。即使词库不足 4 个词也能生成 4 个唯一选项。
 - 核心出题接口：`buildQuestions(entries, count, rng, { mode: 'meaning' | 'spell' })`（默认 `'meaning'`，保持向后兼容）；时限通过 `roundTimeMs(mode)` 获取。释义题返回 `{ mode, word, meaning, phonetic, pos, options, answerIndex }`；拼写题额外返回 `blank: { start, length }`。
 - 模式选择状态保存在 `localStorage` 的 `wordduel.mode.v1`；开局将模式与词库一起记入结算页脚注。
+
+## 联机对战（WebRTC P2P）
+
+除同屏双人外，两位玩家还可以各用一台设备，通过 **WebRTC DataChannel（PeerJS 1.5.5）** 点对点联机对战，无需自建业务服务器。
+
+1. 双方各自打开游戏页面（`index.html` 或本地服务器地址）；
+2. 房主点击待机界面「联机对战」或顶栏「联机」→「创建房间」，把生成的 4 位房间码（字母与数字，去除了易混淆的 `0 / 1 / I / L / O`）告诉好友；等待期间可点击「复制」；
+3. 加入者打开「联机对战」→ 切到「加入房间」→ 输入房间码 →「加入房间」；
+4. 连接成功后，房主在大厅里点击「开始对战」。加入者点击「再来一局」会向房主发出请求，房主会直接开下一局。
+
+规则与同屏一致（5 题、释义 3 秒 / 拼写 5 秒、20 伤害、三档技能），额外约定：
+
+- **房主权威**：房主决定词库、对战模式、双方初始英雄，并生成/下发题目与判定结果；加入者只提交答案（已作答后选项进入等待态），收到房主下发的 `resolve` 后同步结算演出与 HP / 连击。
+- **座位与操作**：房主固定为「玩家 1 / 房主」，加入者固定为「玩家 2 / 加入者」。每台设备只操控自己一侧：键盘仍用 `A` `S` `D` `F` 选 4 个选项（另支持 `J K L ;` 与数字键 `1 2 3 4`），鼠标/触屏只能点自己一侧的色块，对手一侧禁用置灰。
+- **英雄与选角**：联机时只能在选角面板更换自己的英雄，双方不能选择同一英雄；房主选好后会实时同步给对手。加入者不能切换词库或对战模式（由房主决定）。
+- **网络与计时**：房主每 2.5 秒发送一次 `ping` 测量延迟并显示在大厅（「已直连（WebRTC P2P）· 延迟 N ms」）；房主为加入者的作答时间加入按 RTT 计算的宽限（`clamp(rtt, 60, 400) + 40` ms），避免因网络延迟误判超时。
+- **断线处理**：加入者断开（关闭页面 / 网络中断）时，房主的房间保持在线并回到待机界面，等待新的对手用同一房间码加入；加入者侧若与房主断开，会退回「加入房间」并提示重新加入。
+- **信令服务器**：默认使用 PeerJS 公共云信令（`0.peerjs.com:443`，仅用于交换 SDP/ICE，对局数据走 WebRTC 直连）。打开「联机对战 → 高级：自定义信令服务器」可填写自建 PeerServer 地址（支持 `host`、`host:port`、`wss://host:443/ws?key=xxx` 等格式），配置保存在 `localStorage`。PeerJS 已本地化到 `assets/vendor/peerjs.min.js`，不依赖 CDN。
+- **联机中关闭大厅弹窗**：连接不会断开，可通过顶栏显示房间码的「联机」按钮重新打开；点击「断开房间」才会离开。
+
+> 联机需要浏览器支持 WebRTC（较新的 Chrome / Edge / Firefox / Safari），并且双方都能访问所选的信令服务器；同一局域网或公网均可，跨 NAT 时依赖 STUN（PeerJS 默认配置）。
 
 ## 动态演出（拳皇风格）
 
@@ -200,6 +223,7 @@ Word/
 ├─ index.html              页面结构与图标
 ├─ styles.css              全部样式、动画与响应式布局
 ├─ app.js                  界面交互、计时器、音效、词库选择弹窗、本地存储、Spine 演出接入
+├─ net.js                 联机传输层：PeerJS 封装（房间码、信令服务器地址解析、连接超时与错误分类、请求/响应）
 ├─ spine-stage.js          顶部 Spine 对战舞台：运行时懒加载、骨架加载、动画状态机与 Canvas 渲染
 ├─ game-core.js            核心逻辑：词库解析、出题（释义 / 拼写补全）、胜负判定（浏览器 / Node 共用）
 ├─ assets/spine/
@@ -219,6 +243,9 @@ Word/
 ├─ scripts/build-hero-assets.mjs  扫描英雄语音 / 技能贴图并生成 assets/heroes/manifest.js
 ├─ scripts/build-spine-heroes.mjs 从 model2d 原型图生成全部 119 位英雄的 Spine 骨架、图集、data.js 与 rigs.js 清单（4 位定制 + 115 位按 role 自动配置）
 ├─ assets/heroes/opt/      英雄原型图（带背景宣传图 720×331，按编号存放大图与 thumb 缩略图），供自动抠图生成 model2d 透明 PNG
+├─ assets/vendor/
+│  ├─ peerjs.min.js        本地化的 PeerJS 1.5.5（MIT，WebRTC 数据通道与信令客户端）
+│  └─ peerjs.LICENSE.txt   PeerJS 许可证文本
 ├─ scripts/browser-image.mjs      无头 Edge/Chrome 图片转码（JPG / WebP → PNG，供骨架脚本读取非 PNG 原型图）
 ├─ scripts/png-utils.mjs          手写 PNG 解码 / 编码工具（供骨架脚本使用，无第三方依赖）
 ├─ scripts/optimize-assets.mjs    生成轻量背景图与英雄立绘 / 缩略图（Canvas 编码，无需图像库）
@@ -230,10 +257,12 @@ Word/
 │  └─ sample-words.json
 └─ tests/
    ├─ game-core.test.js    核心逻辑单元测试
-   └─ browser-smoke.mjs    无头 Edge/Chrome 端到端测试（可选开发工具）
+   ├─ browser-smoke.mjs    无头 Edge/Chrome 端到端测试（可选开发工具）
+   ├─ online-e2e.mjs       联机对战端到端测试（双页面 + 本地信令中继，真实 WebRTC）
+   └─ peer-relay-server.mjs 测试用极简 PeerJS 信令中继（仅本地测试使用）
 ```
 
-页面不依赖任何 CDN 或在线字体；唯一随仓库分发的第三方代码是本地化的官方 Spine Canvas 运行时（`assets/spine/spine-canvas.min.js`，版权归 Esoteric Software LLC，使用时请遵循 Spine Runtimes License）；`game-core.js` 通过 UMD 方式同时支持 `<script>` 引入和 Node `require`。
+页面不依赖任何 CDN 或在线字体；随仓库分发的第三方代码均为本地化文件：官方 Spine Canvas 运行时（`assets/spine/spine-canvas.min.js`，版权归 Esoteric Software LLC，使用时请遵循 Spine Runtimes License）与 PeerJS 1.5.5（`assets/vendor/peerjs.min.js`，MIT，见 `assets/vendor/peerjs.LICENSE.txt`）；`game-core.js` 通过 UMD 方式同时支持 `<script>` 引入和 Node `require`。
 
 ## 测试
 
@@ -267,6 +296,18 @@ node tests/browser-smoke.mjs
 | `WORD_DUEL_SHOTS` | 测试截图输出目录，默认在系统临时目录下 |
 
 测试覆盖：内置词库加载、5 题完整对局、键盘与点击两种抢答方式、答错锁定、对手补答、3 秒超时、双方答错、同时抢答、HP 与伤害、顶部 Spine 对战舞台就绪、后羿 / 鲁班七号 / 刘禅 / 狄仁杰多部件角色骨架与战牌骨架加载、攻击/受击骨架动画切换、三档技能（连对 2 / 3 / 4 题分别触发 `skill1 / skill2 / skill3` 动画、对应技能名与分镜档位、连击进度 `技能 N / 4`；刘禅三档专属形态特效 `.sig-bubble / .sig-rotor / .sig-tornado` 与狄仁杰三档专属特效 `.sig-fan / .sig-burst / .sig-decree` 挂载于 `#battle-fx` 且其他英雄不挂载）、特效挂载在舞台内并按角色锚点定位、攻击光束/冲击星芒/伤害数字/拳皇式顿帧击飞、必杀分镜与镜头推近（cut-in 完整位于对战舞台内）、攻击音效合成与音效开关、选项放大尺寸、题间进度、结算数据与焦点、再来一局、对局中顶栏锁定、按教材选择年级/学期/单元与回显（含 textbook.js 懒加载与加载中提示）、题面音标词性展示、拼写补全模式（模式切换与持久化、释义/音标展示、单字母空缺槽与四选一唯一性、5 秒倒计时与超时、答错锁定、补全命中、结算填回单词、移动端布局与截图）、粘贴导入校验、CSV 文件上传、JSON 预览、恢复内置词库、Enter 开始、Esc 关闭弹窗、首屏不请求教材词库与原始大图、英雄图片走优化资源、英雄语音与技能贴图、平板和手机布局（舞台在上、卡片并排、答题区在下）以及触屏点选。
+
+### 联机对战端到端测试
+
+`tests/online-e2e.mjs` 会启动一个本地极简 PeerJS 信令中继（`tests/peer-relay-server.mjs`，只中继信令，不转发对局数据），再用同一个无头浏览器的两个页面分别扮演房主与加入者，通过真实 WebRTC DataChannel 完整打完一局联机对战。前置条件与上节相同（本地 8765 静态服务器 + Edge/Chrome + Node.js 22+），无需访问外部网络：
+
+```powershell
+node tests/online-e2e.mjs
+```
+
+支持与 `browser-smoke.mjs` 相同的环境变量 `BROWSER_PATH`、`WORD_DUEL_URL`、`WORD_DUEL_SHOTS`。
+
+测试覆盖：联机面板与创建/加入切换、房间码格式与输入过滤（大写 / 过滤非法字符 / 4 位）、错误房间码提示与状态回滚、真实 PeerJS 连接与 P2P 直连、双方大厅信息同步（英雄 / 词库 / 模式 / 延迟）、房间码保留与 `busy`/断线提示、加入者模式与选角限制、更换英雄实时同步、房主开始对战同步开局、联机选项侧禁用与本地座位键盘分流、加入者作答等待房主判定、答错广播与锁定、双方各自答错后对手补答、连对 2 题触发技能并同步 HP / 连击、超时等待房主判定、结算面板双方一致、加入者「再来一局」请求、加入者离开后房主房间保持在线且回到待机。
 
 ## 可调整的常量
 
