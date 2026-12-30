@@ -134,7 +134,6 @@ function heroPortrait(hero) {
       hpId: 'p1-hp',
       fillId: 'p1-hp-fill',
       hitsId: 'p1-hits',
-      missesId: 'p1-misses',
       statusId: 'p1-status'
     },
     {
@@ -145,7 +144,6 @@ function heroPortrait(hero) {
       hpId: 'p2-hp',
       fillId: 'p2-hp-fill',
       hitsId: 'p2-hits',
-      missesId: 'p2-misses',
       statusId: 'p2-status'
     }
   ];
@@ -292,10 +290,10 @@ function heroPortrait(hero) {
     var fighter = byId(player.fighterId);
     return {
       fighter: fighter,
+      hpPanel: byId(player.id + '-hp-panel'),
       hp: byId(player.hpId),
       hpFill: byId(player.fillId),
       hits: byId(player.hitsId),
-      misses: byId(player.missesId),
       status: byId(player.statusId),
       statusText: byId(player.statusId).querySelector('.status-text'),
       avatar: fighter.querySelector('.fighter__avatar'),
@@ -305,10 +303,6 @@ function heroPortrait(hero) {
       watermark: fighter.querySelector('.fighter__watermark'),
       pickBtn: byId(player.id + '-pick-hero'),
       title: fighter.querySelector('.fighter__title'),
-      skillIcon: byId(player.id + '-skill-icon'),
-      skillName: byId(player.id + '-skill-name'),
-      streak: byId(player.id + '-streak'),
-      streakText: byId(player.id + '-streak-text'),
       keys: fighter.querySelector('.fighter__keys')
     };
   });
@@ -688,21 +682,10 @@ function heroPortrait(hero) {
     var els = playerEls[index];
     els.hp.textContent = String(player.hp);
     els.hits.textContent = String(player.correct);
-    els.misses.textContent = String(player.wrong);
     els.hpFill.style.transform = 'scaleX(' + clamp(player.hp / MAX_HP, 0, 1) + ')';
-    els.fighter.classList.toggle('is-low', player.hp <= DAMAGE_PER_HIT);
-    refreshStreakUI(index);
-  }
-
-  function refreshStreakUI(index) {
-    var els = playerEls[index];
-    if (!els || !els.streakText) return;
-    var player = state.players[index];
-    // 连对题数进度：2 题 → 技能 1 档，3 题 → 2 档，4 题 → 3 档（连对 4 题封顶满格）
-    var progress = Math.min(4, player.streak);
-    els.streakText.textContent = '连击 ' + player.combo + ' · 技能 ' + progress + ' / 4';
-    els.streak.classList.toggle('is-hot', progress >= 1);
-    els.streak.classList.toggle('is-combo', player.combo >= 2);
+    var lowHp = player.hp <= DAMAGE_PER_HIT;
+    els.fighter.classList.toggle('is-low', lowHp);
+    if (els.hpPanel) els.hpPanel.classList.toggle('is-low', lowHp);
   }
 
   function syncBattleStage() {
@@ -780,21 +763,6 @@ function heroPortrait(hero) {
     els.name.textContent = hero.name;
     els.watermark.textContent = hero.glyph;
     if (els.title) els.title.textContent = hero.title;
-    if (els.skillName) els.skillName.textContent = hero.skillName;
-    if (els.skillIcon) {
-      var skillUrl = window.WordDuelAssets ? window.WordDuelAssets.skillIcon(hero, 'skill') : '';
-      els.skillIcon.onerror = function () {
-        this.hidden = true;
-        this.removeAttribute('src');
-      };
-      if (skillUrl) {
-        els.skillIcon.src = skillUrl;
-        els.skillIcon.hidden = false;
-      } else {
-        els.skillIcon.hidden = true;
-        els.skillIcon.removeAttribute('src');
-      }
-    }
     if (els.portrait) {
       els.portrait.style.backgroundImage = 'url("' + heroPortrait(hero) + '")';
     }
@@ -820,16 +788,21 @@ function heroPortrait(hero) {
     playerEls.forEach(function (els, index) {
       els.fighter.classList.add('is-resetting');
       els.fighter.classList.remove('is-low');
+      if (els.hpPanel) {
+        els.hpPanel.classList.add('is-resetting');
+        els.hpPanel.classList.remove('is-low');
+      }
       setStatus(index, '准备就绪');
       refreshPlayerUI(index);
     });
     window.requestAnimationFrame(function () {
       playerEls.forEach(function (els) {
         els.fighter.classList.remove('is-resetting');
+        if (els.hpPanel) els.hpPanel.classList.remove('is-resetting');
       });
     });
     dom.options.replaceChildren();
-    dom.options.classList.remove('is-resolved', 'is-spell');
+    dom.options.classList.remove('is-resolved', 'is-spell', 'is-split');
     dom.playFoot.className = 'play-foot';
     dom.playFoot.replaceChildren();
     dom.timer.classList.remove('is-urgent');
@@ -954,60 +927,107 @@ function heroPortrait(hero) {
     }
   }
 
-  function createOptionSide(playerIndex, optionIndex, meaning, isSpell) {
+  // 选项行本身就是可点击按钮：字母键帽与答案文本合并为一个整体控件，点击任意位置都能选中
+  function createOptionRow(playerIndex, optionIndex, meaning, isSpell) {
     var player = PLAYERS[playerIndex];
     var hero = state.heroes[playerIndex] || { name: '玩家 ' + (playerIndex + 1) };
-    var side = document.createElement('button');
-    side.type = 'button';
-    side.className = 'option-side option-side--p' + (playerIndex + 1);
-    side.dataset.player = String(playerIndex);
-    side.dataset.option = String(optionIndex);
-    side.setAttribute(
+    var onlineMode = isOnline();
+    var labels = onlineMode ? ONLINE_KEY_LABELS : player.keyLabels;
+
+    var row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'option option--p' + (playerIndex + 1);
+    row.dataset.option = String(optionIndex);
+    row.dataset.player = String(playerIndex);
+    row.style.setProperty('--i', String(optionIndex));
+    row.setAttribute(
       'aria-label',
       '玩家 ' + (playerIndex + 1) + ' ' + hero.name + (isSpell ? ' 选择字母：' : ' 选择：') + meaning
     );
+
+    var side = document.createElement('span');
+    side.className = 'option-side option-side--p' + (playerIndex + 1);
+    side.dataset.player = String(playerIndex);
+    side.dataset.option = String(optionIndex);
+    side.setAttribute('aria-hidden', 'true');
     var kbd = document.createElement('kbd');
-    var localOnline = isOnline() && playerIndex === localSeat();
-    if (isOnline() && !localOnline) {
-      side.classList.add('is-remote-side');
-      side.disabled = true;
-      kbd.textContent = '·';
-    } else {
-      var labels = localOnline ? ONLINE_KEY_LABELS : player.keyLabels;
-      kbd.textContent = labels[optionIndex] || String(optionIndex + 1);
-    }
+    kbd.textContent = labels[optionIndex] || String(optionIndex + 1);
     side.append(kbd);
-    return side;
+
+    var text = document.createElement('span');
+    text.className = 'option-text' + (isSpell ? ' option-text--spell' : '');
+    text.textContent = meaning;
+
+    row.append(side, text);
+    return row;
+  }
+
+  function buildAnswerZone(playerIndex, question, isSpell) {
+    var zone = document.createElement('div');
+    zone.className = 'answer-zone answer-zone--p' + (playerIndex + 1);
+    zone.dataset.player = String(playerIndex);
+
+    var head = document.createElement('div');
+    head.className = 'answer-zone__head';
+
+    var tag = document.createElement('span');
+    tag.className = 'answer-zone__tag';
+    var dot = document.createElement('i');
+    dot.className = 'dot dot--p' + (playerIndex + 1);
+    dot.setAttribute('aria-hidden', 'true');
+    var tagLabel = document.createElement('span');
+    tagLabel.textContent = '玩家 ' + (playerIndex + 1);
+    tag.append(dot, tagLabel);
+
+    var name = document.createElement('span');
+    name.className = 'answer-zone__name';
+    name.textContent = playerName(playerIndex);
+
+    var keys = document.createElement('span');
+    keys.className = 'answer-zone__keys';
+    keys.setAttribute('aria-hidden', 'true');
+    PLAYERS[playerIndex].keyLabels.forEach(function (label) {
+      var kbd = document.createElement('kbd');
+      kbd.textContent = label;
+      keys.append(kbd);
+    });
+
+    head.append(tag, name, keys);
+
+    var list = document.createElement('div');
+    list.className = 'answer-zone__list';
+    question.options.forEach(function (meaning, optionIndex) {
+      list.append(createOptionRow(playerIndex, optionIndex, meaning, isSpell));
+    });
+
+    zone.append(head, list);
+    return zone;
   }
 
   function renderOptions(question) {
     var isSpell = question.mode === 'spell';
-    dom.options.classList.remove('is-resolved');
-    dom.options.classList.toggle('is-spell', isSpell);
+    var onlineMode = isOnline();
+    dom.options.className = 'options' +
+      (isSpell ? ' is-spell' : '') +
+      (onlineMode ? ' is-online' : ' is-split');
     dom.options.setAttribute('aria-label', isSpell ? '缺失字母选项' : '释义选项');
     dom.options.replaceChildren();
-    question.options.forEach(function (meaning, optionIndex) {
-      var row = document.createElement('div');
-      row.className = 'option';
-      row.dataset.option = String(optionIndex);
-      row.style.setProperty('--i', String(optionIndex));
 
-      var left = createOptionSide(0, optionIndex, meaning, isSpell);
-      var text = document.createElement('div');
-      text.className = 'option-text' + (isSpell ? ' option-text--spell' : '');
-      text.textContent = meaning;
-      var right = createOptionSide(1, optionIndex, meaning, isSpell);
-
-      row.append(left, text, right);
-      dom.options.append(row);
-    });
-    if (isOnline()) {
-      dom.options.classList.add('is-online');
-      dom.options.dataset.localSeat = String(localSeat());
-    } else {
-      dom.options.classList.remove('is-online');
-      dom.options.removeAttribute('data-local-seat');
+    if (onlineMode) {
+      // 联机对战：双方共用中间的统一答题区，只保留本地玩家的按键提示
+      var seat = localSeat();
+      dom.options.dataset.localSeat = String(seat);
+      question.options.forEach(function (meaning, optionIndex) {
+        dom.options.append(createOptionRow(seat, optionIndex, meaning, isSpell));
+      });
+      return;
     }
+
+    // 同机双人：左右各一个独立答题区，双方在自己的区域选择答案
+    dom.options.removeAttribute('data-local-seat');
+    [0, 1].forEach(function (playerIndex) {
+      dom.options.append(buildAnswerZone(playerIndex, question, isSpell));
+    });
   }
 
   function fillFoot(title, detail) {
@@ -1413,9 +1433,12 @@ function heroPortrait(hero) {
     var callout = document.createElement('div');
     callout.className = 'skill-callout skill-callout--' + (attackerIndex === 0 ? 'p1' : 'p2') + ' skill-callout--tier-' + tier;
     applyFxVars(callout, hero);
-    var iconUrl = window.WordDuelAssets
-      ? window.WordDuelAssets.skillIcon(hero, 'skill')
-      : '';
+    var iconUrl = '';
+    if (window.WordDuelAssets) {
+      iconUrl = window.WordDuelAssets.skillIconForTier
+        ? window.WordDuelAssets.skillIconForTier(hero, tier)
+        : window.WordDuelAssets.skillIcon(hero, 'skill');
+    }
     if (iconUrl) {
       var icon = document.createElement('img');
       icon.className = 'skill-callout__icon';
@@ -1525,6 +1548,69 @@ function heroPortrait(hero) {
     }, 1700);
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 英雄元素技能特效：按 fx 类型（12 类）× 技能档位（1/2/3）生成专属层     */
+  /* flash 闪光 / aura 元素领域 / ring 冲击波 / sign 元素标志 /            */
+  /* trails 元素拖尾 / sparks 火花 / badge 官方技能图标徽章                 */
+  /* ------------------------------------------------------------------ */
+  var HERO_FX_TRAILS = { 1: 3, 2: 5, 3: 7 };
+  var HERO_FX_SPARKS = { 1: 7, 2: 11, 3: 15 };
+
+  function spawnHeroSkillFx(attackerIndex, hero, tier) {
+    if (!hero || SIGNATURE_FX[hero.id]) return;
+    var t = Math.max(1, Math.min(3, tier || 1));
+    var fx = hero.fx || 'blade';
+    var host = dom.battleFx || dom.arena;
+    host.querySelectorAll('.hero-fx').forEach(function (node) { node.remove(); });
+
+    var root = document.createElement('div');
+    root.className = 'hero-fx hero-fx--' + fx + ' hero-fx--tier-' + t +
+      ' hero-fx--' + (attackerIndex === 0 ? 'p1' : 'p2');
+    root.setAttribute('aria-hidden', 'true');
+    applyFxVars(root, hero);
+    root.style.setProperty('--fx-dir', attackerIndex === 0 ? '1' : '-1');
+
+    var trails = '';
+    for (var i = 0; i < HERO_FX_TRAILS[t]; i += 1) trails += '<i style="--i:' + i + '"></i>';
+    var sparks = '';
+    for (var j = 0; j < HERO_FX_SPARKS[t]; j += 1) sparks += '<i style="--i:' + j + '"></i>';
+
+    var html =
+      '<span class="hero-fx__flash"></span>' +
+      '<span class="hero-fx__aura"></span>' +
+      '<span class="hero-fx__ring"></span>';
+    if (t >= 2) html += '<span class="hero-fx__ring hero-fx__ring--b"></span>';
+    if (t >= 3) html += '<span class="hero-fx__ring hero-fx__ring--c"></span>';
+    html +=
+      '<span class="hero-fx__sign"></span>' +
+      '<span class="hero-fx__trails">' + trails + '</span>' +
+      '<span class="hero-fx__sparks">' + sparks + '</span>' +
+      '<span class="hero-fx__badge"><span class="hero-fx__badge-aura"></span></span>';
+    root.innerHTML = html;
+
+    // 技能图标徽章：显示该档位对应的官方技能图标
+    var iconUrl = '';
+    if (window.WordDuelAssets) {
+      iconUrl = window.WordDuelAssets.skillIconForTier
+        ? window.WordDuelAssets.skillIconForTier(hero, t)
+        : window.WordDuelAssets.skillIcon(hero, 'skill');
+    }
+    if (iconUrl) {
+      var badge = root.querySelector('.hero-fx__badge');
+      if (badge) {
+        var icon = document.createElement('img');
+        icon.className = 'hero-fx__icon';
+        icon.alt = '';
+        icon.src = iconUrl;
+        icon.addEventListener('error', function () { icon.remove(); });
+        badge.append(icon);
+      }
+    }
+
+    appendBattleFx(root);
+    window.setTimeout(function () { root.remove(); }, 1900);
+  }
+
   /* 英雄专属技能形态特效：在骨架动作之外补齐标志性视觉
    * 刘禅：skill1 青金球形能量护盾 + 砸地冲击环；skill2 金色机关爪旋环 + 飞拳气浪；
    *       skill3 青色龙卷风 + 收尾金色爆气
@@ -1595,6 +1681,7 @@ function heroPortrait(hero) {
     });
     spinBattleAttack(attackerIndex, skillTier, !!(defenderState && defenderState.hp <= 0));
     spawnSignatureFx(attackerIndex, hero, skillTier);
+    (dom.battleFx || dom.arena).querySelectorAll('.hero-fx').forEach(function (node) { node.remove(); });
 
     // 镜头推近 / 聚焦攻击方 + 锁定页面滚动
     dom.arena.classList.remove('is-cinematic', 'is-cam-p1', 'is-cam-p2', 'is-skill-shake', 'is-hit-shake');
@@ -1624,6 +1711,7 @@ function heroPortrait(hero) {
       defenderEls.fighter.classList.add('is-hit');
 
       spawnSkillEffect(attackerIndex, defenderIndex, hero);
+      spawnHeroSkillFx(attackerIndex, hero, skillTier);
       spawnBeam(attackerIndex, true);
       spawnSkillCallout(attackerIndex, hero, skillTier);
     }, strikeDelay);
@@ -1697,12 +1785,17 @@ function heroPortrait(hero) {
     playerEls.forEach(function (els, index) {
       els.fighter.classList.add('is-resetting');
       els.fighter.classList.remove('is-low');
+      if (els.hpPanel) {
+        els.hpPanel.classList.add('is-resetting');
+        els.hpPanel.classList.remove('is-low');
+      }
       setStatus(index, '准备抢答');
       refreshPlayerUI(index);
     });
     window.requestAnimationFrame(function () {
       playerEls.forEach(function (els) {
         els.fighter.classList.remove('is-resetting');
+        if (els.hpPanel) els.hpPanel.classList.remove('is-resetting');
       });
     });
     state.heroes.forEach(function (hero) {
@@ -1825,23 +1918,44 @@ function heroPortrait(hero) {
     startQuestionClock(round);
   }
 
+  function optionScopeFor(playerIndex) {
+    if (dom.options.classList.contains('is-split')) {
+      var zone = dom.options.querySelector('.answer-zone--p' + (playerIndex + 1));
+      if (zone) return zone;
+    }
+    return dom.options;
+  }
+
   function markWrongChoice(playerIndex, optionIndex, question) {
-    var playerClass = '.option-side--p' + (playerIndex + 1);
-    dom.options.querySelectorAll(playerClass).forEach(function (side) {
-      side.disabled = true;
-      var index = Number(side.dataset.option);
+    var scope = optionScopeFor(playerIndex);
+    // 联机时对手答错只标记对应选项，本地玩家仍可继续抢答
+    if (isOnline() && playerIndex !== localSeat()) {
+      scope.querySelectorAll('.option[data-option="' + optionIndex + '"]').forEach(function (row) {
+        row.classList.add('is-wrong');
+      });
+      return;
+    }
+    var sideClass = '.option-side--p' + (playerIndex + 1);
+    var isSplitZone = dom.options.classList.contains('is-split') && scope !== dom.options;
+    if (isSplitZone) scope.classList.add('is-locked');
+    scope.querySelectorAll('.option').forEach(function (row) {
+      row.disabled = true;
+      var index = Number(row.dataset.option);
+      var side = row.querySelector(sideClass);
       if (index === optionIndex) {
-        side.classList.remove('is-dim');
-        side.classList.add('is-wrong');
-        var kbd = side.querySelector('kbd');
-        if (kbd) kbd.textContent = '✕';
-        side.setAttribute('aria-label', '玩家 ' + (playerIndex + 1) + ' 答错：' + question.options[index]);
+        row.classList.remove('is-dim');
+        row.classList.add('is-wrong');
+        row.setAttribute('aria-label', '答错：' + question.options[index]);
+        if (side) {
+          side.classList.remove('is-dim');
+          side.classList.add('is-wrong');
+          var kbd = side.querySelector('kbd');
+          if (kbd) kbd.textContent = '✕';
+        }
       } else {
-        side.classList.add('is-dim');
+        row.classList.add('is-dim');
       }
     });
-    var row = dom.options.querySelector('.option[data-option="' + optionIndex + '"]');
-    if (row) row.classList.add('is-wrong');
   }
 
   function answer(playerIndex, optionIndex, elapsedOverride) {
@@ -1873,8 +1987,6 @@ function heroPortrait(hero) {
     state.players[playerIndex].wrong += 1;
     state.players[playerIndex].streak = 0;
     state.players[playerIndex].combo = 0;
-    playerEls[playerIndex].misses.textContent = String(state.players[playerIndex].wrong);
-    refreshStreakUI(playerIndex);
     markWrongChoice(playerIndex, optionIndex, question);
     playSound('wrong');
     if (isOnlineHost() && online.connected) {
@@ -2128,13 +2240,25 @@ function heroPortrait(hero) {
     var skillTier = outcome.skillTier || 0;
     var attackerState = state.players[attacker];
     var defenderState = state.players[defender];
-    var correctSide = correctRow ? correctRow.querySelector('.option-side--p' + (attacker + 1)) : null;
-    if (correctSide) {
-      correctSide.classList.remove('is-wrong', 'is-dim', 'is-remote-side', 'is-pending');
-      correctSide.classList.add('is-correct');
-      var kbd = correctSide.querySelector('kbd');
-      if (kbd) kbd.textContent = '✓';
-      correctSide.setAttribute('aria-label', '玩家 ' + (attacker + 1) + ' 答对：' + question.options[correctIndex]);
+    var attackerScope = dom.options.classList.contains('is-split')
+      ? dom.options.querySelector('.answer-zone--p' + (attacker + 1))
+      : dom.options;
+    var winningRow = attackerScope
+      ? attackerScope.querySelector('.option[data-option="' + correctIndex + '"]')
+      : correctRow;
+    if (winningRow) {
+      winningRow.classList.remove('is-wrong', 'is-dim');
+      winningRow.classList.add('is-correct');
+      winningRow.setAttribute('aria-label', '答对：' + question.options[correctIndex]);
+      // 联机统一答题区只渲染本地一侧的键帽：对手答对时同样在正确行上标 ✓
+      var correctSide = winningRow.querySelector('.option-side--p' + (attacker + 1)) ||
+        winningRow.querySelector('.option-side');
+      if (correctSide) {
+        correctSide.classList.remove('is-wrong', 'is-dim', 'is-remote-side', 'is-pending');
+        correctSide.classList.add('is-correct');
+        var kbd = correctSide.querySelector('kbd');
+        if (kbd) kbd.textContent = '✓';
+      }
     }
     playerEls.forEach(function (els) {
       els.fighter.classList.remove('is-live', 'is-out');
@@ -2230,21 +2354,24 @@ function heroPortrait(hero) {
     setTimerUI(resultType === 'timeout' ? 0 : round.timeLimit - outcome.elapsed, round.timeLimit);
     refreshPlayerUI(0);
     refreshPlayerUI(1);
-    refreshStreakUI(0);
-    refreshStreakUI(1);
   }
 
   function presentRoundOutcome(round, outcome, correctIndex, resultType) {
     var question = round.question;
     var index = clamp(Number(correctIndex), 0, question.options.length - 1);
     dom.options.classList.add('is-resolved');
-    dom.options.querySelectorAll('.option-side').forEach(function (side) {
-      side.disabled = true;
+    dom.options.querySelectorAll('.option').forEach(function (row) {
+      row.disabled = true;
+    });
+    dom.options.querySelectorAll('.option[data-option="' + index + '"]').forEach(function (row) {
+      row.classList.remove('is-dim');
+      row.classList.add('is-correct');
     });
     var correctRow = dom.options.querySelector('.option[data-option="' + index + '"]');
-    if (correctRow) correctRow.classList.add('is-correct');
     if (question.mode === 'spell') renderWordDisplay(question, true);
     if (outcome.winner !== null && outcome.winner !== undefined) {
+      var winnerZone = dom.options.querySelector('.answer-zone--p' + (outcome.winner + 1));
+      if (winnerZone) winnerZone.classList.add('is-winner');
       var refs = presentHitCore(round, outcome, question, index, correctRow);
       presentHitTail(round, outcome, refs);
     } else {
@@ -3831,16 +3958,21 @@ function heroPortrait(hero) {
     playerEls.forEach(function (els, index) {
       els.fighter.classList.add('is-resetting');
       els.fighter.classList.remove('is-low');
+      if (els.hpPanel) {
+        els.hpPanel.classList.add('is-resetting');
+        els.hpPanel.classList.remove('is-low');
+      }
       setStatus(index, '准备抢答');
       refreshPlayerUI(index);
     });
     window.requestAnimationFrame(function () {
       playerEls.forEach(function (els) {
         els.fighter.classList.remove('is-resetting');
+        if (els.hpPanel) els.hpPanel.classList.remove('is-resetting');
       });
     });
     dom.options.replaceChildren();
-    dom.options.classList.remove('is-resolved', 'is-spell');
+    dom.options.classList.remove('is-resolved', 'is-spell', 'is-split');
     dom.options.classList.add('is-online');
     dom.playFoot.className = 'play-foot';
     dom.playFoot.replaceChildren();
@@ -3965,8 +4097,6 @@ function heroPortrait(hero) {
     ps.wrong += 1;
     ps.streak = 0;
     ps.combo = 0;
-    if (playerEls[player].misses) playerEls[player].misses.textContent = String(ps.wrong);
-    refreshStreakUI(player);
     markWrongChoice(player, option, question);
     playSound('wrong');
     if (player === localSeat()) {
@@ -4041,13 +4171,13 @@ function heroPortrait(hero) {
 
   function lockOptionSidesForPending(optionIndex) {
     var seat = localSeat();
-    dom.options.querySelectorAll('.option-side').forEach(function (side) {
-      side.disabled = true;
+    dom.options.querySelectorAll('.option').forEach(function (row) {
+      row.disabled = true;
     });
-    dom.options.querySelectorAll('.option-side--p' + (seat + 1)).forEach(function (side) {
-      var index = Number(side.dataset.option);
-      if (index === optionIndex) side.classList.add('is-pending');
-      else side.classList.add('is-dim');
+    dom.options.querySelectorAll('.option[data-player="' + seat + '"]').forEach(function (row) {
+      var index = Number(row.dataset.option);
+      if (index === optionIndex) row.classList.add('is-pending');
+      else row.classList.add('is-dim');
     });
   }
 
@@ -4132,11 +4262,11 @@ function heroPortrait(hero) {
       else stopHeroSelectAudio();
     });
 
+    // 选项整行（字母键帽 + 答案文本）是同一个按钮，点击任意位置都能选中
     dom.options.addEventListener('click', function (event) {
-      var side = event.target.closest('.option-side');
-      if (!side || !dom.options.contains(side)) return;
-      if (side.disabled) return;
-      handleOptionInput(Number(side.dataset.player), Number(side.dataset.option));
+      var row = event.target.closest('.option');
+      if (!row || !dom.options.contains(row) || row.disabled) return;
+      handleOptionInput(Number(row.dataset.player), Number(row.dataset.option));
     });
 
     // 导入弹窗

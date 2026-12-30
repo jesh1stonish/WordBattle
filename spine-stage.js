@@ -879,6 +879,9 @@
           if (!stage || stage.loadSeq !== seq) return null;
           if (!stage.renderer || stage.renderer.ctx !== stage.ctx) {
             stage.renderer = new spine.SkeletonRenderer(stage.ctx);
+            // 启用三角形网格渲染：带权重的 mesh attachment（蒙皮权重）必须走 drawTriangles，
+            // 否则会被 drawImages 跳过，导致部件缺失（关节无法渐变弯曲）。
+            if ('triangleRendering' in stage.renderer) stage.renderer.triangleRendering = true;
           }
           stage.blueprints = blueprints;
           stage.rigs = [

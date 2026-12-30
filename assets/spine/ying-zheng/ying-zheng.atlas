@@ -1,47 +1,33 @@
 ying-zheng.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 21, 136
-  size: 418, 93
-  orig: 418, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 441, 136
-  size: 302, 93
-  orig: 302, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 491, 132
-  orig: 491, 132
+  size: 720, 331
+  orig: 720, 331
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 2, 136
-  size: 17, 98
-  orig: 17, 98
+  xy: 2, 335
+  size: 201, 93
+  orig: 201, 93
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 776, 2
-  size: 245, 113
-  orig: 245, 113
+  xy: 724, 2
+  size: 201, 220
+  orig: 201, 220
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 495, 2
-  size: 279, 119
-  orig: 279, 119
+  xy: 205, 335
+  size: 105, 66
+  orig: 105, 66
   offset: 0, 0
   index: -1

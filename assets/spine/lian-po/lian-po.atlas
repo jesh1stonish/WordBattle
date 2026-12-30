@@ -1,47 +1,33 @@
 lian-po.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 2, 123
-  size: 308, 93
-  orig: 308, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 312, 123
-  size: 171, 93
-  orig: 171, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 266, 2
-  size: 478, 116
-  orig: 478, 116
+  xy: 2, 2
+  size: 303, 264
+  orig: 303, 264
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 485, 123
-  size: 156, 89
-  orig: 156, 89
+  xy: 445, 2
+  size: 135, 125
+  orig: 135, 125
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 746, 2
-  size: 165, 113
-  orig: 165, 113
+  xy: 307, 2
+  size: 136, 238
+  orig: 136, 238
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 262, 119
-  orig: 262, 119
+  xy: 582, 2
+  size: 237, 66
+  orig: 237, 66
   offset: 0, 0
   index: -1

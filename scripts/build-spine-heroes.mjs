@@ -28,6 +28,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { decodePng, encodePng } from './png-utils.mjs';
 import { transcodeImageToPng } from './browser-image.mjs';
+import { segmentParts, buildWeightedMesh, PART_PARENT } from './spine-rigger-v2.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -407,9 +408,124 @@ function deriveAutoParts(alpha, width, height) {
   };
 }
 
+/*
+ * 为配置生成蒙皮权重网格（mesh + 2-骨骼权重），消除"硬纸板"僵硬。
+ * 自动配置与手工配置（刘禅/后羿/鲁班/狄仁杰）共用。
+ */
+function buildConfigMesh(config) {
+  const boneByName = {};
+  for (const bone of config.bones) boneByName[bone.name] = bone.source;
+
+  const _mesh = {};
+  for (const name of Object.keys(config.polygons)) {
+    const bone = boneByName[name];
+    if (!bone) continue;
+    const parentName = PART_PARENT[name] || 'body';
+    const parent = boneByName[parentName] || bone;
+    // 网格细分数：肢体沿长度方向多分几格，让弯曲更平滑
+    const cols = 2;
+    const rows = (name === 'legL' || name === 'legR' || name === 'armL' || name === 'armR') ? 4 : 3;
+    // 用部件多边形包围盒作为网格区域
+    const poly = config.polygons[name];
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (let i = 0; i < poly.length; i += 2) {
+      if (poly[i] < minX) minX = poly[i];
+      if (poly[i] > maxX) maxX = poly[i];
+      if (poly[i + 1] < minY) minY = poly[i + 1];
+      if (poly[i + 1] > maxY) maxY = poly[i + 1];
+    }
+    const bounds = { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+    _mesh[name] = buildWeightedMesh(name, bounds, bone, parent, cols, rows, 0.55);
+  }
+  return _mesh;
+}
+
+/*
+ * v2 自动配置：改用密度轮廓切分（沿 alpha 轮廓定位颈/肩/髋），
+ * 并额外计算每个部件的蒙皮权重网格（mesh + 2-骨骼权重），消除"硬纸板"僵硬。
+ * 返回结构与旧版 deriveAutoParts 兼容（polygons / bones / groundY / ...），
+ * 额外带 config._mesh（供 buildHero 生成带权重的 mesh attachment）。
+ */
+function deriveAutoPartsV2(alpha, width, height) {
+  // 二值化 alpha（接受 0-255 原始 alpha，阈值 128）
+  const bin = new Uint8Array(width * height);
+  for (let p = 0; p < width * height; p += 1) bin[p] = alpha[p] >= 128 ? 1 : 0;
+
+  const result = segmentParts(bin, width, height);
+  const { polygons, bones } = result;
+
+  const _mesh = buildConfigMesh({ polygons, bones });
+
+  return {
+    polygons,
+    bones,
+    groundY: result.groundY,
+    groundCenterX: result.groundCenterX,
+    topMargin: result.topMargin,
+    width: result.width,
+    x: result.x,
+    motionScale: result.motionScale,
+    hasLegs: result.hasLegs,
+    _mesh
+  };
+}
+
 /* -------------------------------------------------------------------------- */
 /* 图像处理                                                                    */
 /* -------------------------------------------------------------------------- */
+
+/*
+ * 生成带权重的 mesh attachment JSON（Spine 4.2）。
+ *
+ * mesh.uvs / mesh.triangles 已在 buildWeightedMesh 中按部件包围盒归一化好；
+ * 这里把每个顶点的世界坐标转成"相对绑定骨骼的本地坐标"，并按 2-骨骼权重
+ * 输出 Spine 的变长 vertices 数组：
+ *   每顶点 = [骨骼数, (骨骼槽位索引, 本地x, 本地y, 权重) × 骨骼数]
+ *
+ * 关键：uvs 基于"部件图集 region 的左上角为原点"，而 region 是部件包围盒
+ * 按 atlasScale 缩放后的图；Spine 用 uvs 在 region 内采样纹理。权重里的
+ * 本地坐标则用源图世界单位（未缩放），Spine 渲染时按 mesh 的 width/height
+ * （源图尺寸）与 region 尺寸的比例做 UV 映射。
+ */
+function buildMeshAttachmentJson(name, mesh, bounds, boneWorld, toWorld, boneIndex) {
+  const parentName = PART_PARENT[name];
+  const bone = boneWorld[SLOT_BONE[name] || name];
+  const parentBone = boneWorld[parentName] || bone;
+
+  // 顶点本地坐标（相对各自绑定骨骼）
+  const vertices = [];
+  for (const v of mesh.weightVertices) {
+    // 顶点世界坐标（源图像素 → world，Y 向上）
+    const w = toWorld([v.x, v.y]);
+    // 绑定骨骼列表：本骨骼 + 父骨骼
+    const binds = v.bones; // [{name, w}]
+    const out = [binds.length];
+    for (const bind of binds) {
+      const b = bind.name === name ? bone : parentBone;
+      const idx = boneIndex[bind.name] != null ? boneIndex[bind.name] : 0;
+      // 本地坐标 = 顶点世界 - 骨骼世界（setup pose 无旋转，直接相减）
+      const lx = round(w.x - b.x);
+      const ly = round(w.y - b.y);
+      out.push(idx, lx, ly, bind.w);
+    }
+    vertices.push(out);
+  }
+
+  // 展平为 Spine vertices 数组（变长）
+  const flatVertices = [];
+  for (const v of vertices) flatVertices.push(...v);
+
+  return {
+    type: 'mesh',
+    path: name,
+    uvs: mesh.uvs,
+    triangles: mesh.triangles,
+    vertices: flatVertices,
+    hull: 4,
+    width: bounds.w,
+    height: bounds.h
+  };
+}
 
 function inPolygon(x, y, poly) {
   let inside = false;
@@ -1711,28 +1827,37 @@ function buildHeroAnimations(config) {
   const ms = config.motionScale;
   const animations = {};
 
-  // 待机：整体呼吸起伏 + 手臂微摆 + 头部轻点
+  // 待机：呼吸起伏 + 重心转移 + 手臂自然摆动 + 头部轻点（相位错开、幅度放大，层次更自然）
   animations.idle = buildAnimation({
     body: {
-      translate: sampleLoop((p) => [0, (14 * ms) * Math.sin(p)], ['x', 'y'], 2.8, 36),
-      rotate: sampleLoop((p) => [1.3 * Math.sin(p + 0.4)], ['value'], 2.8, 36),
-      scale: sampleLoop((p) => [1 - 0.012 * Math.sin(p), 1 + 0.018 * Math.sin(p)], ['x', 'y'], 2.8, 36)
+      // 呼吸：整体上下起伏（幅度明显放大），伴随左右重心转移 + 轻微侧倾，模拟"活物"的微晃
+      translate: sampleLoop((p) => [
+        (10 * ms) * Math.sin(p * 0.5 + 0.3),
+        (30 * ms) * Math.sin(p)
+      ], ['x', 'y'], 3.0, 36),
+      rotate: sampleLoop((p) => [2.6 * Math.sin(p + 0.4)], ['value'], 3.0, 36),
+      scale: sampleLoop((p) => [1 - 0.022 * Math.sin(p), 1 + 0.034 * Math.sin(p)], ['x', 'y'], 3.0, 36)
     },
     head: {
-      rotate: sampleLoop((p) => [-2.4 * Math.sin(p + 0.6)], ['value'], 2.8, 36),
-      translate: sampleLoop((p) => [0, (5 * ms) * Math.sin(p + 0.9)], ['x', 'y'], 2.8, 36)
+      // 头部点头 + 侧倾，相位略滞后于身体，形成"跟随"的次级运动
+      rotate: sampleLoop((p) => [-4.8 * Math.sin(p + 0.6)], ['value'], 3.0, 36),
+      translate: sampleLoop((p) => [0, (12 * ms) * Math.sin(p + 0.9)], ['x', 'y'], 3.0, 36)
     },
     armL: {
-      rotate: sampleLoop((p) => [-3.2 * Math.sin(p + 0.5)], ['value'], 2.8, 36),
-      translate: sampleLoop((p) => [0, (9 * ms) * Math.sin(p + 1.1)], ['x', 'y'], 2.8, 36)
+      // 左臂自然垂摆，幅度更大，与右臂相位错开
+      rotate: sampleLoop((p) => [-9 * Math.sin(p + 0.5)], ['value'], 3.0, 36),
+      translate: sampleLoop((p) => [0, (20 * ms) * Math.sin(p + 1.1)], ['x', 'y'], 3.0, 36)
     },
     armR: {
-      rotate: sampleLoop((p) => [3.6 * Math.sin(p + 0.2)], ['value'], 2.8, 36),
-      translate: sampleLoop((p) => [0, (11 * ms) * Math.sin(p + 1.5)], ['x', 'y'], 2.8, 36)
-    },
-    legL: { rotate: sampleLoop((p) => [1.2 * Math.sin(p + 0.3)], ['value'], 2.8, 36) },
-    legR: { rotate: sampleLoop((p) => [-1.2 * Math.sin(p + 0.3)], ['value'], 2.8, 36) }
+      rotate: sampleLoop((p) => [9 * Math.sin(p + 0.2)], ['value'], 3.0, 36),
+      translate: sampleLoop((p) => [0, (20 * ms) * Math.sin(p + 1.5)], ['x', 'y'], 3.0, 36)
+    }
   });
+  // 腿（若存在）屈伸，模拟重心起伏；相位与身体呼吸错开
+  if (config.bones && config.bones.some((b) => b.name === 'legL')) {
+    animations.idle.bones.legL = { rotate: sampleLoop((p) => [3.4 * Math.sin(p + 0.3)], ['value'], 3.0, 36) };
+    animations.idle.bones.legR = { rotate: sampleLoop((p) => [-3.4 * Math.sin(p + 0.3)], ['value'], 3.0, 36) };
+  }
 
   // 胜利：欢呼跳跃 + 双拳上举
   animations.win = buildAnimation({
@@ -1761,6 +1886,15 @@ function buildHeroAnimations(config) {
   const skills = SKILL_SPECS[config.skillStyle];
   for (const name of ['skill1', 'skill2', 'skill3']) {
     animations[name] = buildTimedAnimation(skills[name], ms);
+  }
+
+  // 只保留实际存在的骨骼的动画轨道，避免引用不存在的骨骼（半身像无 legL/legR）
+  const boneNames = new Set(config.bones.map((bone) => bone.name));
+  for (const animName of Object.keys(animations)) {
+    const bones = animations[animName].bones;
+    for (const trackName of Object.keys(bones)) {
+      if (!boneNames.has(trackName)) delete bones[trackName];
+    }
   }
   return animations;
 }
@@ -1832,10 +1966,18 @@ async function buildHero(config) {
   console.log(`[${config.id}] 源图 ${width}×${height}`);
 
   const alpha = imageHasCutout(source) ? cutoutTransparentBackground(source) : cutoutWhiteBackground(source);
-  if (config.auto) Object.assign(config, deriveAutoParts(alpha, width, height));
+  if (config.auto) Object.assign(config, deriveAutoPartsV2(alpha, width, height));
+  // 手工配置（刘禅/后羿/鲁班/狄仁杰）也补上蒙皮权重网格，消除僵硬
+  if (!config.auto && !config._mesh) config._mesh = buildConfigMesh(config);
+
+  // 实际部件顺序（半身像无腿）：body 放中间层，四肢/头是覆盖层
+  const partNames = Object.keys(config.polygons);
+  const slotOrder = ['legL', 'legR', 'body', 'armL', 'armR', 'head'].filter((n) => partNames.includes(n));
+  if (!slotOrder.includes('body')) slotOrder.push('body');
 
   const coreMasks = {};
   for (const [name, poly] of Object.entries(config.polygons)) {
+    if (name === 'body') continue; // body 稍后由"前景-肢体"推导
     coreMasks[name] = polygonMask(alpha, width, height, poly);
   }
 
@@ -1844,7 +1986,9 @@ async function buildHero(config) {
   if (config.auto) {
     const boneSource = {};
     for (const bone of config.bones) boneSource[bone.name] = bone.source;
-    for (const name of ['head', 'armL', 'armR', 'legL', 'legR']) {
+    for (const name of slotOrder) {
+      if (name === 'body') continue;
+      if (!coreMasks[name]) continue;
       let count = 0;
       for (let p = 0; p < width * height; p += 1) if (coreMasks[name][p]) count += 1;
       if (count > 0) continue;
@@ -1864,9 +2008,10 @@ async function buildHero(config) {
     }
   }
 
-  // 身体 = 前景 - 各部件（向外膨胀 2px 以吞掉轮廓毛边，避免部件移动时留下残影）
+  // 身体 = 前景 - 各肢体部件（向外膨胀 2px 以吞掉轮廓毛边，避免部件移动时留下残影）
   const coveredByLimbs = new Uint8Array(width * height);
-  for (const name of Object.keys(config.polygons)) {
+  for (const name of slotOrder) {
+    if (name === 'body' || !coreMasks[name]) continue;
     const expanded = dilateMask(coreMasks[name], width, height, 2);
     for (let p = 0; p < width * height; p += 1) {
       if (expanded[p]) coveredByLimbs[p] = 1;
@@ -1881,7 +2026,7 @@ async function buildHero(config) {
   if (process.env.SPINE_PREVIEW) writePreview(config, source, alpha, coreMasks);
 
   const parts = {};
-  for (const name of SLOT_ORDER) {
+  for (const name of slotOrder) {
     const extractionMask = name === 'body' ? coreMasks.body : dilateMask(coreMasks[name], width, height, config.dilateRadius);
     const bounds = computeBounds(coreMasks[name], width, height);
     const image = resampleMasked(source, extractionMask, bounds, config.atlasScale);
@@ -1889,7 +2034,7 @@ async function buildHero(config) {
     console.log(`[${config.id}] 部件 ${name}: 源区域 ${bounds.w}×${bounds.h} @(${bounds.x},${bounds.y}) → 图集 ${image.width}×${image.height}（${bounds.count} 像素）`);
   }
 
-  const regions = SLOT_ORDER.map((name) => ({
+  const regions = slotOrder.map((name) => ({
     name,
     width: parts[name].image.width,
     height: parts[name].image.height,
@@ -1914,7 +2059,7 @@ async function buildHero(config) {
     'filter: Linear,Linear',
     'repeat: none'
   ];
-  for (const name of SLOT_ORDER) {
+  for (const name of slotOrder) {
     const region = regions.find((item) => item.name === name);
     atlasLines.push(
       name,
@@ -1944,12 +2089,22 @@ async function buildHero(config) {
     };
   });
 
-  const slotsJson = SLOT_ORDER.map((name) => ({ name, bone: SLOT_BONE[name], attachment: name }));
+  const slotsJson = slotOrder.map((name) => ({ name, bone: SLOT_BONE[name] || name, attachment: name }));
+  const boneIndex = {};
+  config.bones.forEach((bone, i) => { boneIndex[bone.name] = i; });
   const skinAttachments = {};
-  for (const name of SLOT_ORDER) {
+  for (const name of slotOrder) {
     const { bounds } = parts[name];
-    const bone = boneWorld[SLOT_BONE[name]];
+    const bone = boneWorld[SLOT_BONE[name] || name];
     const center = toWorld([bounds.x + bounds.w / 2, bounds.y + bounds.h / 2]);
+
+    // 有蒙皮权重网格 → 生成带权重的 mesh attachment（消除僵硬的关键）
+    const mesh = config._mesh && config._mesh[name];
+    if (mesh) {
+      skinAttachments[name] = { [name]: buildMeshAttachmentJson(name, mesh, bounds, boneWorld, toWorld, boneIndex) };
+      continue;
+    }
+
     skinAttachments[name] = {
       [name]: {
         x: round(center.x - bone.x),

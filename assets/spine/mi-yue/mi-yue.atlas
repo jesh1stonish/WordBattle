@@ -1,47 +1,33 @@
 mi-yue.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 2, 130
-  size: 92, 92
-  orig: 92, 92
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 795, 2
-  size: 170, 92
-  orig: 170, 92
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 314, 126
-  orig: 314, 126
+  size: 217, 262
+  orig: 217, 262
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 535, 2
-  size: 128, 112
-  orig: 128, 112
+  xy: 221, 2
+  size: 105, 237
+  orig: 105, 237
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 665, 2
-  size: 128, 112
-  orig: 128, 112
+  xy: 328, 2
+  size: 106, 100
+  orig: 106, 100
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 318, 2
-  size: 215, 119
-  orig: 215, 119
+  xy: 436, 2
+  size: 180, 66
+  orig: 180, 66
   offset: 0, 0
   index: -1

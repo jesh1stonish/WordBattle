@@ -1,47 +1,47 @@
 jing.png
-size: 1024,128
+size: 1024,256
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
 legL
   rotate: false
-  xy: 269, 2
-  size: 66, 61
-  orig: 66, 61
+  xy: 277, 2
+  size: 69, 39
+  orig: 69, 39
   offset: 0, 0
   index: -1
 legR
   rotate: false
-  xy: 387, 2
-  size: 51, 50
-  orig: 51, 50
+  xy: 394, 2
+  size: 26, 21
+  orig: 26, 21
   offset: 0, 0
   index: -1
 body
   rotate: false
-  xy: 104, 2
-  size: 113, 76
-  orig: 113, 76
+  xy: 2, 2
+  size: 128, 126
+  orig: 128, 126
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 219, 2
-  size: 48, 71
-  orig: 48, 71
+  xy: 132, 2
+  size: 51, 88
+  orig: 51, 88
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 337, 2
-  size: 48, 61
-  orig: 48, 61
+  xy: 348, 2
+  size: 44, 39
+  orig: 44, 39
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 100, 78
-  orig: 100, 78
+  xy: 185, 2
+  size: 90, 44
+  orig: 90, 44
   offset: 0, 0
   index: -1

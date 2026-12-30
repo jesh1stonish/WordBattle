@@ -1,0 +1,2635 @@
+{
+  "generatedAt": "2026-12-28T14:31:17.174Z",
+  "source": "https://game.gtimg.cn/images/yxzj/img201606/heroimg",
+  "heroes": {
+    "hou-yi": {
+      "name": "后羿",
+      "ename": "169",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/169/16900.png",
+          "status": "skipped"
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/169/16910.png",
+          "status": "skipped"
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/169/16920.png",
+          "status": "skipped"
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/169/16930.png",
+          "status": "skipped"
+        }
+      }
+    },
+    "lu-ban": {
+      "name": "鲁班七号",
+      "ename": "112",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/112/11200.png",
+          "bytes": 33584
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/112/11220.png",
+          "bytes": 27615
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/112/11230.png",
+          "bytes": 35154
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/112/11210.png",
+          "bytes": 25829
+        }
+      }
+    },
+    "sun-shangxiang": {
+      "name": "孙尚香",
+      "ename": "111",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/111/11100.png",
+          "bytes": 20971
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/111/11120.png",
+          "bytes": 21281
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/111/11110.png",
+          "bytes": 19598
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/111/11130.png",
+          "bytes": 21318
+        }
+      }
+    },
+    "ma-ke": {
+      "name": "马可波罗",
+      "ename": "132",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/132/13200.png",
+          "bytes": 32783
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/132/13210.png",
+          "bytes": 17824
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/132/13220.png",
+          "bytes": 34064
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/132/13230.png",
+          "bytes": 38165
+        }
+      }
+    },
+    "di-renjie": {
+      "name": "狄仁杰",
+      "ename": "133",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/133/13310.png",
+          "bytes": 38630
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/133/13320.png",
+          "bytes": 40767
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/133/13300.png",
+          "bytes": 35429
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/133/13330.png",
+          "bytes": 40203
+        }
+      }
+    },
+    "yu-ji": {
+      "name": "虞姬",
+      "ename": "174",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/174/17400.png",
+          "bytes": 19919
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/174/17420.png",
+          "bytes": 17094
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/174/17410.png",
+          "bytes": 20484
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/174/17430.png",
+          "bytes": 23171
+        }
+      }
+    },
+    "huang-zhong": {
+      "name": "黄忠",
+      "ename": "192",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/192/19210.png",
+          "bytes": 20967
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/192/19200.png",
+          "bytes": 23066
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/192/19220.png",
+          "bytes": 30712
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/192/19230.png",
+          "bytes": 21123
+        }
+      }
+    },
+    "jia-luo": {
+      "name": "伽罗",
+      "ename": "508",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/508/50810.png",
+          "bytes": 31539
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/508/50820.png",
+          "bytes": 37184
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/508/50800.png",
+          "bytes": 29288
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/508/50830.png",
+          "bytes": 28674
+        }
+      }
+    },
+    "cang": {
+      "name": "苍",
+      "ename": "177",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/177/17710.png",
+          "bytes": 18334
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/177/17700.png",
+          "bytes": 18860
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/177/17720.png",
+          "bytes": 17511
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/177/17730.png",
+          "bytes": 19549
+        }
+      }
+    },
+    "gong-sunli": {
+      "name": "公孙离",
+      "ename": "199",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/199/19900.png",
+          "bytes": 37518
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/199/19910.png",
+          "bytes": 39521
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/199/19930.png",
+          "bytes": 39526
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/199/19920.png",
+          "bytes": 41079
+        }
+      }
+    },
+    "li-yuanfang": {
+      "name": "李元芳",
+      "ename": "173",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/173/17300.png",
+          "bytes": 21093
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/173/17310.png",
+          "bytes": 22667
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/173/17330.png",
+          "bytes": 20923
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/173/17320.png",
+          "bytes": 21837
+        }
+      }
+    },
+    "bai-li": {
+      "name": "百里守约",
+      "ename": "196",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/196/19610.png",
+          "bytes": 41823
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/196/19600.png",
+          "bytes": 41542
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/196/19620.png",
+          "bytes": 39179
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/196/19630.png",
+          "bytes": 39491
+        }
+      }
+    },
+    "ai-lin": {
+      "name": "艾琳",
+      "ename": "155",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/155/15510.png",
+          "bytes": 27779
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/155/15500.png",
+          "bytes": 32130
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/155/15520.png",
+          "bytes": 34981
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/155/15530.png",
+          "bytes": 34855
+        }
+      }
+    },
+    "meng-ya": {
+      "name": "蒙犽",
+      "ename": "524",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/524/52400.png",
+          "bytes": 33750
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/524/52410.png",
+          "bytes": 30462
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/524/52420.png",
+          "bytes": 30253
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/524/52430.png",
+          "bytes": 35347
+        }
+      }
+    },
+    "ge-ya": {
+      "name": "戈娅",
+      "ename": "548",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/548/54810.png",
+          "bytes": 34534
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/548/54800.png",
+          "bytes": 32386
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/548/54820.png",
+          "bytes": 35204
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/548/54830.png",
+          "bytes": 35064
+        }
+      }
+    },
+    "lai-xiao": {
+      "name": "莱西奥",
+      "ename": "545",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/545/54500.png",
+          "bytes": 33814
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/545/54510.png",
+          "bytes": 31326
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/545/54520.png",
+          "bytes": 32189
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/545/54530.png",
+          "bytes": 31836
+        }
+      }
+    },
+    "ao-yin": {
+      "name": "敖隐",
+      "ename": "519",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/519/51900.png",
+          "bytes": 33039
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/519/51920.png",
+          "bytes": 32335
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/519/51910.png",
+          "bytes": 30034
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/519/51930.png",
+          "bytes": 30027
+        }
+      }
+    },
+    "sun-quan": {
+      "name": "孙权",
+      "ename": "151",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/151/15100.png",
+          "bytes": 29603
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/151/15110.png",
+          "bytes": 30347
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/151/15130.png",
+          "bytes": 36272
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/151/15120.png",
+          "bytes": 27034
+        }
+      }
+    },
+    "wang-zhaojun": {
+      "name": "王昭君",
+      "ename": "152",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/152/15200.png",
+          "bytes": 26671
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/152/15210.png",
+          "bytes": 24931
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/152/15230.png",
+          "bytes": 25983
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/152/15220.png",
+          "bytes": 26497
+        }
+      }
+    },
+    "an-qi-la": {
+      "name": "安琪拉",
+      "ename": "142",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/142/14200.png",
+          "bytes": 30158
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/142/14220.png",
+          "bytes": 30571
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/142/14210.png",
+          "bytes": 31695
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/142/14230.png",
+          "bytes": 36587
+        }
+      }
+    },
+    "da-ji": {
+      "name": "妲己",
+      "ename": "109",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/109/10900.png",
+          "bytes": 18887
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/109/10910.png",
+          "bytes": 16996
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/109/10920.png",
+          "bytes": 19532
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/109/10930.png",
+          "bytes": 20882
+        }
+      }
+    },
+    "zhu-ge-liang": {
+      "name": "诸葛亮",
+      "ename": "190",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/190/19010.png",
+          "bytes": 21445
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/190/19000.png",
+          "bytes": 23718
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/190/19020.png",
+          "bytes": 21534
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/190/19030.png",
+          "bytes": 20510
+        }
+      }
+    },
+    "diao-chan": {
+      "name": "貂蝉",
+      "ename": "141",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/141/14110.png",
+          "bytes": 20696
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/141/14130.png",
+          "bytes": 18055
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/141/14100.png",
+          "bytes": 18246
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/141/14120.png",
+          "bytes": 20714
+        }
+      }
+    },
+    "zhen-ji": {
+      "name": "甄姬",
+      "ename": "127",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/127/12700.png",
+          "bytes": 26603
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/127/12710.png",
+          "bytes": 36389
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/127/12720.png",
+          "bytes": 32633
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/127/12730.png",
+          "bytes": 35527
+        }
+      }
+    },
+    "xiao-qiao": {
+      "name": "小乔",
+      "ename": "106",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/106/10600.png",
+          "bytes": 21022
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/106/10620.png",
+          "bytes": 20161
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/106/10630.png",
+          "bytes": 19912
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/106/10610.png",
+          "bytes": 21349
+        }
+      }
+    },
+    "zhou-yu": {
+      "name": "周瑜",
+      "ename": "124",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/124/12410.png",
+          "bytes": 34561
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/124/12400.png",
+          "bytes": 31355
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/124/12420.png",
+          "bytes": 24905
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/124/12430.png",
+          "bytes": 28913
+        }
+      }
+    },
+    "ying-zheng": {
+      "name": "嬴政",
+      "ename": "110",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/110/11000.png",
+          "bytes": 31587
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/110/11010.png",
+          "bytes": 28715
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/110/11030.png",
+          "bytes": 33762
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/110/11020.png",
+          "bytes": 32879
+        }
+      }
+    },
+    "wu-ze-tian": {
+      "name": "武则天",
+      "ename": "136",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/136/13600.png",
+          "bytes": 30893
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/136/13610.png",
+          "bytes": 29978
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/136/13620.png",
+          "bytes": 35595
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/136/13630.png",
+          "bytes": 27532
+        }
+      }
+    },
+    "gan-jiang": {
+      "name": "干将莫邪",
+      "ename": "182",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/182/18200.png",
+          "bytes": 29725
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/182/18210.png",
+          "bytes": 32463
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/182/18230.png",
+          "bytes": 27916
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/182/18220.png",
+          "bytes": 28751
+        }
+      }
+    },
+    "zhang-liang": {
+      "name": "张良",
+      "ename": "156",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/156/15620.png",
+          "bytes": 31956
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/156/15610.png",
+          "bytes": 30369
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/156/15630.png",
+          "bytes": 32852
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/156/15600.png",
+          "bytes": 34264
+        }
+      }
+    },
+    "bu-zhi-huowu": {
+      "name": "不知火舞",
+      "ename": "157",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/157/15720.png",
+          "bytes": 19566
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/157/15710.png",
+          "bytes": 17103
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/157/15730.png",
+          "bytes": 19772
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/157/15700.png",
+          "bytes": 20880
+        }
+      }
+    },
+    "bian-que": {
+      "name": "扁鹊",
+      "ename": "119",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/119/11900.png",
+          "bytes": 77468
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/119/11910.png",
+          "bytes": 93243
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/119/11930.png",
+          "bytes": 35688
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/119/11920.png",
+          "bytes": 31497
+        }
+      }
+    },
+    "gao-jianli": {
+      "name": "高渐离",
+      "ename": "115",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/115/11520.png",
+          "bytes": 20219
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/115/11510.png",
+          "bytes": 20531
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/115/11530.png",
+          "bytes": 21845
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/115/11500.png",
+          "bytes": 18308
+        }
+      }
+    },
+    "mi-yue": {
+      "name": "芈月",
+      "ename": "121",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/121/12100.png",
+          "bytes": 24806
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/121/12110.png",
+          "bytes": 24978
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/121/12130.png",
+          "bytes": 24565
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/121/12120.png",
+          "bytes": 26293
+        }
+      }
+    },
+    "nv-wa": {
+      "name": "女娲",
+      "ename": "179",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/179/17910.png",
+          "bytes": 29093
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/179/17920.png",
+          "bytes": 26099
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/179/17930.png",
+          "bytes": 30131
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/179/17900.png",
+          "bytes": 35785
+        }
+      }
+    },
+    "yi-xing": {
+      "name": "弈星",
+      "ename": "197",
+      "slots": {
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/197/19730.png",
+          "bytes": 30283
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/197/19700.png",
+          "bytes": 33959
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/197/19720.png",
+          "bytes": 30546
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/197/19710.png",
+          "bytes": 32526
+        }
+      }
+    },
+    "yang-yuhuan": {
+      "name": "杨玉环",
+      "ename": "176",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/176/17600.png",
+          "bytes": 39633
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/176/17610.png",
+          "bytes": 34316
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/176/17630.png",
+          "bytes": 40003
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/176/17620.png",
+          "bytes": 31281
+        }
+      }
+    },
+    "shang-guan": {
+      "name": "上官婉儿",
+      "ename": "513",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/513/51310.png",
+          "bytes": 34708
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/513/51300.png",
+          "bytes": 31703
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/513/51320.png",
+          "bytes": 33150
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/513/51330.png",
+          "bytes": 33596
+        }
+      }
+    },
+    "si-ma-yi": {
+      "name": "司马懿",
+      "ename": "137",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/137/13720.png",
+          "bytes": 30199
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/137/13700.png",
+          "bytes": 36047
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/137/13710.png",
+          "bytes": 34757
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/137/13730.png",
+          "bytes": 34368
+        }
+      }
+    },
+    "shen-mengxi": {
+      "name": "沈梦溪",
+      "ename": "312",
+      "slots": {
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/312/31230.png",
+          "bytes": 30748
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/312/31220.png",
+          "bytes": 37061
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/312/31210.png",
+          "bytes": 30432
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/312/31200.png",
+          "bytes": 107125
+        }
+      }
+    },
+    "chang-e": {
+      "name": "嫦娥",
+      "ename": "515",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/515/51500.png",
+          "bytes": 31693
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/515/51510.png",
+          "bytes": 29930
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/515/51520.png",
+          "bytes": 29781
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/515/51530.png",
+          "bytes": 37229
+        }
+      }
+    },
+    "xi-shi": {
+      "name": "西施",
+      "ename": "523",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/523/52310.png",
+          "bytes": 35515
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/523/52300.png",
+          "bytes": 35491
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/523/52320.png",
+          "bytes": 31831
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/523/52330.png",
+          "bytes": 34489
+        }
+      }
+    },
+    "hai-yue": {
+      "name": "海月",
+      "ename": "521",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/521/52120.png",
+          "bytes": 31693
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/521/52100.png",
+          "bytes": 32306
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/521/52110.png",
+          "bytes": 31945
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/521/52130.png",
+          "bytes": 28578
+        }
+      }
+    },
+    "jin-chan": {
+      "name": "金蝉",
+      "ename": "540",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/540/54000.png",
+          "bytes": 35005
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/540/54030.png",
+          "bytes": 33447
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/540/54010.png",
+          "bytes": 31669
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/540/54020.png",
+          "bytes": 33250
+        }
+      }
+    },
+    "mi-lai-di": {
+      "name": "米莱狄",
+      "ename": "504",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/504/50400.png",
+          "bytes": 37429
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/504/50430.png",
+          "bytes": 32773
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/504/50410.png",
+          "bytes": 35184
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/504/50420.png",
+          "bytes": 33596
+        }
+      }
+    },
+    "hai-nuo": {
+      "name": "海诺",
+      "ename": "563",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/563/56300.png",
+          "bytes": 37281
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/563/56310.png",
+          "bytes": 31504
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/563/56320.png",
+          "bytes": 35353
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/563/56330.png",
+          "bytes": 36831
+        }
+      }
+    },
+    "jiang-ziya": {
+      "name": "姜子牙",
+      "ename": "148",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/148/14800.png",
+          "bytes": 34770
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/148/14820.png",
+          "bytes": 29125
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/148/14810.png",
+          "bytes": 30144
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/148/14830.png",
+          "bytes": 30064
+        }
+      }
+    },
+    "mo-zi": {
+      "name": "墨子",
+      "ename": "108",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/108/10800.png",
+          "bytes": 31354
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/108/10820.png",
+          "bytes": 31634
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/108/10810.png",
+          "bytes": 29278
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/108/10830.png",
+          "bytes": 26459
+        }
+      }
+    },
+    "li-bai": {
+      "name": "李白",
+      "ename": "131",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/131/13100.png",
+          "bytes": 35763
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/131/13110.png",
+          "bytes": 35065
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/131/13120.png",
+          "bytes": 33964
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/131/13130.png",
+          "bytes": 36086
+        }
+      }
+    },
+    "han-xin": {
+      "name": "韩信",
+      "ename": "150",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/150/15000.png",
+          "bytes": 22037
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/150/15010.png",
+          "bytes": 20963
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/150/15020.png",
+          "bytes": 21522
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/150/15030.png",
+          "bytes": 21741
+        }
+      }
+    },
+    "a-ke": {
+      "name": "阿轲",
+      "ename": "116",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/116/11600.png",
+          "bytes": 21435
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/116/11610.png",
+          "bytes": 21196
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/116/11630.png",
+          "bytes": 21831
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/116/11620.png",
+          "bytes": 21019
+        }
+      }
+    },
+    "lan-ling-wang": {
+      "name": "兰陵王",
+      "ename": "153",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/153/15300.png",
+          "bytes": 21123
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/153/15310.png",
+          "bytes": 23184
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/153/15320.png",
+          "bytes": 20600
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/153/15330.png",
+          "bytes": 39223
+        }
+      }
+    },
+    "na-ke-lu-lu": {
+      "name": "娜可露露",
+      "ename": "162",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/162/16200.png",
+          "bytes": 21714
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/162/16220.png",
+          "bytes": 20342
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/162/16210.png",
+          "bytes": 19663
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/162/16230.png",
+          "bytes": 21691
+        }
+      }
+    },
+    "bai-li-xuance": {
+      "name": "百里玄策",
+      "ename": "195",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/195/19500.png",
+          "bytes": 37138
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/195/19510.png",
+          "bytes": 32481
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/195/19530.png",
+          "bytes": 39038
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/195/19520.png",
+          "bytes": 31627
+        }
+      }
+    },
+    "pei-qin-hu": {
+      "name": "裴擒虎",
+      "ename": "502",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/502/50200.png",
+          "bytes": 30115
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/502/50210.png",
+          "bytes": 25083
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/502/50220.png",
+          "bytes": 27775
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/502/50230.png",
+          "bytes": 29805
+        }
+      }
+    },
+    "yun-zhongjun": {
+      "name": "云中君",
+      "ename": "506",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/506/50610.png",
+          "bytes": 36827
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/506/50600.png",
+          "bytes": 36059
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/506/50620.png",
+          "bytes": 33072
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/506/50630.png",
+          "bytes": 33332
+        }
+      }
+    },
+    "yuan-ge": {
+      "name": "元歌",
+      "ename": "125",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/125/12500.png",
+          "bytes": 41569
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/125/12510.png",
+          "bytes": 32793
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/125/12520.png",
+          "bytes": 36398
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/125/12530.png",
+          "bytes": 33192
+        }
+      }
+    },
+    "lan": {
+      "name": "澜",
+      "ename": "528",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/528/52800.png",
+          "bytes": 28855
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/528/52810.png",
+          "bytes": 32567
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/528/52830.png",
+          "bytes": 33016
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/528/52820.png",
+          "bytes": 33108
+        }
+      }
+    },
+    "jing": {
+      "name": "镜",
+      "ename": "531",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/531/53110.png",
+          "bytes": 35130
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/531/53100.png",
+          "bytes": 33114
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/531/53130.png",
+          "bytes": 35711
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/531/53120.png",
+          "bytes": 35117
+        }
+      }
+    },
+    "yao": {
+      "name": "曜",
+      "ename": "522",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/522/52200.png",
+          "bytes": 31633
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/522/52210.png",
+          "bytes": 33949
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/522/52220.png",
+          "bytes": 36509
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/522/52230.png",
+          "bytes": 35830
+        }
+      }
+    },
+    "yun-ying": {
+      "name": "云缨",
+      "ename": "538",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/538/53810.png",
+          "bytes": 31679
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/538/53800.png",
+          "bytes": 26612
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/538/53820.png",
+          "bytes": 33315
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/538/53830.png",
+          "bytes": 35325
+        }
+      }
+    },
+    "ma-chao": {
+      "name": "马超",
+      "ename": "518",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/518/51800.png",
+          "bytes": 35917
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/518/51820.png",
+          "bytes": 34970
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/518/51810.png",
+          "bytes": 30321
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/518/51830.png",
+          "bytes": 36419
+        }
+      }
+    },
+    "ju-you-jing": {
+      "name": "橘右京",
+      "ename": "163",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/163/16300.png",
+          "bytes": 17900
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/163/16310.png",
+          "bytes": 20422
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/163/16320.png",
+          "bytes": 18523
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/163/16330.png",
+          "bytes": 20301
+        }
+      }
+    },
+    "hua-mu-lan": {
+      "name": "花木兰",
+      "ename": "154",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/154/15420.png",
+          "bytes": 51752
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/154/15410.png",
+          "bytes": 54315
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/154/15400.png",
+          "bytes": 54613
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/154/15430.png",
+          "bytes": 52019
+        }
+      }
+    },
+    "da-si-ming": {
+      "name": "大司命",
+      "ename": "517",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/517/51700.png",
+          "bytes": 32774
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/517/51710.png",
+          "bytes": 32546
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/517/51720.png",
+          "bytes": 34429
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/517/51730.png",
+          "bytes": 29827
+        }
+      }
+    },
+    "ying": {
+      "name": "影",
+      "ename": "558",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/558/55800.png",
+          "bytes": 33987
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/558/55810.png",
+          "bytes": 30915
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/558/55820.png",
+          "bytes": 32093
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/558/55830.png",
+          "bytes": 34933
+        }
+      }
+    },
+    "ya-se": {
+      "name": "亚瑟",
+      "ename": "166",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/166/16600.png",
+          "bytes": 20710
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/166/16610.png",
+          "bytes": 20705
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/166/16630.png",
+          "bytes": 21283
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/166/16620.png",
+          "bytes": 21324
+        }
+      }
+    },
+    "zhao-yun": {
+      "name": "赵云",
+      "ename": "107",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/107/10710.png",
+          "bytes": 31688
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/107/10730.png",
+          "bytes": 35676
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/107/10720.png",
+          "bytes": 37735
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/107/10700.png",
+          "bytes": 48346
+        }
+      }
+    },
+    "guan-yu": {
+      "name": "关羽",
+      "ename": "140",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/140/14000.png",
+          "bytes": 20428
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/140/14020.png",
+          "bytes": 19651
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/140/14030.png",
+          "bytes": 23109
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/140/14010.png",
+          "bytes": 21002
+        }
+      }
+    },
+    "lv-bu": {
+      "name": "吕布",
+      "ename": "123",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/123/12300.png",
+          "bytes": 21826
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/123/12320.png",
+          "bytes": 19883
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/123/12310.png",
+          "bytes": 18585
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/123/12330.png",
+          "bytes": 19220
+        }
+      }
+    },
+    "cao-cao": {
+      "name": "曹操",
+      "ename": "128",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/128/12800.png",
+          "bytes": 31649
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/128/12810.png",
+          "bytes": 36637
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/128/12830.png",
+          "bytes": 38452
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/128/12820.png",
+          "bytes": 31526
+        }
+      }
+    },
+    "dian-wei": {
+      "name": "典韦",
+      "ename": "129",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/129/12900.png",
+          "bytes": 34757
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/129/12920.png",
+          "bytes": 33966
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/129/12930.png",
+          "bytes": 34097
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/129/12910.png",
+          "bytes": 33129
+        }
+      }
+    },
+    "xia-hou-dun": {
+      "name": "夏侯惇",
+      "ename": "126",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/126/12610.png",
+          "bytes": 42187
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/126/12620.png",
+          "bytes": 43146
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/126/12600.png",
+          "bytes": 41450
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/126/12630.png",
+          "bytes": 39615
+        }
+      }
+    },
+    "lao-fu-zi": {
+      "name": "老夫子",
+      "ename": "139",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/139/13900.png",
+          "bytes": 22060
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/139/13910.png",
+          "bytes": 21056
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/139/13930.png",
+          "bytes": 19691
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/139/13920.png",
+          "bytes": 21956
+        }
+      }
+    },
+    "cheng-yao-jin": {
+      "name": "程咬金",
+      "ename": "144",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/144/14400.png",
+          "bytes": 21386
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/144/14410.png",
+          "bytes": 21475
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/144/14420.png",
+          "bytes": 21545
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/144/14430.png",
+          "bytes": 20937
+        }
+      }
+    },
+    "gong-ben": {
+      "name": "宫本武藏",
+      "ename": "130",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/130/13000.png",
+          "bytes": 33864
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/130/13010.png",
+          "bytes": 31587
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/130/13020.png",
+          "bytes": 34911
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/130/13030.png",
+          "bytes": 33844
+        }
+      }
+    },
+    "yang-jian": {
+      "name": "杨戬",
+      "ename": "178",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/178/17800.png",
+          "bytes": 34385
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/178/17810.png",
+          "bytes": 38586
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/178/17830.png",
+          "bytes": 38891
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/178/17820.png",
+          "bytes": 33258
+        }
+      }
+    },
+    "ne-zha": {
+      "name": "哪吒",
+      "ename": "180",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/180/18010.png",
+          "bytes": 38213
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/180/18000.png",
+          "bytes": 32310
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/180/18030.png",
+          "bytes": 38664
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/180/18020.png",
+          "bytes": 35063
+        }
+      }
+    },
+    "zhong-wu-yan": {
+      "name": "钟无艳",
+      "ename": "117",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/117/11700.png",
+          "bytes": 20517
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/117/11710.png",
+          "bytes": 22788
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/117/11720.png",
+          "bytes": 22211
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/117/11730.png",
+          "bytes": 20479
+        }
+      }
+    },
+    "da-mo": {
+      "name": "达摩",
+      "ename": "134",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/134/13400.png",
+          "bytes": 20985
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/134/13410.png",
+          "bytes": 22185
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/134/13420.png",
+          "bytes": 19985
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/134/13430.png",
+          "bytes": 22078
+        }
+      }
+    },
+    "ya-dian-na": {
+      "name": "雅典娜",
+      "ename": "183",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/183/18320.png",
+          "bytes": 22795
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/183/18310.png",
+          "bytes": 21442
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/183/18300.png",
+          "bytes": 22826
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/183/18330.png",
+          "bytes": 23153
+        }
+      }
+    },
+    "kai": {
+      "name": "铠",
+      "ename": "193",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/193/19300.png",
+          "bytes": 38485
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/193/19310.png",
+          "bytes": 37809
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/193/19320.png",
+          "bytes": 36838
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/193/19330.png",
+          "bytes": 40737
+        }
+      }
+    },
+    "kuang-tie": {
+      "name": "狂铁",
+      "ename": "503",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/503/50310.png",
+          "bytes": 29951
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/503/50320.png",
+          "bytes": 34218
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/503/50300.png",
+          "bytes": 33745
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/503/50330.png",
+          "bytes": 35363
+        }
+      }
+    },
+    "sun-ce": {
+      "name": "孙策",
+      "ename": "510",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/510/51000.png",
+          "bytes": 36397
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/510/51010.png",
+          "bytes": 32314
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/510/51020.png",
+          "bytes": 36441
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/510/51030.png",
+          "bytes": 37496
+        }
+      }
+    },
+    "zhu-ba-jie": {
+      "name": "猪八戒",
+      "ename": "511",
+      "slots": {
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/511/51130.png",
+          "bytes": 30838
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/511/51120.png",
+          "bytes": 35358
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/511/51110.png",
+          "bytes": 33935
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/511/51100.png",
+          "bytes": 36268
+        }
+      }
+    },
+    "pan-gu": {
+      "name": "盘古",
+      "ename": "529",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/529/52900.png",
+          "bytes": 32096
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/529/52920.png",
+          "bytes": 30495
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/529/52910.png",
+          "bytes": 35719
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/529/52930.png",
+          "bytes": 36439
+        }
+      }
+    },
+    "meng-tian": {
+      "name": "蒙恬",
+      "ename": "527",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/527/52700.png",
+          "bytes": 34785
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/527/52720.png",
+          "bytes": 36586
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/527/52710.png",
+          "bytes": 37723
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/527/52730.png",
+          "bytes": 35005
+        }
+      }
+    },
+    "a-gu-duo": {
+      "name": "阿古朵",
+      "ename": "533",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/533/53310.png",
+          "bytes": 30656
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/533/53300.png",
+          "bytes": 34089
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/533/53320.png",
+          "bytes": 34040
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/533/53330.png",
+          "bytes": 35271
+        }
+      }
+    },
+    "xia-luo-te": {
+      "name": "夏洛特",
+      "ename": "536",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/536/53600.png",
+          "bytes": 32483
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/536/53620.png",
+          "bytes": 34405
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/536/53610.png",
+          "bytes": 26702
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/536/53630.png",
+          "bytes": 33643
+        }
+      }
+    },
+    "si-kong-zhen": {
+      "name": "司空震",
+      "ename": "537",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/537/53700.png",
+          "bytes": 32033
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/537/53710.png",
+          "bytes": 31527
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/537/53720.png",
+          "bytes": 32778
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/537/53730.png",
+          "bytes": 36499
+        }
+      }
+    },
+    "zhao-huai-zhen": {
+      "name": "赵怀真",
+      "ename": "544",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/544/54410.png",
+          "bytes": 30334
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/544/54400.png",
+          "bytes": 29988
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/544/54430.png",
+          "bytes": 33904
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/544/54420.png",
+          "bytes": 33892
+        }
+      }
+    },
+    "ji-xiao-man": {
+      "name": "姬小满",
+      "ename": "564",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/564/56400.png",
+          "bytes": 32534
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/564/56420.png",
+          "bytes": 32536
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/564/56410.png",
+          "bytes": 31660
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/564/56430.png",
+          "bytes": 38209
+        }
+      }
+    },
+    "ya-lian": {
+      "name": "亚连",
+      "ename": "514",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/514/51410.png",
+          "bytes": 32571
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/514/51420.png",
+          "bytes": 35497
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/514/51400.png",
+          "bytes": 36286
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/514/51430.png",
+          "bytes": 33763
+        }
+      }
+    },
+    "sun-wu-kong": {
+      "name": "孙悟空",
+      "ename": "167",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/167/16710.png",
+          "bytes": 35139
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/167/16720.png",
+          "bytes": 10799
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/167/16730.png",
+          "bytes": 10483
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/167/16700.png",
+          "bytes": 34170
+        }
+      }
+    },
+    "lian-po": {
+      "name": "廉颇",
+      "ename": "105",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/105/10520.png",
+          "bytes": 33238
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/105/10500.png",
+          "bytes": 36293
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/105/10510.png",
+          "bytes": 37564
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/105/10530.png",
+          "bytes": 34045
+        }
+      }
+    },
+    "bai-qi": {
+      "name": "白起",
+      "ename": "120",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/120/12000.png",
+          "bytes": 34014
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/120/12010.png",
+          "bytes": 34153
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/120/12020.png",
+          "bytes": 31961
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/120/12030.png",
+          "bytes": 32483
+        }
+      }
+    },
+    "zhang-fei": {
+      "name": "张飞",
+      "ename": "171",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/171/17100.png",
+          "bytes": 21329
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/171/17120.png",
+          "bytes": 20897
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/171/17110.png",
+          "bytes": 19884
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/171/17130.png",
+          "bytes": 22562
+        }
+      }
+    },
+    "niu-mo": {
+      "name": "牛魔",
+      "ename": "168",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/168/16820.png",
+          "bytes": 37588
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/168/16810.png",
+          "bytes": 36506
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/168/16800.png",
+          "bytes": 40782
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/168/16830.png",
+          "bytes": 34403
+        }
+      }
+    },
+    "liu-shan": {
+      "name": "刘禅",
+      "ename": "114",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/114/11400.png",
+          "bytes": 22187
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/114/11410.png",
+          "bytes": 21028
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/114/11420.png",
+          "bytes": 21239
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/114/11430.png",
+          "bytes": 22030
+        }
+      }
+    },
+    "zhuang-zhou": {
+      "name": "庄周",
+      "ename": "113",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/113/11300.png",
+          "bytes": 18082
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/113/11320.png",
+          "bytes": 17498
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/113/11310.png",
+          "bytes": 19526
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/113/11330.png",
+          "bytes": 17295
+        }
+      }
+    },
+    "dong-huang": {
+      "name": "东皇太一",
+      "ename": "187",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/187/18700.png",
+          "bytes": 20966
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/187/18710.png",
+          "bytes": 19944
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/187/18730.png",
+          "bytes": 20836
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/187/18720.png",
+          "bytes": 20981
+        }
+      }
+    },
+    "zhong-kui": {
+      "name": "钟馗",
+      "ename": "175",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/175/17510.png",
+          "bytes": 21187
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/175/17520.png",
+          "bytes": 21758
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/175/17500.png",
+          "bytes": 32508
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/175/17530.png",
+          "bytes": 22210
+        }
+      }
+    },
+    "dun-shan": {
+      "name": "盾山",
+      "ename": "509",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/509/50910.png",
+          "bytes": 31601
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/509/50930.png",
+          "bytes": 35128
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/509/50920.png",
+          "bytes": 36026
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/509/50900.png",
+          "bytes": 32233
+        }
+      }
+    },
+    "xiang-yu": {
+      "name": "项羽",
+      "ename": "135",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/135/13510.png",
+          "bytes": 21911
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/135/13530.png",
+          "bytes": 21935
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/135/13520.png",
+          "bytes": 22384
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/135/13500.png",
+          "bytes": 21855
+        }
+      }
+    },
+    "su-lie": {
+      "name": "苏烈",
+      "ename": "194",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/194/19400.png",
+          "bytes": 36382
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/194/19420.png",
+          "bytes": 36120
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/194/19410.png",
+          "bytes": 36133
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/194/19430.png",
+          "bytes": 47485
+        }
+      }
+    },
+    "meng-qi": {
+      "name": "梦奇",
+      "ename": "198",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/198/19800.png",
+          "bytes": 35051
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/198/19810.png",
+          "bytes": 34547
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/198/19820.png",
+          "bytes": 32588
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/198/19830.png",
+          "bytes": 34930
+        }
+      }
+    },
+    "liu-bang": {
+      "name": "刘邦",
+      "ename": "149",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/149/14910.png",
+          "bytes": 23951
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/149/14930.png",
+          "bytes": 23030
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/149/14900.png",
+          "bytes": 21736
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/149/14920.png",
+          "bytes": 22021
+        }
+      }
+    },
+    "cai-wen-ji": {
+      "name": "蔡文姬",
+      "ename": "184",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/184/18400.png",
+          "bytes": 18645
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/184/18410.png",
+          "bytes": 17946
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/184/18420.png",
+          "bytes": 14689
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/184/18430.png",
+          "bytes": 22426
+        }
+      }
+    },
+    "da-qiao": {
+      "name": "大乔",
+      "ename": "191",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/191/19100.png",
+          "bytes": 20202
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/191/19110.png",
+          "bytes": 19665
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/191/19120.png",
+          "bytes": 20229
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/191/19130.png",
+          "bytes": 19255
+        }
+      }
+    },
+    "sun-bin": {
+      "name": "孙膑",
+      "ename": "118",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/118/11810.png",
+          "bytes": 31717
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/118/11830.png",
+          "bytes": 33492
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/118/11800.png",
+          "bytes": 32788
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/118/11820.png",
+          "bytes": 34952
+        }
+      }
+    },
+    "yao-aux": {
+      "name": "瑶",
+      "ename": "505",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/505/50510.png",
+          "bytes": 31578
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/505/50520.png",
+          "bytes": 34511
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/505/50500.png",
+          "bytes": 32799
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/505/50530.png",
+          "bytes": 31658
+        }
+      }
+    },
+    "ming-shi-yin": {
+      "name": "明世隐",
+      "ename": "501",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/501/50110.png",
+          "bytes": 26998
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/501/50100.png",
+          "bytes": 29673
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/501/50120.png",
+          "bytes": 28334
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/501/50130.png",
+          "bytes": 35394
+        }
+      }
+    },
+    "gui-gu-zi": {
+      "name": "鬼谷子",
+      "ename": "189",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/189/18920.png",
+          "bytes": 21613
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/189/18900.png",
+          "bytes": 19405
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/189/18910.png",
+          "bytes": 21448
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/189/18930.png",
+          "bytes": 22592
+        }
+      }
+    },
+    "tai-yi": {
+      "name": "太乙真人",
+      "ename": "186",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/186/18600.png",
+          "bytes": 19708
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/186/18620.png",
+          "bytes": 20162
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/186/18610.png",
+          "bytes": 21171
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/186/18630.png",
+          "bytes": 19931
+        }
+      }
+    },
+    "lu-ban-dashi": {
+      "name": "鲁班大师",
+      "ename": "525",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/525/52510.png",
+          "bytes": 34383
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/525/52520.png",
+          "bytes": 34049
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/525/52500.png",
+          "bytes": 30578
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/525/52530.png",
+          "bytes": 32062
+        }
+      }
+    },
+    "sang-qi": {
+      "name": "桑启",
+      "ename": "534",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/534/53410.png",
+          "bytes": 32952
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/534/53430.png",
+          "bytes": 34707
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/534/53400.png",
+          "bytes": 35410
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/534/53420.png",
+          "bytes": 36027
+        }
+      }
+    },
+    "duo-li-ya": {
+      "name": "朵莉亚",
+      "ename": "159",
+      "slots": {
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/159/15900.png",
+          "bytes": 37265
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/159/15920.png",
+          "bytes": 32311
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/159/15910.png",
+          "bytes": 33992
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/159/15930.png",
+          "bytes": 33039
+        }
+      }
+    },
+    "shao-si-yuan": {
+      "name": "少司缘",
+      "ename": "577",
+      "slots": {
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/577/57720.png",
+          "bytes": 28614
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/577/57700.png",
+          "bytes": 32952
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/577/57730.png",
+          "bytes": 30832
+        },
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/577/57710.png",
+          "bytes": 29959
+        }
+      }
+    },
+    "kong-kong-er": {
+      "name": "空空儿",
+      "ename": "550",
+      "slots": {
+        "skill1": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/550/55010.png",
+          "error": "HTTP 404"
+        },
+        "skill3": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/550/55030.png",
+          "bytes": 30216
+        },
+        "skill2": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/550/55020.png",
+          "bytes": 30874
+        },
+        "passive": {
+          "url": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/550/55000.png",
+          "bytes": 31322
+        }
+      }
+    },
+    "yuan-liu": {
+      "name": "元流之子",
+      "ename": null,
+      "skipped": "无官方 ename 映射（无原画）"
+    }
+  },
+  "summary": {
+    "heroes": 120,
+    "downloaded": 471,
+    "skipped": 4,
+    "failed": 1
+  }
+}

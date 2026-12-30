@@ -1621,14 +1621,58 @@ body::after {
 .option {
   display: grid;
   grid-template-columns: clamp(70px, 5vw, 84px) minmax(0, 1fr) clamp(70px, 5vw, 84px);
+  width: 100%;
   min-height: 68px;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.045);
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
   animation: optionIn 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
   animation-delay: calc(var(--i, 0) * 42ms);
   transition: border-color 0.2s ease, background 0.2s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.085);
+}
+
+.option:hover:not(:disabled) .option-side {
+  background: rgba(var(--side-rgb), 0.42);
+}
+
+.option:active:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.option:focus-visible {
+  z-index: 3;
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.option--p1 {
+  --side-rgb: var(--p1-rgb);
+}
+
+.option--p2 {
+  --side-rgb: var(--p2-rgb);
+}
+
+.option.is-dim {
+  opacity: 0.26;
 }
 
 .option.is-wrong {
@@ -1642,7 +1686,7 @@ body::after {
   box-shadow: 0 0 0 1px rgba(var(--success-rgb), 0.22), 0 12px 28px rgba(var(--success-rgb), 0.1);
 }
 
-.options.is-resolved .option:not(.is-correct) {
+.options.is-resolved .option:not(.is-correct):not(.is-wrong) {
   opacity: 0.4;
 }
 
@@ -1658,6 +1702,7 @@ body::after {
   line-height: 1.35;
   text-align: center;
   overflow-wrap: anywhere;
+  pointer-events: none;
   transition: color 0.2s ease;
 }
 
@@ -1671,15 +1716,11 @@ body::after {
   display: grid;
   place-items: center;
   min-height: 66px;
-  margin: 0;
-  padding: 0;
-  border: 0;
   background: linear-gradient(135deg, rgba(var(--side-rgb), 0.25), rgba(var(--side-rgb), 0.07));
   color: #fff;
-  cursor: pointer;
-  appearance: none;
-  transition: background 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+  pointer-events: none;
   user-select: none;
+  transition: background 0.18s ease, opacity 0.18s ease;
 }
 
 .option-side--p1 {
@@ -1691,18 +1732,8 @@ body::after {
   background: linear-gradient(225deg, rgba(var(--side-rgb), 0.24), rgba(var(--side-rgb), 0.065));
 }
 
-.option-side:hover:not(:disabled) {
+.option:hover:not(:disabled) .option-side--p2 {
   background: rgba(var(--side-rgb), 0.42);
-}
-
-.option-side:active:not(:disabled) {
-  transform: scale(0.94);
-}
-
-.option-side:focus-visible {
-  z-index: 3;
-  outline: 2px solid var(--gold);
-  outline-offset: -3px;
 }
 
 .option-side kbd {
@@ -1714,14 +1745,6 @@ body::after {
   color: #fff;
   font-size: 0.84rem;
   pointer-events: none;
-}
-
-.option-side:disabled {
-  cursor: default;
-}
-
-.option-side.is-dim {
-  opacity: 0.26;
 }
 
 .option-side.is-wrong {
@@ -5435,112 +5458,6 @@ body.is-cinematic {
   white-space: nowrap;
 }
 
-.fighter__power {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  padding: 8px 10px;
-  border: 1px solid rgba(var(--rgb), 0.24);
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(var(--rgb), 0.15), rgba(7, 11, 24, 0.5) 64%);
-}
-
-.fighter--p2 .fighter__power {
-  flex-direction: row-reverse;
-  background: linear-gradient(225deg, rgba(var(--rgb), 0.15), rgba(7, 11, 24, 0.5) 64%);
-}
-
-.fighter__skill-icon {
-  flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(var(--rgb), 0.55);
-  border-radius: 10px;
-  object-fit: cover;
-  box-shadow: 0 0 14px rgba(var(--rgb), 0.32);
-}
-
-.fighter__skill-icon[hidden] {
-  display: none;
-}
-
-.fighter__power-text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.fighter--p2 .fighter__power-text {
-  align-items: flex-end;
-  text-align: right;
-}
-
-.fighter__power-label {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.fighter__power-label b {
-  color: #fff;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-}
-
-.fighter__streak {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 100%;
-  overflow: hidden;
-  color: var(--soft);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.streak-dot {
-  flex: 0 0 auto;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(var(--rgb), 0.5);
-  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.fighter__streak.is-hot {
-  color: #fff;
-}
-
-.fighter__streak.is-hot .streak-dot {
-  background: var(--accent-bright);
-  box-shadow: 0 0 0 3px rgba(var(--rgb), 0.2), 0 0 12px var(--accent);
-}
-
-.fighter__streak.is-combo {
-  color: var(--accent-bright);
-}
-
-.fighter__streak.is-combo .streak-dot {
-  background: var(--gold);
-  box-shadow: 0 0 12px var(--gold);
-  animation: dotPulse 0.8s ease-in-out infinite alternate;
-}
-
 /* ---------- 舞台内特效定位适配（迁入 #battle-fx 后按角色锚点定位） ---------- */
 .battle-fx .damage-float {
   top: 8%;
@@ -5704,10 +5621,6 @@ body.is-cinematic {
     height: clamp(148px, 20vh, 176px);
     border-radius: 22px;
   }
-
-  .fighter__power {
-    padding: 6px 8px;
-  }
 }
 
 /* 平板及以下：对战舞台通栏 → 两张玩家卡并排 → 中央答题舞台 */
@@ -5777,29 +5690,6 @@ body.is-cinematic {
     margin-top: 2px;
     font-size: 0.6rem;
     letter-spacing: 0.06em;
-  }
-
-  .fighter__power {
-    gap: 5px;
-    padding: 5px 6px;
-    border-radius: 11px;
-  }
-
-  .fighter__skill-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-  }
-
-  .fighter__power-label {
-    font-size: 0.56rem;
-    letter-spacing: 0.02em;
-  }
-
-  .fighter__streak {
-    gap: 4px;
-    font-size: 0.56rem;
-    letter-spacing: 0;
   }
 
   .battle-fx .damage-float {
@@ -6027,26 +5917,6 @@ body.is-cinematic {
     font-size: 0.66rem;
   }
 
-  .fighter__power {
-    gap: 7px;
-    padding: 6px 8px;
-    border-radius: 12px;
-  }
-
-  .fighter__skill-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-  }
-
-  .fighter__power-label {
-    font-size: 0.58rem;
-  }
-
-  .fighter__streak {
-    font-size: 0.6rem;
-  }
-
   .fighter__stats {
     gap: 6px;
   }
@@ -6105,14 +5975,6 @@ body.is-cinematic {
   .fighter__pick {
     padding: 3px 7px;
     font-size: 0.58rem;
-  }
-
-  .fighter__power-label {
-    font-size: 0.54rem;
-  }
-
-  .fighter__streak {
-    font-size: 0.56rem;
   }
 }
 
@@ -7066,8 +6928,9 @@ body.is-cinematic {
   filter: saturate(0.4);
 }
 
-.options.is-online .option-side.is-pending {
-  box-shadow: inset 0 0 0 2px rgba(var(--side-rgb), 0.75);
+.options.is-online .option.is-pending {
+  border-color: rgba(var(--side-rgb), 0.75);
+  box-shadow: inset 0 0 0 2px rgba(var(--side-rgb), 0.55);
   animation: onlinePending 0.9s ease-in-out infinite;
 }
 
@@ -7079,5 +6942,1150 @@ body.is-cinematic {
 @media (max-width: 1000px) {
   .btn--online-cta {
     min-width: 0;
+  }
+}
+
+/* ==========================================================================
+   英雄元素技能特效（按英雄 fx 类型 × 技能档位）
+   flash 闪光 / aura 元素领域 / ring 冲击波 / sign 元素标志 /
+   trails 元素拖尾 / sparks 火花 / badge 官方技能图标徽章
+   ========================================================================== */
+.hero-fx {
+  --hx: 23.5%;
+  --fx-dir: 1;
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.hero-fx--p2 {
+  --hx: 76.5%;
+  --fx-dir: -1;
+}
+
+.hero-fx--tier-3::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--hx) 48%, rgba(var(--fx-rgb), 0.36), transparent 60%);
+  opacity: 0;
+  animation: heroFxVignette 1.35s ease-out forwards;
+}
+
+@keyframes heroFxVignette {
+  0% { opacity: 0; }
+  16% { opacity: 1; }
+  70% { opacity: 0.6; }
+  100% { opacity: 0; }
+}
+
+.hero-fx__flash,
+.hero-fx__aura,
+.hero-fx__ring,
+.hero-fx__sign {
+  position: absolute;
+  left: var(--hx);
+  top: 48%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.hero-fx__flash {
+  height: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--fx-bright) 18%, var(--fx-accent) 44%, transparent 70%);
+  opacity: 0;
+  animation: heroFxFlash 0.42s ease-out forwards;
+}
+
+.hero-fx--tier-2 .hero-fx__flash { height: 60%; }
+.hero-fx--tier-3 .hero-fx__flash { height: 82%; }
+
+@keyframes heroFxFlash {
+  0% { opacity: 0; transform: scale(0.3); }
+  14% { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+.hero-fx__aura {
+  height: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--fx-rgb), 0.5) 0%, rgba(var(--fx-rgb), 0.22) 42%, transparent 72%);
+  opacity: 0;
+  animation: heroFxAura 1.35s ease-out forwards;
+}
+
+@keyframes heroFxAura {
+  0% { opacity: 0; transform: scale(0.35); }
+  22% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.85); }
+}
+
+.hero-fx__ring {
+  height: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--fx-bright);
+  box-shadow: 0 0 18px var(--fx-accent), inset 0 0 16px rgba(var(--fx-rgb), 0.6);
+  opacity: 0;
+  animation: heroFxRing 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s forwards;
+}
+
+.hero-fx__ring--b { animation-delay: 0.22s; }
+.hero-fx__ring--c { animation-delay: 0.36s; }
+
+@keyframes heroFxRing {
+  0% { opacity: 0; transform: scale(0.25); }
+  14% { opacity: 1; }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+.hero-fx__sign {
+  height: 40%;
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: heroFxSign 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.04s forwards;
+}
+
+@keyframes heroFxSign {
+  0% { opacity: 0; transform: scale(0.3) rotate(-16deg); }
+  16% { opacity: 1; transform: scale(1.04) rotate(0deg); }
+  60% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.35) rotate(10deg); }
+}
+
+.hero-fx__trails { position: absolute; inset: 0; }
+
+.hero-fx__trails i {
+  --ang: calc(var(--i) * 14deg - 21deg);
+  position: absolute;
+  left: var(--hx);
+  top: 48%;
+  width: 46%;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--fx-bright) 28%, var(--fx-accent) 78%, transparent);
+  transform-origin: left center;
+  opacity: 0;
+  animation: heroFxTrail 0.62s cubic-bezier(0.16, 0.7, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 0.035s);
+}
+
+@keyframes heroFxTrail {
+  0% { opacity: 0; transform: rotate(calc(var(--fx-dir) * var(--ang))) scaleX(0.15); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(calc(var(--fx-dir) * var(--ang))) scaleX(1.15); }
+}
+
+.hero-fx__sparks { position: absolute; inset: 0; }
+
+.hero-fx__sparks i {
+  --sa: calc(var(--i) * 41deg);
+  position: absolute;
+  left: var(--hx);
+  top: 48%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 50%;
+  background: var(--fx-bright);
+  box-shadow: 0 0 10px var(--fx-accent);
+  opacity: 0;
+  animation: heroFxSpark 0.95s ease-out forwards;
+  animation-delay: calc(0.05s + var(--i) * 0.018s);
+}
+
+@keyframes heroFxSpark {
+  0% { opacity: 0; transform: rotate(var(--sa)) translateX(10px) scale(0.4); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--sa)) translateX(calc(46px + var(--i) * 20px)) scale(0.2); }
+}
+
+.hero-fx__badge {
+  position: absolute;
+  left: var(--hx);
+  top: 7%;
+  height: 26%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  opacity: 0;
+  animation: heroFxBadge 1.05s cubic-bezier(0.16, 0.8, 0.24, 1) 0.06s forwards;
+}
+
+.hero-fx--tier-2 .hero-fx__badge { height: 30%; }
+.hero-fx--tier-3 .hero-fx__badge { height: 36%; }
+
+@keyframes heroFxBadge {
+  0% { opacity: 0; transform: scale(0.2) rotate(-30deg); }
+  18% { opacity: 1; transform: scale(1.12) rotate(0deg); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.15) translateY(-8%); }
+}
+
+.hero-fx__badge-aura {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(var(--fx-rgb), 0.85) 0deg 12deg, transparent 12deg 60deg);
+  filter: blur(0.5px);
+  animation: heroFxBadgeSpin 1.6s linear forwards;
+}
+
+@keyframes heroFxBadgeSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(160deg); }
+}
+
+.hero-fx__icon {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24%;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  background: rgba(6, 10, 22, 0.55);
+  box-shadow: 0 0 18px rgba(var(--fx-rgb), 0.8);
+  filter: saturate(1.15) contrast(1.05);
+}
+
+/* ---------- arrow：箭雨放射 + 箭矢拖尾 ---------- */
+.hero-fx--arrow .hero-fx__sign {
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--fx-bright) 0deg 1.5deg, transparent 1.5deg 14deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 30%, #000 33% 72%, transparent 76%);
+  mask: radial-gradient(circle, transparent 0 30%, #000 33% 72%, transparent 76%);
+  filter: drop-shadow(0 0 8px var(--fx-accent));
+}
+
+.hero-fx--arrow .hero-fx__trails i {
+  width: 52%;
+  height: 3px;
+  --ang: calc(var(--i) * 7deg - 14deg);
+  background: linear-gradient(90deg, transparent 0%, var(--fx-bright) 55%, #fff 85%, transparent 100%);
+}
+
+.hero-fx--arrow .hero-fx__trails i::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  translate: 0 -50%;
+  background: var(--fx-bright);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(0 0 6px var(--fx-accent));
+}
+
+/* ---------- gun：炮口星爆 + 弹道拖尾 ---------- */
+.hero-fx--gun .hero-fx__sign {
+  background: radial-gradient(circle, #fff 0 12%, var(--fx-bright) 22%, var(--fx-accent) 45%, transparent 68%);
+  clip-path: polygon(50% 0%, 58% 30%, 86% 14%, 66% 42%, 100% 50%, 66% 58%, 86% 86%, 58% 70%, 50% 100%, 42% 70%, 14% 86%, 34% 58%, 0% 50%, 34% 42%, 14% 14%, 42% 30%);
+  filter: drop-shadow(0 0 14px var(--fx-accent));
+}
+
+.hero-fx--gun .hero-fx__trails i {
+  width: 56%;
+  height: 8px;
+  --ang: calc(var(--i) * 5deg - 10deg);
+  background: linear-gradient(90deg, transparent, var(--fx-accent) 30%, var(--fx-bright) 70%, #fff);
+}
+
+/* ---------- blade：斩击弧光 + 斜向刀光 ---------- */
+.hero-fx--blade .hero-fx__sign {
+  border-radius: 50%;
+  border: 5px solid transparent;
+  border-top-color: var(--fx-bright);
+  border-right-color: var(--fx-accent);
+  filter: drop-shadow(0 0 12px var(--fx-accent));
+  animation: heroFxBlade 0.72s cubic-bezier(0.2, 0.7, 0.2, 1) 0.02s forwards;
+}
+
+@keyframes heroFxBlade {
+  0% { opacity: 0; transform: scale(0.4) rotate(calc(var(--fx-dir) * -90deg)); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.25) rotate(calc(var(--fx-dir) * 30deg)); }
+}
+
+.hero-fx--blade .hero-fx__trails i {
+  width: 56%;
+  height: 3px;
+  --ang: calc(var(--i) * 26deg - 52deg);
+  background: linear-gradient(90deg, transparent, #fff 20%, var(--fx-bright) 55%, transparent);
+}
+
+/* ---------- arcane：旋转法阵 ---------- */
+.hero-fx--arcane .hero-fx__sign {
+  border-radius: 50%;
+  border: 2px dashed var(--fx-bright);
+  background: conic-gradient(from 0deg, transparent 0 18%, rgba(var(--fx-rgb), 0.55) 22% 28%, transparent 32% 68%, rgba(var(--fx-rgb), 0.55) 72% 78%, transparent 82%);
+  filter: drop-shadow(0 0 10px rgba(var(--fx-rgb), 0.7));
+  animation: heroFxArcane 1.15s linear 0.02s forwards;
+}
+
+@keyframes heroFxArcane {
+  0% { opacity: 0; transform: rotate(0deg) scale(0.3); }
+  18% { opacity: 1; transform: rotate(40deg) scale(1); }
+  100% { opacity: 0; transform: rotate(220deg) scale(1.4); }
+}
+
+/* ---------- fire：火焰气团 ---------- */
+.hero-fx--fire .hero-fx__sign {
+  border-radius: 50% 50% 46% 46% / 64% 64% 36% 36%;
+  background: radial-gradient(60% 66% at 50% 72%, #fff 0%, var(--fx-bright) 18%, var(--fx-accent) 52%, transparent 76%);
+  filter: blur(1px) drop-shadow(0 0 16px var(--fx-accent));
+  animation: heroFxFire 0.9s ease-out 0.02s forwards;
+}
+
+@keyframes heroFxFire {
+  0% { opacity: 0; transform: translateY(14%) scale(0.4); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-26%) scale(1.3); }
+}
+
+.hero-fx--fire .hero-fx__trails i {
+  height: 5px;
+  --ang: calc(var(--i) * 9deg - 18deg);
+}
+
+/* ---------- ice：六角冰晶 ---------- */
+.hero-fx--ice .hero-fx__sign {
+  background: linear-gradient(160deg, #fff, var(--fx-bright) 32%, var(--fx-accent) 72%);
+  clip-path: polygon(50% 0%, 61% 30%, 93% 25%, 69% 50%, 93% 75%, 61% 70%, 50% 100%, 39% 70%, 7% 75%, 31% 50%, 7% 25%, 39% 30%);
+  filter: drop-shadow(0 0 16px var(--fx-accent));
+  animation: heroFxIce 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) 0.02s forwards;
+}
+
+@keyframes heroFxIce {
+  0% { opacity: 0; transform: scale(0.25) rotate(-40deg); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.35) rotate(18deg); }
+}
+
+/* ---------- thunder：锯齿闪电 ---------- */
+.hero-fx--thunder .hero-fx__sign {
+  background: linear-gradient(180deg, #fff, var(--fx-bright) 45%, var(--fx-accent));
+  clip-path: polygon(60% 0%, 24% 54%, 48% 54%, 34% 100%, 80% 40%, 54% 40%, 74% 0%);
+  filter: drop-shadow(0 0 18px var(--fx-accent)) drop-shadow(0 0 4px #fff);
+  animation: heroFxThunder 0.62s steps(5) 0.02s forwards;
+}
+
+@keyframes heroFxThunder {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  28% { opacity: 0.2; }
+  44% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- shadow：暗影漩涡 ---------- */
+.hero-fx--shadow .hero-fx__sign {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(var(--fx-rgb), 0.6) 0%, transparent 64%),
+    conic-gradient(from 0deg, transparent, rgba(16, 2, 32, 0.96) 18%, transparent 34% 52%, rgba(16, 2, 32, 0.9) 68%, transparent 82%);
+  -webkit-mask: radial-gradient(circle, transparent 0 18%, #000 24% 68%, transparent 74%);
+  mask: radial-gradient(circle, transparent 0 18%, #000 24% 68%, transparent 74%);
+  filter: drop-shadow(0 0 16px var(--fx-accent));
+  animation: heroFxShadow 1.05s linear 0.02s forwards;
+}
+
+@keyframes heroFxShadow {
+  0% { opacity: 0; transform: rotate(0deg) scale(0.5); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(-260deg) scale(1.35); }
+}
+
+/* ---------- light：圣光十字星 ---------- */
+.hero-fx--light .hero-fx__sign {
+  background:
+    linear-gradient(90deg, transparent 44%, var(--fx-bright) 47% 53%, transparent 56%),
+    linear-gradient(180deg, transparent 44%, var(--fx-bright) 47% 53%, transparent 56%),
+    radial-gradient(circle, #fff 0 12%, var(--fx-accent) 28%, transparent 58%);
+  filter: drop-shadow(0 0 18px var(--fx-accent));
+  animation: heroFxLight 0.9s ease-out 0.02s forwards;
+}
+
+@keyframes heroFxLight {
+  0% { opacity: 0; transform: scale(0.2) rotate(45deg); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.5) rotate(0deg); }
+}
+
+/* ---------- shield：六边形护盾 ---------- */
+.hero-fx--shield .hero-fx__sign {
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.55), rgba(var(--fx-rgb), 0.6) 44%, transparent 76%);
+  border: 3px solid var(--fx-bright);
+  clip-path: polygon(50% 0%, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+  filter: drop-shadow(0 0 14px var(--fx-accent));
+  animation: heroFxShield 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.02s forwards;
+}
+
+@keyframes heroFxShield {
+  0% { opacity: 0; transform: scale(0.3); }
+  22% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* ---------- wind：旋风弧刃 ---------- */
+.hero-fx--wind .hero-fx__sign {
+  border-radius: 50%;
+  border: 4px solid transparent;
+  border-left-color: var(--fx-bright);
+  border-bottom-color: var(--fx-accent);
+  filter: drop-shadow(0 0 12px var(--fx-accent));
+  animation: heroFxWind 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 0.02s forwards;
+}
+
+@keyframes heroFxWind {
+  0% { opacity: 0; transform: rotate(0deg) scale(0.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(calc(var(--fx-dir) * 420deg)) scale(1.3); }
+}
+
+.hero-fx--wind .hero-fx__trails i {
+  height: 4px;
+  --ang: calc(var(--i) * 16deg - 24deg);
+}
+
+/* ---------- beast：兽爪抓痕 ---------- */
+.hero-fx--beast .hero-fx__sign {
+  background: repeating-linear-gradient(118deg, transparent 0 12%, var(--fx-bright) 12% 19%, transparent 19% 26%);
+  filter: drop-shadow(0 0 12px var(--fx-accent));
+  animation: heroFxBeast 0.72s ease-out 0.02s forwards;
+}
+
+@keyframes heroFxBeast {
+  0% { opacity: 0; transform: scale(0.6) rotate(calc(var(--fx-dir) * -24deg)); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.3) rotate(calc(var(--fx-dir) * 6deg)); }
+}
+
+/* ==========================================================================
+   布局优化：缩小两侧角色栏 / 放大答题选项 / 血量条置于对战舞台顶部（人物动画上方）
+   ========================================================================== */
+
+/* ---------- 对战舞台顶部：双方血量条（人物动画上方） ---------- */
+.battle-hp {
+  --accent: var(--p1);
+  --accent-bright: var(--p1-bright);
+  --rgb: var(--p1-rgb);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(100%, 430px);
+  min-width: 0;
+  padding: 6px 10px 7px;
+  border: 1px solid rgba(var(--rgb), 0.42);
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(5, 9, 20, 0.86), rgba(5, 9, 20, 0.56));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.battle-hp--p1 {
+  justify-self: start;
+}
+
+.battle-hp--p2 {
+  --accent: var(--p2);
+  --accent-bright: var(--p2-bright);
+  --rgb: var(--p2-rgb);
+  justify-self: end;
+}
+
+.battle-hp__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.battle-hp--p2 .battle-hp__top {
+  flex-direction: row-reverse;
+}
+
+.battle-hp .battle-hud__name {
+  justify-self: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: clamp(0.8rem, 1.05vw, 1rem);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--battle-p1) 70%, transparent);
+}
+
+.battle-hp .battle-hud__name--p2 {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--battle-p2) 70%, transparent);
+}
+
+.battle-hp__value {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 3px;
+  line-height: 1;
+}
+
+.battle-hp__value b {
+  color: #fff;
+  font-size: clamp(1.12rem, 1.55vw, 1.45rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.battle-hp__value small {
+  color: var(--muted);
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.battle-hp .hp__track {
+  height: clamp(10px, 1.4vh, 13px);
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.battle-hp--p2 .hp__fill {
+  background: linear-gradient(270deg, var(--accent), var(--accent-bright));
+  transform-origin: right center;
+}
+
+.battle-hp.is-low .battle-hp__value b {
+  color: #ff8295;
+  animation: lowPulse 0.9s ease-in-out infinite alternate;
+}
+
+.battle-hp.is-resetting .hp__fill {
+  transition: none;
+}
+
+/* ---------- 桌面端：缩小两侧角色栏、放大答题选项 ---------- */
+@media (min-width: 1001px) {
+  .arena {
+    grid-template-columns: minmax(156px, 0.42fr) minmax(0, 2.55fr) minmax(156px, 0.42fr);
+  }
+
+  .fighter {
+    gap: 8px;
+    padding: 10px 11px;
+    border-radius: 18px;
+  }
+
+  .fighter__head {
+    gap: 7px;
+  }
+
+  .fighter__avatar {
+    width: clamp(34px, 2.6vw, 40px);
+    border-radius: 11px;
+    font-size: clamp(0.95rem, 1.1vw, 1.12rem);
+  }
+
+  .fighter__tag {
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+  }
+
+  .fighter__name {
+    margin-top: 2px;
+    font-size: clamp(0.86rem, 0.98vw, 0.98rem);
+    letter-spacing: 0.02em;
+  }
+
+  .fighter__title {
+    margin-top: 2px;
+    font-size: 0.54rem;
+    letter-spacing: 0.04em;
+  }
+
+  .fighter__pick {
+    margin-top: 2px;
+    padding: 2px 6px;
+    font-size: 0.54rem;
+  }
+
+  .fighter__status {
+    gap: 5px;
+    padding: 4px 7px;
+    font-size: 0.58rem;
+  }
+
+  .fighter__stats {
+    gap: 4px;
+  }
+
+  .stat-chip {
+    gap: 3px;
+    padding: 5px 6px;
+    border-radius: 8px;
+    font-size: 0.55rem;
+  }
+
+  .stat-chip b {
+    font-size: 0.76rem;
+  }
+
+  .fighter__keys {
+    gap: 3px;
+    font-size: 0.54rem;
+  }
+
+  .fighter__keys kbd {
+    min-width: 17px;
+    height: 17px;
+    padding: 0;
+    font-size: 0.54rem;
+  }
+
+  /* 选项：整体放大（高度与字号同步提升，随视口高度收缩避免首屏溢出） */
+  .options {
+    gap: clamp(8px, 1.15vh, 12px);
+  }
+
+  .options.is-spell {
+    gap: clamp(8px, 1.15vh, 12px);
+  }
+
+  .option,
+  .options.is-spell .option {
+    min-height: clamp(72px, 9.2vh, 100px);
+    border-radius: 20px;
+  }
+
+  .option-text {
+    padding: 10px 18px;
+    font-size: clamp(1.2rem, 1.8vw, 1.52rem);
+    line-height: 1.3;
+  }
+
+  .option-text--spell {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: clamp(1.32rem, 2.5vh, 1.72rem);
+  }
+
+  .option-side kbd {
+    min-width: clamp(32px, 2.4vw, 38px);
+    height: clamp(32px, 2.4vw, 38px);
+    font-size: 0.86rem;
+  }
+}
+
+/* 桌面上压缩答题区外围留白，把更多高度让给放大的选项 */
+@media (min-width: 1001px) and (max-height: 1010px) {
+  .screen--play {
+    gap: clamp(4px, 0.75vh, 7px);
+  }
+
+  .word-card {
+    padding-top: clamp(4px, 0.8vh, 8px);
+    padding-bottom: clamp(4px, 0.8vh, 8px);
+  }
+
+  .play-foot {
+    min-height: 24px;
+    padding: 2px 8px;
+  }
+}
+
+/* ---------- 平板端：紧凑血量条与角色栏 ---------- */
+@media (max-width: 1000px) {
+  .battle-hud {
+    gap: 7px;
+    padding: 8px 10px;
+  }
+
+  .battle-hp {
+    gap: 3px;
+    padding: 5px 8px 6px;
+    border-radius: 11px;
+  }
+
+  .battle-hp .battle-hud__name {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: clamp(0.68rem, 1.6vw, 0.86rem);
+    letter-spacing: 0.04em;
+  }
+
+  .battle-hp__value b {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+  }
+
+  .battle-hp .hp__track {
+    height: 9px;
+  }
+
+  .fighter {
+    gap: 8px;
+    padding: 10px 11px;
+    border-radius: 16px;
+  }
+
+  .fighter__avatar {
+    width: 36px;
+    border-radius: 11px;
+    font-size: 1rem;
+  }
+
+  .fighter__stats {
+    gap: 5px;
+  }
+
+  .stat-chip {
+    padding: 5px 7px;
+  }
+}
+
+/* ---------- 移动端：紧凑血量条与角色栏，选项适度放大 ---------- */
+@media (max-width: 700px) {
+  .battle-hud {
+    gap: 5px;
+    padding: 6px 7px;
+  }
+
+  .battle-hp {
+    gap: 3px;
+    padding: 4px 6px 5px;
+    border-radius: 10px;
+  }
+
+  .battle-hp__top {
+    gap: 4px;
+  }
+
+  .battle-hp .battle-hud__name {
+    padding: 0;
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+  }
+
+  .battle-hp__value {
+    gap: 2px;
+  }
+
+  .battle-hp__value b {
+    font-size: 0.92rem;
+  }
+
+  .battle-hp__value small {
+    font-size: 0.44rem;
+    letter-spacing: 0.06em;
+  }
+
+  .battle-hp .hp__track {
+    height: 8px;
+  }
+
+  .fighter {
+    gap: 7px;
+    padding: 9px 10px;
+    border-radius: 15px;
+  }
+
+  .options {
+    gap: 10px;
+  }
+
+  .option,
+  .options.is-spell .option {
+    min-height: 68px;
+  }
+
+  .option-text {
+    font-size: 1.06rem;
+  }
+}
+
+/* 血量条移至舞台顶部后，伤害数字与连击横幅下移，避免遮挡血量数字 */
+.battle-fx .damage-float {
+  top: 26%;
+}
+
+.battle-fx .combo-banner {
+  top: 24%;
+}
+
+@media (max-width: 700px) {
+  .battle-fx .damage-float {
+    top: 27%;
+  }
+
+  .battle-fx .combo-banner {
+    top: 25%;
+  }
+}
+
+/* ==========================================================================
+   答题区重构
+   · 联机对战：中间统一答题区（单列居中，只显示本地玩家按键）
+   · 同机双人：左右两个独立答题区（玩家 1 左 / 玩家 2 右）
+   ========================================================================== */
+
+/* ---------- 同机双人：两个独立答题区 ---------- */
+.options.is-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(10px, 1vw, 16px);
+}
+
+.answer-zone {
+  --zone-rgb: var(--p1-rgb);
+  --zone-bright: var(--p1-bright);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 9px 10px 10px;
+  border: 1px solid rgba(var(--zone-rgb), 0.3);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(var(--zone-rgb), 0.14), transparent 70%),
+    rgba(7, 12, 26, 0.52);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.answer-zone--p2 {
+  --zone-rgb: var(--p2-rgb);
+  --zone-bright: var(--p2-bright);
+}
+
+.answer-zone__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 0 4px;
+}
+
+.answer-zone__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  color: var(--zone-bright);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.answer-zone__tag .dot {
+  width: 6px;
+  height: 6px;
+}
+
+.answer-zone__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(238, 242, 255, 0.72);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.answer-zone__keys {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 3px;
+}
+
+.answer-zone__keys kbd {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid rgba(var(--zone-rgb), 0.42);
+  border-radius: 5px;
+  background: rgba(6, 10, 23, 0.55);
+  color: #e9eeff;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.answer-zone__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.85vh, 9px);
+  min-width: 0;
+}
+
+.answer-zone .option {
+  grid-template-columns: clamp(68px, 4.9vw, 74px) minmax(0, 1fr);
+  min-height: clamp(64px, 7.3vh, 82px);
+  border-color: rgba(var(--zone-rgb), 0.16);
+  border-radius: 15px;
+  background: rgba(8, 13, 28, 0.58);
+}
+
+/* 整行是一个按钮：悬停 / 按下 / 答对 / 答错都作用在字母键帽与答案文本整体上 */
+.answer-zone .option:hover:not(:disabled) {
+  border-color: rgba(var(--zone-rgb), 0.52);
+  background: rgba(var(--zone-rgb), 0.14);
+}
+
+.answer-zone .option:active:not(:disabled) {
+  border-color: rgba(var(--zone-rgb), 0.76);
+  background: rgba(var(--zone-rgb), 0.24);
+}
+
+.answer-zone .option.is-wrong {
+  border-color: rgba(var(--danger-rgb), 0.55);
+  background: rgba(var(--danger-rgb), 0.13);
+}
+
+.answer-zone .option.is-correct {
+  border-color: rgba(var(--success-rgb), 0.72);
+  background: linear-gradient(90deg, rgba(var(--success-rgb), 0.16), rgba(var(--success-rgb), 0.055));
+  box-shadow: 0 0 0 1px rgba(var(--success-rgb), 0.22), 0 12px 28px rgba(var(--success-rgb), 0.1);
+}
+
+.answer-zone--p2 .option {
+  grid-template-columns: minmax(0, 1fr) clamp(68px, 4.9vw, 74px);
+}
+
+.answer-zone--p2 .option-side {
+  order: 2;
+}
+
+.answer-zone .option-side {
+  min-height: 0;
+  background: linear-gradient(135deg, rgba(var(--zone-rgb), 0.28), rgba(var(--zone-rgb), 0.08));
+}
+
+.answer-zone--p2 .option-side {
+  background: linear-gradient(225deg, rgba(var(--zone-rgb), 0.28), rgba(var(--zone-rgb), 0.08));
+}
+
+.answer-zone .option-text {
+  padding: 8px 12px;
+  font-size: clamp(1.08rem, 1.55vw, 1.34rem);
+  line-height: 1.28;
+}
+
+.answer-zone .option-text--spell {
+  font-size: clamp(1.22rem, 2vw, 1.55rem);
+}
+
+.answer-zone.is-locked {
+  border-color: rgba(var(--danger-rgb), 0.36);
+  background: rgba(20, 8, 16, 0.5);
+}
+
+.answer-zone.is-locked .answer-zone__tag {
+  color: #ff9aac;
+}
+
+.answer-zone.is-winner {
+  border-color: rgba(var(--success-rgb), 0.6);
+  box-shadow: 0 0 0 1px rgba(var(--success-rgb), 0.16), 0 14px 34px rgba(var(--success-rgb), 0.1);
+}
+
+.options.is-split.is-resolved .option:not(.is-correct):not(.is-wrong) {
+  opacity: 0.36;
+}
+
+/* ---------- 联机对战：居中的统一答题区 ---------- */
+.options.is-online {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  gap: clamp(8px, 1.15vh, 12px);
+}
+
+.options.is-online .option {
+  grid-template-columns: clamp(64px, 5vw, 80px) minmax(0, 1fr);
+  min-height: clamp(68px, 9vh, 96px);
+  border-radius: 18px;
+}
+
+.options.is-online .option:hover:not(:disabled) {
+  border-color: rgba(var(--side-rgb), 0.52);
+  background: rgba(var(--side-rgb), 0.13);
+}
+
+.options.is-online .option:active:not(:disabled) {
+  border-color: rgba(var(--side-rgb), 0.76);
+  background: rgba(var(--side-rgb), 0.22);
+}
+
+.options.is-online .option.is-wrong {
+  border-color: rgba(var(--danger-rgb), 0.55);
+  background: rgba(var(--danger-rgb), 0.13);
+}
+
+.options.is-online .option.is-correct {
+  border-color: rgba(var(--success-rgb), 0.72);
+  background: linear-gradient(90deg, rgba(var(--success-rgb), 0.16), rgba(var(--success-rgb), 0.055));
+  box-shadow: 0 0 0 1px rgba(var(--success-rgb), 0.22), 0 12px 28px rgba(var(--success-rgb), 0.1);
+}
+
+.options.is-online .option-text {
+  padding: 10px 18px;
+  font-size: clamp(1.16rem, 1.7vw, 1.44rem);
+}
+
+.options.is-online .option-text--spell {
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+}
+
+/* ---------- 平板端：收紧两个答题区 ---------- */
+@media (max-width: 1000px) {
+  .options.is-split {
+    gap: 10px;
+  }
+
+  .answer-zone {
+    gap: 6px;
+    padding: 8px 8px 9px;
+    border-radius: 16px;
+  }
+
+  .answer-zone__head {
+    gap: 5px;
+    padding: 0 2px;
+  }
+
+  .answer-zone .option {
+    min-height: 64px;
+  }
+
+  .answer-zone .option-text {
+    padding: 7px 9px;
+    font-size: clamp(0.98rem, 1.7vw, 1.16rem);
+  }
+}
+
+/* ---------- 移动端：紧凑双答题区，保证同屏可见且不横向溢出 ---------- */
+@media (max-width: 700px) {
+  .options.is-split {
+    gap: 6px;
+  }
+
+  .answer-zone {
+    gap: 5px;
+    padding: 6px 5px 7px;
+    border-radius: 14px;
+  }
+
+  .answer-zone__head {
+    gap: 4px;
+    padding: 0 1px;
+  }
+
+  .answer-zone__tag {
+    gap: 4px;
+    font-size: 0.58rem;
+    letter-spacing: 0.02em;
+  }
+
+  .answer-zone__name {
+    display: none;
+  }
+
+  .answer-zone__keys {
+    gap: 2px;
+  }
+
+  .answer-zone__keys kbd {
+    min-width: 13px;
+    height: 15px;
+    border-radius: 4px;
+    font-size: 0.46rem;
+  }
+
+  .answer-zone__list {
+    gap: 6px;
+  }
+
+  .answer-zone .option,
+  .answer-zone.is-spell .option,
+  .options.is-split.is-spell .answer-zone .option {
+    grid-template-columns: 56px minmax(0, 1fr);
+    min-height: 58px;
+    border-radius: 12px;
+  }
+
+  .answer-zone--p2 .option,
+  .answer-zone--p2.is-spell .option,
+  .options.is-split.is-spell .answer-zone--p2 .option {
+    grid-template-columns: minmax(0, 1fr) 56px;
+  }
+
+  .answer-zone .option-text {
+    padding: 5px 5px;
+    font-size: 0.82rem;
+    line-height: 1.22;
+  }
+
+  .answer-zone .option-text--spell {
+    padding: 3px 4px;
+    font-size: 1.02rem;
+    letter-spacing: 0.06em;
+    text-indent: 0.06em;
+  }
+
+  .answer-zone .option-side {
+    min-width: 0;
+    border-radius: 0;
+  }
+
+  .answer-zone .option-side kbd {
+    min-width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    font-size: 0.72rem;
+  }
+
+  .options.is-online {
+    width: 100%;
+  }
+
+  .options.is-online .option {
+    grid-template-columns: 58px minmax(0, 1fr);
+    min-height: 64px;
+  }
+
+  .options.is-online .option-text {
+    padding: 8px 10px;
+    font-size: 1rem;
+  }
+}
+
+/* 桌面高度紧凑时为双答题区收紧留白，保证整屏不裁切 */
+@media (min-width: 1001px) and (max-height: 1010px) {
+  .answer-zone {
+    gap: 5px;
+    padding-top: 7px;
+    padding-bottom: 8px;
+  }
+
+  .answer-zone__list {
+    gap: clamp(5px, 0.75vh, 8px);
   }
 }

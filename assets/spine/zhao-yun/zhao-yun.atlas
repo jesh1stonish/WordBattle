@@ -5,43 +5,43 @@ filter: Linear,Linear
 repeat: none
 legL
   rotate: false
-  xy: 344, 226
-  size: 242, 88
-  orig: 242, 88
+  xy: 195, 235
+  size: 169, 74
+  orig: 169, 74
   offset: 0, 0
   index: -1
 legR
   rotate: false
-  xy: 588, 226
-  size: 174, 88
-  orig: 174, 88
+  xy: 2, 235
+  size: 191, 78
+  orig: 191, 78
   offset: 0, 0
   index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 572, 222
-  orig: 572, 222
+  size: 425, 231
+  orig: 425, 231
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 2, 226
-  size: 195, 105
-  orig: 195, 105
+  xy: 429, 2
+  size: 161, 126
+  orig: 161, 126
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 199, 226
-  size: 143, 105
-  orig: 143, 105
+  xy: 592, 2
+  size: 110, 125
+  orig: 110, 125
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 576, 2
-  size: 424, 111
-  orig: 424, 111
+  xy: 704, 2
+  size: 239, 81
+  orig: 239, 81
   offset: 0, 0
   index: -1

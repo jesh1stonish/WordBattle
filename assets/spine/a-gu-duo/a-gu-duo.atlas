@@ -3,45 +3,31 @@ size: 1024,256
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 828, 2
-  size: 175, 90
-  orig: 175, 90
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 2, 128
-  size: 172, 90
-  orig: 172, 90
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 348, 124
-  orig: 348, 124
+  size: 285, 247
+  orig: 285, 247
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 586, 2
-  size: 120, 109
-  orig: 120, 109
+  xy: 289, 2
+  size: 98, 191
+  orig: 98, 191
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 708, 2
-  size: 118, 109
-  orig: 118, 109
+  xy: 389, 2
+  size: 97, 191
+  orig: 97, 191
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 352, 2
-  size: 232, 118
-  orig: 232, 118
+  xy: 488, 2
+  size: 207, 106
+  orig: 207, 106
   offset: 0, 0
   index: -1

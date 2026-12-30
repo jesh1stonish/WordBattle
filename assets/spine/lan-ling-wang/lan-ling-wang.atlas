@@ -1,47 +1,33 @@
 lan-ling-wang.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 507, 123
-  size: 194, 87
-  orig: 194, 87
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 259, 123
-  size: 246, 93
-  orig: 246, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 449, 2
-  size: 422, 117
-  orig: 422, 117
+  xy: 2, 2
+  size: 424, 331
+  orig: 424, 331
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 185, 123
-  size: 72, 113
-  orig: 72, 113
+  xy: 428, 2
+  size: 150, 186
+  orig: 150, 186
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 2, 123
-  size: 181, 113
-  orig: 181, 113
+  xy: 580, 2
+  size: 150, 156
+  orig: 150, 156
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 445, 119
-  orig: 445, 119
+  xy: 2, 335
+  size: 301, 66
+  orig: 301, 66
   offset: 0, 0
   index: -1

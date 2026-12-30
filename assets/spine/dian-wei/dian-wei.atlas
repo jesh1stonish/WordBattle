@@ -1,47 +1,33 @@
 dian-wei.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 262, 134
-  size: 324, 93
-  orig: 324, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 588, 134
-  size: 256, 93
-  orig: 256, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 444, 130
-  orig: 444, 130
+  size: 474, 265
+  orig: 474, 265
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 151, 134
-  size: 109, 113
-  orig: 109, 113
+  xy: 618, 2
+  size: 190, 212
+  orig: 190, 212
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 2, 134
-  size: 147, 113
-  orig: 147, 113
+  xy: 478, 2
+  size: 138, 238
+  orig: 138, 238
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 448, 2
-  size: 472, 119
-  orig: 472, 119
+  xy: 2, 269
+  size: 388, 66
+  orig: 388, 66
   offset: 0, 0
   index: -1

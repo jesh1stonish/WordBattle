@@ -1,47 +1,33 @@
 su-lie.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 658, 134
-  size: 266, 93
-  orig: 266, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 381, 134
-  size: 275, 93
-  orig: 275, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 536, 130
-  orig: 536, 130
+  size: 542, 263
+  orig: 542, 263
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 194, 134
-  size: 185, 113
-  orig: 185, 113
+  xy: 546, 2
+  size: 156, 238
+  orig: 156, 238
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 2, 134
-  size: 190, 113
-  orig: 190, 113
+  xy: 704, 2
+  size: 156, 238
+  orig: 156, 238
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 540, 2
-  size: 478, 119
-  orig: 478, 119
+  xy: 2, 267
+  size: 404, 66
+  orig: 404, 66
   offset: 0, 0
   index: -1

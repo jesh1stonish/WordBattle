@@ -17,13 +17,6 @@ legR
   orig: 120, 134
   offset: 0, 0
   index: -1
-body
-  rotate: false
-  xy: 333, 2
-  size: 484, 255
-  orig: 484, 255
-  offset: 0, 0
-  index: -1
 armL
   rotate: false
   xy: 323, 292
@@ -43,5 +36,12 @@ head
   xy: 2, 2
   size: 329, 288
   orig: 329, 288
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 333, 2
+  size: 484, 255
+  orig: 484, 255
   offset: 0, 0
   index: -1

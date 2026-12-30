@@ -1,47 +1,33 @@
 xiang-yu.png
-size: 1024,128
+size: 1024,256
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 665, 2
-  size: 171, 88
-  orig: 171, 88
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 838, 2
-  size: 139, 88
-  orig: 139, 88
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 284, 122
-  orig: 284, 122
+  size: 234, 252
+  orig: 234, 252
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 477, 2
-  size: 109, 108
-  orig: 109, 108
+  xy: 330, 2
+  size: 89, 211
+  orig: 89, 211
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 588, 2
-  size: 75, 108
-  orig: 75, 108
+  xy: 238, 2
+  size: 90, 226
+  orig: 90, 226
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 288, 2
-  size: 187, 114
-  orig: 187, 114
+  xy: 421, 2
+  size: 140, 64
+  orig: 140, 64
   offset: 0, 0
   index: -1

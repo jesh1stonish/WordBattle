@@ -1,47 +1,33 @@
 li-bai.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 221, 135
-  size: 176, 90
-  orig: 176, 90
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 2, 135
-  size: 217, 90
-  orig: 217, 90
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 378, 131
-  orig: 378, 131
+  size: 344, 256
+  orig: 344, 256
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 670, 2
-  size: 127, 109
-  orig: 127, 109
+  xy: 348, 2
+  size: 137, 231
+  orig: 137, 231
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 799, 2
-  size: 167, 101
-  orig: 167, 101
+  xy: 487, 2
+  size: 138, 202
+  orig: 138, 202
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 382, 2
-  size: 286, 118
-  orig: 286, 118
+  xy: 627, 2
+  size: 164, 66
+  orig: 164, 66
   offset: 0, 0
   index: -1

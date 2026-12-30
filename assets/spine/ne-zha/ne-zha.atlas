@@ -1,47 +1,33 @@
 ne-zha.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 2, 123
-  size: 365, 93
-  orig: 365, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 369, 123
-  size: 148, 93
-  orig: 148, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 349, 2
-  size: 444, 117
-  orig: 444, 117
+  xy: 2, 2
+  size: 409, 331
+  orig: 409, 331
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 519, 123
-  size: 120, 59
-  orig: 120, 59
+  xy: 570, 2
+  size: 161, 93
+  orig: 161, 93
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 795, 2
-  size: 182, 113
-  orig: 182, 113
+  xy: 413, 2
+  size: 155, 230
+  orig: 155, 230
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 345, 119
-  orig: 345, 119
+  xy: 733, 2
+  size: 142, 74
+  orig: 142, 74
   offset: 0, 0
   index: -1

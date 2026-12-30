@@ -1,47 +1,33 @@
 a-ke.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 234, 123
-  size: 158, 93
-  orig: 158, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 2, 123
-  size: 230, 93
-  orig: 230, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 230, 2
-  size: 361, 116
-  orig: 361, 116
+  xy: 2, 2
+  size: 385, 264
+  orig: 385, 264
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 593, 2
-  size: 131, 113
-  orig: 131, 113
+  xy: 389, 2
+  size: 109, 238
+  orig: 109, 238
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 726, 2
-  size: 101, 103
-  orig: 101, 103
+  xy: 500, 2
+  size: 108, 151
+  orig: 108, 151
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 226, 119
-  orig: 226, 119
+  xy: 610, 2
+  size: 219, 66
+  orig: 219, 66
   offset: 0, 0
   index: -1

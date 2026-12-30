@@ -1,47 +1,33 @@
 dong-huang.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 184, 123
-  size: 126, 93
-  orig: 126, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 2, 123
-  size: 180, 93
-  orig: 180, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 397, 2
-  size: 251, 116
-  orig: 251, 116
+  xy: 2, 2
+  size: 393, 331
+  orig: 393, 331
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 650, 2
-  size: 155, 113
-  orig: 155, 113
+  xy: 397, 2
+  size: 127, 238
+  orig: 127, 238
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 807, 2
-  size: 155, 113
-  orig: 155, 113
+  xy: 526, 2
+  size: 128, 187
+  orig: 128, 187
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 393, 119
-  orig: 393, 119
+  xy: 2, 335
+  size: 386, 66
+  orig: 386, 66
   offset: 0, 0
   index: -1

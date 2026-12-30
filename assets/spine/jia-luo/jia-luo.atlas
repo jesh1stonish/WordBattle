@@ -1,47 +1,33 @@
 jia-luo.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 2, 123
-  size: 307, 93
-  orig: 307, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 311, 123
-  size: 283, 93
-  orig: 283, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 209, 2
-  size: 349, 115
-  orig: 349, 115
+  xy: 2, 2
+  size: 590, 265
+  orig: 590, 265
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 560, 2
-  size: 64, 113
-  orig: 64, 113
+  xy: 594, 2
+  size: 168, 238
+  orig: 168, 238
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 626, 2
-  size: 153, 111
-  orig: 153, 111
+  xy: 764, 2
+  size: 168, 209
+  orig: 168, 209
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 205, 119
-  orig: 205, 119
+  xy: 2, 269
+  size: 146, 66
+  orig: 146, 66
   offset: 0, 0
   index: -1

@@ -1,47 +1,33 @@
 cai-wen-ji.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 367, 130
-  size: 217, 93
-  orig: 217, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 144, 130
-  size: 221, 93
-  orig: 221, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 420, 126
-  orig: 420, 126
+  size: 404, 263
+  orig: 404, 263
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 2, 130
-  size: 140, 113
-  orig: 140, 113
+  xy: 534, 2
+  size: 123, 238
+  orig: 123, 238
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 763, 2
-  size: 147, 113
-  orig: 147, 113
+  xy: 408, 2
+  size: 124, 238
+  orig: 124, 238
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 424, 2
-  size: 337, 119
-  orig: 337, 119
+  xy: 659, 2
+  size: 303, 66
+  orig: 303, 66
   offset: 0, 0
   index: -1

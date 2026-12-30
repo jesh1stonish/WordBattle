@@ -1,47 +1,33 @@
 jiang-ziya.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 2, 121
-  size: 170, 90
-  orig: 170, 90
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 806, 2
-  size: 171, 90
-  orig: 171, 90
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 339, 2
-  size: 262, 114
-  orig: 262, 114
+  xy: 2, 2
+  size: 328, 258
+  orig: 328, 258
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 716, 2
-  size: 88, 110
-  orig: 88, 110
+  xy: 444, 2
+  size: 110, 228
+  orig: 110, 228
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 603, 2
-  size: 111, 110
-  orig: 111, 110
+  xy: 332, 2
+  size: 110, 233
+  orig: 110, 233
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 335, 117
-  orig: 335, 117
+  xy: 556, 2
+  size: 141, 65
+  orig: 141, 65
   offset: 0, 0
   index: -1

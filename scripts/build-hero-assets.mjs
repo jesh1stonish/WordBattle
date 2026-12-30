@@ -34,9 +34,14 @@ const AUDIO_EVENTS = [
 const AUDIO_FALLBACK = ['select', 'skill', 'hit', 'win'];
 
 const SKILL_KEYS = [
+  { key: 'passive', re: /^passive\./i },
+  { key: 'skill1', re: /^skill1\./i },
+  { key: 'skill2', re: /^skill2\./i },
+  { key: 'skill3', re: /^skill3\./i },
   { key: 'basic', re: /(basic|normal|普通攻击|普攻)/i },
   { key: 'skill', re: /(skill|ultimate|大招|技能|终极)/i }
 ];
+// 兼容旧目录里的中文技能名文件（如 火力压制.png）→ 归入 skill（大招）键
 const SKILL_FALLBACK = ['skill', 'basic'];
 
 async function listFiles(dir, pattern) {

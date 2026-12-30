@@ -1,47 +1,33 @@
 gong-ben.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 176, 123
-  size: 136, 93
-  orig: 136, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 2, 123
-  size: 172, 93
-  orig: 172, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 444, 2
-  size: 250, 115
-  orig: 250, 115
+  xy: 2, 2
+  size: 424, 265
+  orig: 424, 265
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 696, 2
-  size: 158, 113
-  orig: 158, 113
+  xy: 558, 2
+  size: 130, 142
+  orig: 130, 142
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 856, 2
-  size: 156, 113
-  orig: 156, 113
+  xy: 428, 2
+  size: 128, 238
+  orig: 128, 238
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 440, 119
-  orig: 440, 119
+  xy: 2, 269
+  size: 372, 66
+  orig: 372, 66
   offset: 0, 0
   index: -1

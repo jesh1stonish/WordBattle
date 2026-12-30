@@ -1,47 +1,26 @@
 gui-gu-zi.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 451, 123
-  size: 248, 77
-  orig: 248, 77
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 311, 123
-  size: 138, 93
-  orig: 138, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 527, 2
-  size: 346, 116
-  orig: 346, 116
+  xy: 526, 2
+  size: 405, 156
+  orig: 405, 156
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 2, 123
-  size: 175, 113
-  orig: 175, 113
-  offset: 0, 0
-  index: -1
-armR
-  rotate: false
-  xy: 179, 123
-  size: 130, 113
-  orig: 130, 113
+  xy: 2, 178
+  size: 144, 115
+  orig: 144, 115
   offset: 0, 0
   index: -1
 head
   rotate: false
   xy: 2, 2
-  size: 523, 119
-  orig: 523, 119
+  size: 522, 174
+  orig: 522, 174
   offset: 0, 0
   index: -1

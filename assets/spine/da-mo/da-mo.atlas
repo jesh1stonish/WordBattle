@@ -1,47 +1,33 @@
 da-mo.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 146, 126
-  size: 229, 93
-  orig: 229, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 377, 126
-  size: 200, 93
-  orig: 200, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 419, 122
-  orig: 419, 122
+  size: 412, 263
+  orig: 412, 263
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 841, 2
-  size: 181, 113
-  orig: 181, 113
+  xy: 567, 2
+  size: 148, 238
+  orig: 148, 238
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 2, 126
-  size: 142, 113
-  orig: 142, 113
+  xy: 416, 2
+  size: 149, 238
+  orig: 149, 238
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 423, 2
-  size: 416, 119
-  orig: 416, 119
+  xy: 2, 267
+  size: 365, 66
+  orig: 365, 66
   offset: 0, 0
   index: -1

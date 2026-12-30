@@ -1,47 +1,33 @@
 bai-qi.png
-size: 1024,512
+size: 1024,1024
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 232, 241
-  size: 352, 93
-  orig: 352, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 586, 241
-  size: 235, 93
-  orig: 235, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 2, 123
-  size: 590, 116
-  orig: 590, 116
+  xy: 2, 2
+  size: 655, 331
+  orig: 655, 331
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 2, 241
-  size: 228, 113
-  orig: 228, 113
+  xy: 2, 335
+  size: 187, 195
+  orig: 187, 195
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 594, 123
-  size: 229, 113
-  orig: 229, 113
+  xy: 659, 2
+  size: 189, 238
+  orig: 189, 238
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 626, 119
-  orig: 626, 119
+  xy: 191, 335
+  size: 591, 66
+  orig: 591, 66
   offset: 0, 0
   index: -1

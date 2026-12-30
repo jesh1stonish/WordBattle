@@ -53,6 +53,12 @@
     return resolve(hero, 'skill', skillId || 'skill');
   }
 
+  // 按技能档位（1 / 2 / 3）取对应技能图标：优先 skill1/2/3，缺省退回旧版 skill / passive
+  function skillIconForTier(hero, tier) {
+    var t = Math.max(1, Math.min(3, tier || 1));
+    return resolve(hero, 'skill', 'skill' + t) || resolve(hero, 'skill', 'skill') || resolve(hero, 'skill', 'passive');
+  }
+
   function audio(hero, event) {
     return resolve(hero, 'audio', event);
   }
@@ -89,6 +95,7 @@
     thumb: thumb,
     avatar: avatar,
     skillIcon: skillIcon,
+    skillIconForTier: skillIconForTier,
     audio: audio,
     globalAudio: globalAudio,
     preload: preload

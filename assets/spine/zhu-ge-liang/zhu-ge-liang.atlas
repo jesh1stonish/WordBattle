@@ -1,47 +1,33 @@
 zhu-ge-liang.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 211, 126
-  size: 330, 88
-  orig: 330, 88
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 543, 126
-  size: 278, 88
-  orig: 278, 88
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 503, 122
-  orig: 503, 122
+  size: 654, 253
+  orig: 654, 253
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 2, 126
-  size: 207, 107
-  orig: 207, 107
+  xy: 658, 2
+  size: 167, 227
+  orig: 167, 227
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 823, 126
-  size: 111, 53
-  orig: 111, 53
+  xy: 827, 2
+  size: 184, 147
+  orig: 184, 147
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 507, 2
-  size: 353, 116
-  orig: 353, 116
+  xy: 2, 257
+  size: 278, 65
+  orig: 278, 65
   offset: 0, 0
   index: -1

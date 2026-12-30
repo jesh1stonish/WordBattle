@@ -1,47 +1,33 @@
 duo-li-ya.png
-size: 1024,128
+size: 1024,256
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 479, 2
-  size: 168, 85
-  orig: 168, 85
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 649, 2
-  size: 153, 85
-  orig: 153, 85
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 254, 122
-  orig: 254, 122
+  size: 239, 236
+  orig: 239, 236
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 804, 2
-  size: 97, 58
-  orig: 97, 58
+  xy: 324, 2
+  size: 98, 112
+  orig: 98, 112
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 406, 2
-  size: 71, 104
-  orig: 71, 104
+  xy: 243, 2
+  size: 79, 166
+  orig: 79, 166
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 258, 2
-  size: 146, 110
-  orig: 146, 110
+  xy: 424, 2
+  size: 143, 67
+  orig: 143, 67
   offset: 0, 0
   index: -1

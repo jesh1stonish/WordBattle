@@ -1,47 +1,33 @@
 yu-ji.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 590, 136
-  size: 216, 93
-  orig: 216, 93
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 334, 136
-  size: 254, 93
-  orig: 254, 93
-  offset: 0, 0
-  index: -1
 body
   rotate: false
   xy: 2, 2
-  size: 395, 132
-  orig: 395, 132
+  size: 581, 265
+  orig: 581, 265
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 201, 136
-  size: 131, 113
-  orig: 131, 113
+  xy: 748, 2
+  size: 130, 238
+  orig: 130, 238
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 2, 136
-  size: 197, 113
-  orig: 197, 113
+  xy: 585, 2
+  size: 161, 238
+  orig: 161, 238
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 399, 2
-  size: 460, 119
-  orig: 460, 119
+  xy: 2, 269
+  size: 267, 66
+  orig: 267, 66
   offset: 0, 0
   index: -1

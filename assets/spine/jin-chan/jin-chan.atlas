@@ -1,47 +1,33 @@
 jin-chan.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 2, 122
-  size: 328, 90
-  orig: 328, 90
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 332, 122
-  size: 310, 90
-  orig: 310, 90
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 224, 2
-  size: 535, 113
-  orig: 535, 113
+  xy: 2, 2
+  size: 635, 256
+  orig: 635, 256
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 644, 122
-  size: 112, 41
-  orig: 112, 41
+  xy: 819, 2
+  size: 180, 130
+  orig: 180, 130
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 761, 2
-  size: 216, 109
-  orig: 216, 109
+  xy: 639, 2
+  size: 178, 231
+  orig: 178, 231
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 220, 118
-  orig: 220, 118
+  xy: 2, 260
+  size: 135, 66
+  orig: 135, 66
   offset: 0, 0
   index: -1

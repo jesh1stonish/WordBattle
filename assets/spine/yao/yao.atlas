@@ -1,47 +1,33 @@
 yao.png
-size: 1024,256
+size: 1024,512
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-legL
-  rotate: false
-  xy: 153, 124
-  size: 106, 92
-  orig: 106, 92
-  offset: 0, 0
-  index: -1
-legR
-  rotate: false
-  xy: 2, 124
-  size: 149, 92
-  orig: 149, 92
-  offset: 0, 0
-  index: -1
 body
   rotate: false
-  xy: 372, 2
-  size: 258, 116
-  orig: 258, 116
+  xy: 2, 2
+  size: 357, 262
+  orig: 357, 262
   offset: 0, 0
   index: -1
 armL
   rotate: false
-  xy: 632, 2
-  size: 140, 112
-  orig: 140, 112
+  xy: 479, 2
+  size: 115, 138
+  orig: 115, 138
   offset: 0, 0
   index: -1
 armR
   rotate: false
-  xy: 774, 2
-  size: 136, 112
-  orig: 136, 112
+  xy: 361, 2
+  size: 116, 237
+  orig: 116, 237
   offset: 0, 0
   index: -1
 head
   rotate: false
-  xy: 2, 2
-  size: 368, 120
-  orig: 368, 120
+  xy: 596, 2
+  size: 353, 67
+  orig: 353, 67
   offset: 0, 0
   index: -1
